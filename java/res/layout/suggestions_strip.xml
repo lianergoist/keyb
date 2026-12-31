@@ -30,19 +30,11 @@
         android:contentDescription="@string/spoken_description_settings"
         style="?attr/suggestionWordStyle" />
     <ImageButton
-        android:id="@+id/suggestions_strip_language_key"
-        android:layout_width="@dimen/config_suggestions_strip_edge_key_width"
-        android:layout_height="match_parent"
-        android:layout_alignWithParentIfMissing="true"
-        android:layout_toLeftOf="@id/suggestions_strip_settings_key"
-        android:contentDescription="@string/spoken_description_language_switch"
-        style="?attr/suggestionWordStyle" />
-    <ImageButton
         android:id="@+id/suggestions_strip_voice_key"
         android:layout_width="@dimen/config_suggestions_strip_edge_key_width"
         android:layout_height="match_parent"
         android:layout_alignWithParentIfMissing="true"
-        android:layout_toLeftOf="@id/suggestions_strip_language_key"
+        android:layout_toLeftOf="@id/suggestions_strip_settings_key"
         android:contentDescription="@string/spoken_description_mic"
         style="?attr/suggestionWordStyle" />
     <!-- Provide audio and haptic feedback by ourselves based on the keyboard settings.

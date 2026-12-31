@@ -71,7 +71,6 @@
         <item name="iconSpaceKeyForNumberLayout">@drawable/ic_key_space</item>
         <item name="iconShiftKeyShifted">@drawable/ic_key_shifted</item>
         <item name="iconShortcutKeyDisabled">@drawable/ic_key_voice_off</item>
-        <item name="iconLanguageSwitchKey">@drawable/ic_key_language</item>
         <item name="iconZwnjKey">@drawable/ic_key_zwnj</item>
         <item name="iconZwjKey">@drawable/ic_key_zwj</item>
         <item name="iconEmojiActionKey">@drawable/sym_keyboard_smiley_lxx_dark</item>

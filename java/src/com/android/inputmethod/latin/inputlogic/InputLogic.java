@@ -534,9 +534,6 @@ public final class InputLogic {
             case Constants.CODE_ACTION_PREVIOUS:
                 performEditorAction(EditorInfo.IME_ACTION_PREVIOUS);
                 break;
-            case Constants.CODE_LANGUAGE_SWITCH:
-                handleLanguageSwitchKey();
-                break;
             case Constants.CODE_EMOJI:
                 // Note: Switching emoji keyboard is being handled in
                 // {@link KeyboardState#onEvent(Event,int)}.
@@ -1030,13 +1027,6 @@ public final class InputLogic {
         final NgramContext ngramContext = mConnection.getNgramContextFromNthPreviousWord(
                 settingsValues.mSpacingAndPunctuations, 2);
         mWordSuggestions.unlearn(ngramContext.getPreviousWord(), word);
-    }
-
-    /**
-     * Handle a press on the language switch key (the "globe key")
-     */
-    private void handleLanguageSwitchKey() {
-        mLatinIME.switchToNextSubtype();
     }
 
     /**

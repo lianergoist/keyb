@@ -12,6 +12,8 @@
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
  * See the License for the specific language governing permissions and
  * limitations under the License.
+ *
+ * Modified for Rpix Keyboard.
  */
 
 package com.android.inputmethod.keyboard.internal;
@@ -49,7 +51,6 @@ public final class KeyboardCodesSet {
         "key_action_next",
         "key_action_previous",
         "key_shift_enter",
-        "key_language_switch",
         "key_emoji",
         "key_alpha_from_emoji",
         "key_unspecified",
@@ -69,7 +70,6 @@ public final class KeyboardCodesSet {
         Constants.CODE_ACTION_NEXT,
         Constants.CODE_ACTION_PREVIOUS,
         Constants.CODE_SHIFT_ENTER,
-        Constants.CODE_LANGUAGE_SWITCH,
         Constants.CODE_EMOJI,
         Constants.CODE_ALPHA_FROM_EMOJI,
         Constants.CODE_UNSPECIFIED,

@@ -128,10 +128,6 @@ public class RichInputMethodManager {
                 getInputMethodInfoOfThisIme(), allowsImplicitlySelectedSubtypes);
     }
 
-    public boolean switchToNextInputMethod(final IBinder token, final boolean onlyCurrentIme) {
-        return mImm.switchToNextInputMethod(token, onlyCurrentIme);
-    }
-
     private static class InputMethodInfoCache {
         private final InputMethodManager mImm;
         private final String mImePackageName;
@@ -398,10 +394,6 @@ public class RichInputMethodManager {
         mInputMethodInfoCache.clear();
         updateCurrentSubtype(mImm.getCurrentInputMethodSubtype());
         updateShortcutIme();
-    }
-
-    public boolean shouldOfferSwitchingToNextInputMethod(final IBinder binder) {
-        return mImm.shouldOfferSwitchingToNextInputMethod(binder);
     }
 
     public boolean isSystemLocaleSameAsLocaleOfAllEnabledSubtypesOfEnabledImes() {

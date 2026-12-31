@@ -144,7 +144,6 @@ public class LatinIME extends InputMethodService implements KeyboardActionListen
 
     private RichInputMethodManager mRichImm;
     @UsedForTesting final KeyboardSwitcher mKeyboardSwitcher;
-    private final SubtypeState mSubtypeState = new SubtypeState();
     private EmojiAltPhysicalKeyDetector mEmojiAltPhysicalKeyDetector;
     private StatsUtilsManager mStatsUtilsManager;
     // Working variable for {@link #startShowingInputView()} and
@@ -438,33 +437,6 @@ public class LatinIME extends InputMethodService implements KeyboardActionListen
                     latinIme.onFinishInputInternal();
                 }
             }
-        }
-    }
-
-    static final class SubtypeState {
-        private InputMethodSubtype mLastActiveSubtype;
-        private boolean mCurrentSubtypeHasBeenUsed;
-
-        public void setCurrentSubtypeHasBeenUsed() {
-            mCurrentSubtypeHasBeenUsed = true;
-        }
-
-        public void switchSubtype(final IBinder token, final RichInputMethodManager richImm) {
-            final InputMethodSubtype currentSubtype = richImm.getInputMethodManager()
-                    .getCurrentInputMethodSubtype();
-            final InputMethodSubtype lastActiveSubtype = mLastActiveSubtype;
-            final boolean currentSubtypeHasBeenUsed = mCurrentSubtypeHasBeenUsed;
-            if (currentSubtypeHasBeenUsed) {
-                mLastActiveSubtype = currentSubtype;
-                mCurrentSubtypeHasBeenUsed = false;
-            }
-            if (currentSubtypeHasBeenUsed
-                    && richImm.checkIfSubtypeBelongsToThisImeAndEnabled(lastActiveSubtype)
-                    && !currentSubtype.equals(lastActiveSubtype)) {
-                richImm.setInputMethodAndSubtype(token, lastActiveSubtype);
-                return;
-            }
-            richImm.switchToNextInputMethod(token, true /* onlyCurrentIme */);
         }
     }
 
@@ -1157,16 +1129,6 @@ public class LatinIME extends InputMethodService implements KeyboardActionListen
         mRichImm.setInputMethodAndSubtype(token, subtype);
     }
 
-    // TODO: Revise the language switch key behavior to make it much smarter and more reasonable.
-    public void switchToNextSubtype() {
-        final IBinder token = getWindow().getWindow().getAttributes().token;
-        if (shouldSwitchToOtherInputMethods()) {
-            mRichImm.switchToNextInputMethod(token, false /* onlyCurrentIme */);
-            return;
-        }
-        mSubtypeState.switchSubtype(token, mRichImm);
-    }
-
     // TODO: Instead of checking for alphabetic keyboard here, separate keycodes for
     // alphabetic shift and shift while in symbol layout and get rid of this method.
     private int getCodePointForKeyboard(final int codePoint) {
@@ -1273,7 +1235,7 @@ public class LatinIME extends InputMethodService implements KeyboardActionListen
         }
 
         // The strip is always there for the sake of its keys, but has no words for passwords.
-        mSuggestionStripView.updateKeys(shouldShowLanguageSwitchKey());
+        mSuggestionStripView.updateKeys();
         if (currentSettingsValues.mInputAttributes.mIsPasswordField) {
             mSuggestionStripView.clear();
             return;
@@ -1393,9 +1355,6 @@ public class LatinIME extends InputMethodService implements KeyboardActionListen
                 inputStyle = SuggestedWords.INPUT_STYLE_TYPING;
             }
             mHandler.postUpdateSuggestionStrip(inputStyle);
-        }
-        if (inputTransaction.didAffectContents()) {
-            mSubtypeState.setCurrentSubtypeHasBeenUsed();
         }
     }
 
@@ -1638,22 +1597,6 @@ public class LatinIME extends InputMethodService implements KeyboardActionListen
         final SettingsValues settingsValues = mSettings.getCurrent();
         p.println(settingsValues.dump());
         // TODO: Dump all settings values
-    }
-
-    public boolean shouldSwitchToOtherInputMethods() {
-        final IBinder token = getWindow().getWindow().getAttributes().token;
-        if (token == null) {
-            return true;
-        }
-        return mRichImm.shouldOfferSwitchingToNextInputMethod(token);
-    }
-
-    public boolean shouldShowLanguageSwitchKey() {
-        final IBinder token = getWindow().getWindow().getAttributes().token;
-        if (token == null) {
-            return mSettings.getCurrent().isLanguageSwitchKeyEnabled();
-        }
-        return mRichImm.shouldOfferSwitchingToNextInputMethod(token);
     }
 
     private void setNavigationBarVisibility(final boolean visible) {

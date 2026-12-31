@@ -55,12 +55,10 @@ public final class SuggestionStripView extends RelativeLayout implements OnClick
         public void onLongPressSuggestion(SuggestedWordInfo word);
         public void onSettingsKeyClicked();
         public void onCodeInput(int primaryCode, int x, int y, boolean isKeyRepeat);
-        public boolean onCustomRequest(int requestCode);
     }
 
     private final ViewGroup mSuggestionsStrip;
     private final ImageButton mVoiceKey;
-    private final ImageButton mLanguageKey;
     private final ImageButton mSettingsKey;
 
     private final ArrayList<TextView> mWordViews = new ArrayList<>();
@@ -88,7 +86,6 @@ public final class SuggestionStripView extends RelativeLayout implements OnClick
 
         mSuggestionsStrip = (ViewGroup)findViewById(R.id.suggestions_strip);
         mVoiceKey = (ImageButton)findViewById(R.id.suggestions_strip_voice_key);
-        mLanguageKey = (ImageButton)findViewById(R.id.suggestions_strip_language_key);
         mSettingsKey = (ImageButton)findViewById(R.id.suggestions_strip_settings_key);
 
         for (int pos = 0; pos < SuggestedWords.MAX_SUGGESTIONS; pos++) {
@@ -105,16 +102,11 @@ public final class SuggestionStripView extends RelativeLayout implements OnClick
         final TypedArray keyboardAttr = context.obtainStyledAttributes(attrs,
                 R.styleable.Keyboard, defStyle, R.style.SuggestionStripView);
         final Drawable iconVoice = keyboardAttr.getDrawable(R.styleable.Keyboard_iconShortcutKey);
-        final Drawable iconLanguage =
-                keyboardAttr.getDrawable(R.styleable.Keyboard_iconLanguageSwitchKey);
         final Drawable iconSettings =
                 keyboardAttr.getDrawable(R.styleable.Keyboard_iconSettingsKey);
         keyboardAttr.recycle();
         mVoiceKey.setImageDrawable(iconVoice);
         mVoiceKey.setOnClickListener(this);
-        mLanguageKey.setImageDrawable(iconLanguage);
-        mLanguageKey.setOnClickListener(this);
-        mLanguageKey.setOnLongClickListener(this);
         mSettingsKey.setImageDrawable(iconSettings);
         mSettingsKey.setOnClickListener(this);
     }
@@ -127,10 +119,9 @@ public final class SuggestionStripView extends RelativeLayout implements OnClick
         mListener = listener;
     }
 
-    public void updateKeys(final boolean showsLanguageKey) {
+    public void updateKeys() {
         final SettingsValues currentSettingsValues = Settings.getInstance().getCurrent();
         mVoiceKey.setVisibility(currentSettingsValues.mShowsVoiceInputKey ? VISIBLE : GONE);
-        mLanguageKey.setVisibility(showsLanguageKey ? VISIBLE : GONE);
         // The settings can't be opened from the lock screen.
         mSettingsKey.setVisibility(getContext().getSystemService(KeyguardManager.class)
                 .isDeviceLocked() ? GONE : VISIBLE);
@@ -152,11 +143,6 @@ public final class SuggestionStripView extends RelativeLayout implements OnClick
 
     @Override
     public boolean onLongClick(final View view) {
-        if (view == mLanguageKey) {
-            AudioAndHapticFeedbackManager.getInstance().performHapticAndAudioFeedback(
-                    Constants.NOT_A_CODE, this);
-            return mListener.onCustomRequest(Constants.CUSTOM_CODE_SHOW_INPUT_METHOD_PICKER);
-        }
         final SuggestedWordInfo wordInfo = getSuggestionShownIn(view);
         if (wordInfo == null || !(wordInfo.isKindOf(SuggestedWordInfo.KIND_COMPLETION)
                 || wordInfo.isKindOf(SuggestedWordInfo.KIND_PREDICTION))) {
@@ -186,13 +172,6 @@ public final class SuggestionStripView extends RelativeLayout implements OnClick
                 Constants.CODE_UNSPECIFIED, this);
         if (view == mVoiceKey) {
             mListener.onCodeInput(Constants.CODE_SHORTCUT,
-                    Constants.SUGGESTION_STRIP_COORDINATE, Constants.SUGGESTION_STRIP_COORDINATE,
-                    false /* isKeyRepeat */);
-            return;
-        }
-
-        if (view == mLanguageKey) {
-            mListener.onCodeInput(Constants.CODE_LANGUAGE_SWITCH,
                     Constants.SUGGESTION_STRIP_COORDINATE, Constants.SUGGESTION_STRIP_COORDINATE,
                     false /* isKeyRepeat */);
             return;

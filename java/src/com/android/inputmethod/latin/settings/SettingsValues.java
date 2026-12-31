@@ -26,7 +26,6 @@ import android.view.inputmethod.EditorInfo;
 
 import com.android.inputmethod.latin.InputAttributes;
 import com.android.inputmethod.latin.R;
-import com.android.inputmethod.latin.RichInputMethodManager;
 
 import java.util.Locale;
 
@@ -143,11 +142,6 @@ public class SettingsValues {
 
     public boolean shouldInsertSpacesAutomatically() {
         return mInputAttributes.mShouldInsertSpacesAutomatically;
-    }
-
-    public boolean isLanguageSwitchKeyEnabled() {
-        return RichInputMethodManager.getInstance().hasMultipleEnabledIMEsOrSubtypes(
-                false /* include aux subtypes */);
     }
 
     public boolean isSameInputType(final EditorInfo editorInfo) {
