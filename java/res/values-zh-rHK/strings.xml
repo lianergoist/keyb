@@ -62,7 +62,6 @@
     <string name="bigram_prediction" msgid="3973898748907276589">"建議下一個字詞"</string>
     <string name="bigram_prediction_summary" msgid="9119170359306430265">"根據上一個字詞提供建議"</string>
     <string name="voice_input" msgid="7725046107052037926">"語音輸入鍵"</string>
-    <string name="voice_input_disabled_summary" msgid="6419192385407621291">"尚未啟用語音輸入法，請檢查「語言和輸入」設定。"</string>
     <string name="configure_input_method" msgid="4444925520298518217">"設定輸入法"</string>
     <string name="language_selection_title" msgid="6121948605923246957">"語言"</string>
     <string name="help_and_feedback" msgid="5021534846181310255">"說明和意見反映"</string>

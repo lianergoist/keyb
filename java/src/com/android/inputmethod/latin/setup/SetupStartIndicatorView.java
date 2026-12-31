@@ -51,27 +51,11 @@ public final class SetupStartIndicatorView extends LinearLayout {
             mIndicatorView = indicatorView;
         }
 
-        // TODO: Once we stop supporting ICS, uncomment {@link #setPressed(boolean)} method and
-        // remove this method.
         @Override
-        protected void drawableStateChanged() {
-            super.drawableStateChanged();
-            for (final int state : getDrawableState()) {
-                if (state == android.R.attr.state_pressed) {
-                    updateIndicatorView(true /* pressed */);
-                    return;
-                }
-            }
-            updateIndicatorView(false /* pressed */);
+        public void setPressed(final boolean pressed) {
+            super.setPressed(pressed);
+            updateIndicatorView(pressed);
         }
-
-        // TODO: Once we stop supporting ICS, uncomment this method and remove
-        // {@link #drawableStateChanged()} method.
-//        @Override
-//        public void setPressed(final boolean pressed) {
-//            super.setPressed(pressed);
-//            updateIndicatorView(pressed);
-//        }
 
         private void updateIndicatorView(final boolean pressed) {
             if (mIndicatorView != null) {

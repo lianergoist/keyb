@@ -28,14 +28,12 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
 import android.content.Context;
-import android.os.Build;
 import android.view.inputmethod.InputMethodSubtype;
 
 import androidx.test.InstrumentationRegistry;
 import androidx.test.filters.SmallTest;
 import androidx.test.runner.AndroidJUnit4;
 
-import com.android.inputmethod.compat.InputMethodSubtypeCompatUtils;
 
 import org.junit.Before;
 import org.junit.Test;
@@ -66,16 +64,7 @@ public class AdditionalSubtypeUtilsTests {
      * </code>
      */
     private static int SUBTYPE_ID_EN_US_DVORAK = 0xb3c0cc56;
-    private static String EXTRA_VALUE_EN_US_DVORAK_ICS =
-            "KeyboardLayoutSet=dvorak" +
-            ",AsciiCapable" +
-            ",isAdditionalSubtype";
-    private static String EXTRA_VALUE_EN_US_DVORAK_JELLY_BEAN =
-            "KeyboardLayoutSet=dvorak" +
-            ",AsciiCapable" +
-            ",UntranslatableReplacementStringInSubtypeName=Dvorak" +
-            ",isAdditionalSubtype";
-    private static String EXTRA_VALUE_EN_US_DVORAK_KITKAT =
+    private static String EXTRA_VALUE_EN_US_DVORAK =
             "KeyboardLayoutSet=dvorak" +
             ",AsciiCapable" +
             ",UntranslatableReplacementStringInSubtypeName=Dvorak" +
@@ -99,11 +88,7 @@ public class AdditionalSubtypeUtilsTests {
      * </code>
      */
     private static int SUBTYPE_ID_ZZ_AZERTY = 0x5b6be697;
-    private static String EXTRA_VALUE_ZZ_AZERTY_ICS =
-            "KeyboardLayoutSet=azerty" +
-            ",AsciiCapable" +
-            ",isAdditionalSubtype";
-    private static String EXTRA_VALUE_ZZ_AZERTY_KITKAT =
+    private static String EXTRA_VALUE_ZZ_AZERTY =
             "KeyboardLayoutSet=azerty" +
             ",AsciiCapable" +
             ",EmojiCapable" +
@@ -117,19 +102,9 @@ public class AdditionalSubtypeUtilsTests {
 
     private static void assertEnUsDvorak(InputMethodSubtype subtype) {
         assertEquals("en_US", subtype.getLocale());
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT) {
-            assertEquals(EXTRA_VALUE_EN_US_DVORAK_KITKAT, subtype.getExtraValue());
-        } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN) {
-            assertEquals(EXTRA_VALUE_EN_US_DVORAK_JELLY_BEAN, subtype.getExtraValue());
-        } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.ICE_CREAM_SANDWICH) {
-            assertEquals(EXTRA_VALUE_EN_US_DVORAK_ICS, subtype.getExtraValue());
-        }
+        assertEquals(EXTRA_VALUE_EN_US_DVORAK, subtype.getExtraValue());
         assertTrue(subtype.containsExtraValueKey(ASCII_CAPABLE));
-        assertTrue(InputMethodSubtypeCompatUtils.isAsciiCapable(subtype));
-        // TODO: Enable following test
-        // if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT) {
-        //    assertTrue(InputMethodSubtypeCompatUtils.isAsciiCapableWithAPI(subtype));
-        // }
+        assertTrue(InputMethodSubtypeUtils.isAsciiCapable(subtype));
         assertTrue(subtype.containsExtraValueKey(EMOJI_CAPABLE));
         assertTrue(subtype.containsExtraValueKey(IS_ADDITIONAL_SUBTYPE));
         assertEquals("dvorak", subtype.getExtraValueOf(KEYBOARD_LAYOUT_SET));
@@ -140,17 +115,9 @@ public class AdditionalSubtypeUtilsTests {
 
     private static void assertAzerty(InputMethodSubtype subtype) {
         assertEquals("zz", subtype.getLocale());
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT) {
-            assertEquals(EXTRA_VALUE_ZZ_AZERTY_KITKAT, subtype.getExtraValue());
-        } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.ICE_CREAM_SANDWICH) {
-            assertEquals(EXTRA_VALUE_ZZ_AZERTY_ICS, subtype.getExtraValue());
-        }
+        assertEquals(EXTRA_VALUE_ZZ_AZERTY, subtype.getExtraValue());
         assertTrue(subtype.containsExtraValueKey(ASCII_CAPABLE));
-        assertTrue(InputMethodSubtypeCompatUtils.isAsciiCapable(subtype));
-        // TODO: Enable following test
-        // if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT) {
-        //    assertTrue(InputMethodSubtypeCompatUtils.isAsciiCapableWithAPI(subtype));
-        // }
+        assertTrue(InputMethodSubtypeUtils.isAsciiCapable(subtype));
         assertTrue(subtype.containsExtraValueKey(EMOJI_CAPABLE));
         assertTrue(subtype.containsExtraValueKey(IS_ADDITIONAL_SUBTYPE));
         assertEquals("azerty", subtype.getExtraValueOf(KEYBOARD_LAYOUT_SET));

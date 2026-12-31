@@ -62,7 +62,6 @@
     <string name="bigram_prediction" msgid="3973898748907276589">"Предл. за следваща дума"</string>
     <string name="bigram_prediction_summary" msgid="9119170359306430265">"Използване на предишната дума при даване на предложения"</string>
     <string name="voice_input" msgid="7725046107052037926">"Клавиш за глас. въвеждане"</string>
-    <string name="voice_input_disabled_summary" msgid="6419192385407621291">"Няма активирани методи на гласово въвеждане. Проверете настройките за език и въвеждане."</string>
     <string name="configure_input_method" msgid="4444925520298518217">"Конфигуриране на въвеждането"</string>
     <string name="language_selection_title" msgid="6121948605923246957">"Езици"</string>
     <string name="help_and_feedback" msgid="5021534846181310255">"Помощ и отзиви"</string>

@@ -62,7 +62,6 @@
     <string name="bigram_prediction" msgid="3973898748907276589">"Пропозиції наступного слова"</string>
     <string name="bigram_prediction_summary" msgid="9119170359306430265">"Використовувати попереднє слово, щоб надавати пропозиції"</string>
     <string name="voice_input" msgid="7725046107052037926">"Ключ голосового вводу"</string>
-    <string name="voice_input_disabled_summary" msgid="6419192385407621291">"Способи голосового вводу не ввімкнено. Перейдіть у налаштування мови та введення."</string>
     <string name="configure_input_method" msgid="4444925520298518217">"Налаштування методів введення"</string>
     <string name="language_selection_title" msgid="6121948605923246957">"Мови"</string>
     <string name="help_and_feedback" msgid="5021534846181310255">"Довідка й відгуки"</string>

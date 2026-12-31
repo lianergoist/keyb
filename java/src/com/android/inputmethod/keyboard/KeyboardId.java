@@ -22,8 +22,8 @@ import android.text.InputType;
 import android.text.TextUtils;
 import android.view.inputmethod.EditorInfo;
 
-import com.android.inputmethod.compat.EditorInfoCompatUtils;
 import com.android.inputmethod.latin.RichInputMethodSubtype;
+import com.android.inputmethod.latin.utils.EditorInfoUtils;
 import com.android.inputmethod.latin.utils.InputTypeUtils;
 
 import java.util.Arrays;
@@ -266,6 +266,6 @@ public final class KeyboardId {
 
     public static String actionName(final int actionId) {
         return (actionId == InputTypeUtils.IME_ACTION_CUSTOM_LABEL) ? "actionCustomLabel"
-                : EditorInfoCompatUtils.imeActionName(actionId);
+                : EditorInfoUtils.imeActionName(actionId);
     }
 }

@@ -62,7 +62,6 @@
     <string name="bigram_prediction" msgid="3973898748907276589">"Tillögur að næsta orði"</string>
     <string name="bigram_prediction_summary" msgid="9119170359306430265">"Nota fyrra orð til að útbúa tillögur"</string>
     <string name="voice_input" msgid="7725046107052037926">"Raddinntakslykill"</string>
-    <string name="voice_input_disabled_summary" msgid="6419192385407621291">"Engar innsláttaraðferðir fyrir rödd eru virkar. Kannaðu stillingar tungumáls og innsláttar."</string>
     <string name="configure_input_method" msgid="4444925520298518217">"Stilla innsláttaraðferðir"</string>
     <string name="language_selection_title" msgid="6121948605923246957">"Tungumál"</string>
     <string name="help_and_feedback" msgid="5021534846181310255">"Hjálp og ábendingar"</string>

@@ -62,7 +62,6 @@
     <string name="bigram_prediction" msgid="3973898748907276589">"Predlogi za naslednjo besedo"</string>
     <string name="bigram_prediction_summary" msgid="9119170359306430265">"Pri predlogu upoštevaj prejšnjo besedo"</string>
     <string name="voice_input" msgid="7725046107052037926">"Tipka za glasovni vnos"</string>
-    <string name="voice_input_disabled_summary" msgid="6419192385407621291">"Ni omogočenih glasovnih načinov vnosa. Preverite nastavitve v razdelku »Jeziki in vnos«."</string>
     <string name="configure_input_method" msgid="4444925520298518217">"Nastavitev načinov vnosa"</string>
     <string name="language_selection_title" msgid="6121948605923246957">"Jeziki"</string>
     <string name="help_and_feedback" msgid="5021534846181310255">"Pomoč in povratne informacije"</string>

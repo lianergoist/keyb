@@ -32,11 +32,10 @@ import android.widget.ArrayAdapter;
 import android.widget.Spinner;
 import android.widget.SpinnerAdapter;
 
-import com.android.inputmethod.compat.InputMethodSubtypeCompatUtils;
-import com.android.inputmethod.compat.ViewCompatUtils;
 import com.android.inputmethod.latin.R;
 import com.android.inputmethod.latin.RichInputMethodManager;
 import com.android.inputmethod.latin.utils.AdditionalSubtypeUtils;
+import com.android.inputmethod.latin.utils.InputMethodSubtypeUtils;
 import com.android.inputmethod.latin.utils.SubtypeLocaleUtils;
 
 import java.util.TreeSet;
@@ -125,8 +124,7 @@ final class CustomInputStylePreference extends DialogPreference
         // the view would align them to the left even if the system locale is RTL, but that
         // would look strange. To fix this, we align them to the view's start, which will be
         // natural for any direction.
-        ViewCompatUtils.setTextAlignment(
-                mKeyboardLayoutSetSpinner, ViewCompatUtils.TEXT_ALIGNMENT_VIEW_START);
+        mKeyboardLayoutSetSpinner.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START);
         return v;
     }
 
@@ -295,7 +293,7 @@ final class CustomInputStylePreference extends DialogPreference
                             subtype.getLocale(), subtype.hashCode(), subtype.hashCode(),
                             SubtypeLocaleUtils.getSubtypeDisplayNameInSystemLocale(subtype)));
                 }
-                if (InputMethodSubtypeCompatUtils.isAsciiCapable(subtype)) {
+                if (InputMethodSubtypeUtils.isAsciiCapable(subtype)) {
                     items.add(new SubtypeLocaleItem(subtype));
                 }
             }

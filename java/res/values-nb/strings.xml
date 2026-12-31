@@ -62,7 +62,6 @@
     <string name="bigram_prediction" msgid="3973898748907276589">"Forslag til neste ord"</string>
     <string name="bigram_prediction_summary" msgid="9119170359306430265">"Bruk forrige ord til å lage forslag"</string>
     <string name="voice_input" msgid="7725046107052037926">"Tast for taleinndata"</string>
-    <string name="voice_input_disabled_summary" msgid="6419192385407621291">"Ingen taleinndatametoder er slått på. Sjekk Språk og inndata-innstillingene."</string>
     <string name="configure_input_method" msgid="4444925520298518217">"Konfigurer inndatametoder"</string>
     <string name="language_selection_title" msgid="6121948605923246957">"Språk"</string>
     <string name="help_and_feedback" msgid="5021534846181310255">"Hjelp og tilbakemelding"</string>

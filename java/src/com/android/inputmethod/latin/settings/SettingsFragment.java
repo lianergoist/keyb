@@ -18,7 +18,6 @@ package com.android.inputmethod.latin.settings;
 
 import android.app.Activity;
 import android.content.Intent;
-import android.os.Build;
 import android.os.Bundle;
 import android.preference.PreferenceScreen;
 import android.provider.Settings.Secure;
@@ -87,9 +86,6 @@ public final class SettingsFragment extends InputMethodSettingsFragment {
     }
 
     private static boolean isUserSetupComplete(final Activity activity) {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.LOLLIPOP) {
-            return true;
-        }
         return Secure.getInt(activity.getContentResolver(), "user_setup_complete", 0) != 0;
     }
 }

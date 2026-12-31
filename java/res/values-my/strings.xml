@@ -62,7 +62,6 @@
     <string name="bigram_prediction" msgid="3973898748907276589">"နောက်စကားလုံး အကြံပြုချက်များ"</string>
     <string name="bigram_prediction_summary" msgid="9119170359306430265">"အကြံပြုချက်များပြုလုပ်ရာ၌ ပြီးခဲ့သည့် စကားလုံးကို အသုံးပြုရန်"</string>
     <string name="voice_input" msgid="7725046107052037926">"အသံထည့်သွင်းရန် ခလုတ်"</string>
-    <string name="voice_input_disabled_summary" msgid="6419192385407621291">"အသံဖြင့် စရိုက်စနစ် ဖွင့်မထားပါ။ ဘာသာစကားနှင့် စာရိုက်စနစ်ဆက်တင်များကို ပြန်စစ်ပါ။"</string>
     <string name="configure_input_method" msgid="4444925520298518217">"ထည့်သွင်းရန် နည်းလမ်းကို ပြုပြင်မည်"</string>
     <string name="language_selection_title" msgid="6121948605923246957">"ဘာသာစကားများ"</string>
     <string name="help_and_feedback" msgid="5021534846181310255">"အကူအညီနှင့် အကြံပြုချက်"</string>

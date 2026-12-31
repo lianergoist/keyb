@@ -125,9 +125,8 @@ public class KeyboardAccessibilityDelegate<KV extends KeyboardView>
     }
 
     /**
-     * Delegate method for View.getAccessibilityNodeProvider(). This method is called in SDK
-     * version 15 (Build.VERSION_CODES.ICE_CREAM_SANDWICH_MR1) and higher to obtain the virtual
-     * node hierarchy provider.
+     * Delegate method for View.getAccessibilityNodeProvider(). This method is called to obtain
+     * the virtual node hierarchy provider.
      *
      * @param host The host view for the provider.
      * @return The accessibility node provider for the current keyboard.
@@ -165,7 +164,7 @@ public class KeyboardAccessibilityDelegate<KV extends KeyboardView>
     }
 
     /**
-     * Receives hover events when touch exploration is turned on in SDK versions ICS and higher.
+     * Receives hover events when touch exploration is turned on.
      *
      * @param event The hover event.
      * @return {@code true} if the event is handled.

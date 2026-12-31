@@ -62,7 +62,6 @@
     <string name="bigram_prediction" msgid="3973898748907276589">"ಮುಂದಿನ ಪದದ ಸಲಹೆಗಳು"</string>
     <string name="bigram_prediction_summary" msgid="9119170359306430265">"ಸಲಹೆಗಳನ್ನು ಮಾಡುವಾಗ ಹಿಂದಿನ ಪದವನ್ನು ಬಳಸು"</string>
     <string name="voice_input" msgid="7725046107052037926">"ಧ್ವನಿ ಇನ್‌ಪುಟ್ ಕೀ"</string>
-    <string name="voice_input_disabled_summary" msgid="6419192385407621291">"ಯಾವುದೇ ಧ್ವನಿ ಇನ್‌ಪುಟ್ ವಿಧಾನಗಳನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಲಾಗಿಲ್ಲ. ಭಾಷೆಗಳು &amp; ಇನ್‌ಪುಟ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಪರಿಶೀಲಿಸಿ."</string>
     <string name="configure_input_method" msgid="4444925520298518217">"ಇನ್‌ಪುಟ್ ವಿಧಾನಗಳನ್ನು ಕಾನ್ಫಿಗರ್ ಮಾಡಿ"</string>
     <string name="language_selection_title" msgid="6121948605923246957">"ಭಾಷೆಗಳು"</string>
     <string name="help_and_feedback" msgid="5021534846181310255">"ಸಹಾಯ ಮತ್ತು ಪ್ರತಿಕ್ರಿಯೆ"</string>

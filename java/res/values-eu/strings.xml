@@ -62,7 +62,6 @@
     <string name="bigram_prediction" msgid="3973898748907276589">"Hurrengo hitza iradokitzea"</string>
     <string name="bigram_prediction_summary" msgid="9119170359306430265">"Erabili aurreko hitza iradokizunak egiteko"</string>
     <string name="voice_input" msgid="7725046107052037926">"Ahozko idazketaren tekla"</string>
-    <string name="voice_input_disabled_summary" msgid="6419192385407621291">"Ez da gaitu ahozko idazketa-metodorik. Egiaztatu Hizkuntza eta idazketa ataleko ezarpenak."</string>
     <string name="configure_input_method" msgid="4444925520298518217">"Konfiguratu idazketa-metodoak"</string>
     <string name="language_selection_title" msgid="6121948605923246957">"Hizkuntzak"</string>
     <string name="help_and_feedback" msgid="5021534846181310255">"Laguntza eta iritziak"</string>

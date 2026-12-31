@@ -62,7 +62,6 @@
     <string name="bigram_prediction" msgid="3973898748907276589">"తర్వాతి-పదం సూచనలు"</string>
     <string name="bigram_prediction_summary" msgid="9119170359306430265">"సూచనలను రూపొందించడంలో మునుపటి పదాన్ని ఉపయోగించు"</string>
     <string name="voice_input" msgid="7725046107052037926">"వాయిస్ ఇన్‌పుట్ కీ"</string>
-    <string name="voice_input_disabled_summary" msgid="6419192385407621291">"వాయిస్ ఇన్‌పుట్ పద్ధతులు ఏవీ ప్రారంభించబడలేదు. భాషలు &amp; ఇన్‌పుట్ సెట్టింగ్‌లను తనిఖీ చేయండి."</string>
     <string name="configure_input_method" msgid="4444925520298518217">"ఇన్‌పుట్ పద్ధతులను కాన్ఫిగర్ చేయండి"</string>
     <string name="language_selection_title" msgid="6121948605923246957">"భాషలు"</string>
     <string name="help_and_feedback" msgid="5021534846181310255">"సహాయం &amp; అభిప్రాయం"</string>

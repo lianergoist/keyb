@@ -62,7 +62,6 @@
     <string name="bigram_prediction" msgid="3973898748907276589">"ඊළඟ-වචනයේ යෝජනා"</string>
     <string name="bigram_prediction_summary" msgid="9119170359306430265">"යෝජනා කිරීමේදී පෙර වචනය භාවිතා කරන්න"</string>
     <string name="voice_input" msgid="7725046107052037926">"හඬ ආදාන යතුර"</string>
-    <string name="voice_input_disabled_summary" msgid="6419192385407621291">"හඬ ආදාන ක්‍රම සබල කර නැත. භාෂාව සහ ආදාන සැකසීම් පරීක්ෂා කරන්න."</string>
     <string name="configure_input_method" msgid="4444925520298518217">"ආදාන ක්‍රම වින්‍යාස කරන්න"</string>
     <string name="language_selection_title" msgid="6121948605923246957">"භාෂා"</string>
     <string name="help_and_feedback" msgid="5021534846181310255">"උදවු සහ ප්‍රතිපෝෂණ"</string>

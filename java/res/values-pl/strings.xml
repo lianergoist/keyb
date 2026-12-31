@@ -62,7 +62,6 @@
     <string name="bigram_prediction" msgid="3973898748907276589">"Podpowiadaj kolejne słowo"</string>
     <string name="bigram_prediction_summary" msgid="9119170359306430265">"Pokazuj podpowiedzi na podstawie poprzedniego słowa"</string>
     <string name="voice_input" msgid="7725046107052037926">"Klawisz rozpoznawania mowy"</string>
-    <string name="voice_input_disabled_summary" msgid="6419192385407621291">"Nie włączono żadnych metod wprowadzania głosowego. Sprawdź ustawienia Język i wprowadzanie tekstu."</string>
     <string name="configure_input_method" msgid="4444925520298518217">"Konfiguruj metody wprowadzania"</string>
     <string name="language_selection_title" msgid="6121948605923246957">"Języki"</string>
     <string name="help_and_feedback" msgid="5021534846181310255">"Pomoc i opinie"</string>

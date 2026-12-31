@@ -62,7 +62,6 @@
     <string name="bigram_prediction" msgid="3973898748907276589">"הצעות למילה הבאה"</string>
     <string name="bigram_prediction_summary" msgid="9119170359306430265">"השתמש במילה הקודמת ביצירת הצעות"</string>
     <string name="voice_input" msgid="7725046107052037926">"מקש קלט קולי"</string>
-    <string name="voice_input_disabled_summary" msgid="6419192385407621291">"לא הופעלו שיטות של קלט קולי. בדוק את הגדרות השפה והקלט."</string>
     <string name="configure_input_method" msgid="4444925520298518217">"הגדרת שיטות קלט"</string>
     <string name="language_selection_title" msgid="6121948605923246957">"שפות"</string>
     <string name="help_and_feedback" msgid="5021534846181310255">"עזרה ומשוב"</string>

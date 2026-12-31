@@ -62,7 +62,6 @@
     <string name="bigram_prediction" msgid="3973898748907276589">"Vorschläge für nächstes Wort"</string>
     <string name="bigram_prediction_summary" msgid="9119170359306430265">"Anhand des vorherigen Wortes Vorschläge machen"</string>
     <string name="voice_input" msgid="7725046107052037926">"Taste für Spracheingabe"</string>
-    <string name="voice_input_disabled_summary" msgid="6419192385407621291">"Keine Spracheingabemethoden aktiviert. Rufe die Einstellungen für \"Sprache &amp; Eingabe\" auf."</string>
     <string name="configure_input_method" msgid="4444925520298518217">"Eingabemethoden konfigurieren"</string>
     <string name="language_selection_title" msgid="6121948605923246957">"Sprachen"</string>
     <string name="help_and_feedback" msgid="5021534846181310255">"Hilfe &amp; Feedback"</string>

@@ -62,7 +62,6 @@
     <string name="bigram_prediction" msgid="3973898748907276589">"पुढील-शब्द सूचना"</string>
     <string name="bigram_prediction_summary" msgid="9119170359306430265">"सूचना करताना मागील शब्द वापरा"</string>
     <string name="voice_input" msgid="7725046107052037926">"व्हॉइस इनपुट की"</string>
-    <string name="voice_input_disabled_summary" msgid="6419192385407621291">"कोणत्याही व्हॉइस इनपुट पद्धती सक्षम केल्या नाहीत. भाषा आणि इनपुट सेटिंग्ज तपासा."</string>
     <string name="configure_input_method" msgid="4444925520298518217">"इनपुट पद्धती कॉन्फिगर करा"</string>
     <string name="language_selection_title" msgid="6121948605923246957">"भाषा"</string>
     <string name="help_and_feedback" msgid="5021534846181310255">"मदत आणि अभिप्राय"</string>

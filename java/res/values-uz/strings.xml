@@ -62,7 +62,6 @@
     <string name="bigram_prediction" msgid="3973898748907276589">"Keyingi so‘zni taklif qilish"</string>
     <string name="bigram_prediction_summary" msgid="9119170359306430265">"Avvalgi so‘zlar asosida keyingi so‘zni taklif qilish"</string>
     <string name="voice_input" msgid="7725046107052037926">"Ovoz bilan yozish tugmasi"</string>
-    <string name="voice_input_disabled_summary" msgid="6419192385407621291">"Ovoz bilan yozish usuli yoqilmagan. “Tillar va matn kiritish” sozlamalarini tekshiring."</string>
     <string name="configure_input_method" msgid="4444925520298518217">"Matn kiritish usullarini sozlash"</string>
     <string name="language_selection_title" msgid="6121948605923246957">"Tillar"</string>
     <string name="help_and_feedback" msgid="5021534846181310255">"Yordam va fikr-mulohaza"</string>

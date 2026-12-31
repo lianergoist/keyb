@@ -17,7 +17,6 @@
 package com.android.inputmethod.latin;
 
 import android.inputmethodservice.InputMethodService;
-import android.os.Build;
 import android.os.SystemClock;
 import android.text.SpannableStringBuilder;
 import android.text.TextUtils;
@@ -29,9 +28,7 @@ import android.view.inputmethod.CorrectionInfo;
 import android.view.inputmethod.ExtractedText;
 import android.view.inputmethod.ExtractedTextRequest;
 import android.view.inputmethod.InputConnection;
-import android.view.inputmethod.InputMethodManager;
 
-import com.android.inputmethod.compat.InputConnectionCompatUtils;
 import com.android.inputmethod.latin.common.Constants;
 import com.android.inputmethod.latin.common.UnicodeSurrogate;
 import com.android.inputmethod.latin.common.StringUtils;
@@ -509,12 +506,9 @@ public final class RichInputConnection {
         if (DEBUG_BATCH_NESTING) checkBatchEdit();
         if (keyEvent.getAction() == KeyEvent.ACTION_DOWN) {
             if (DEBUG_PREVIOUS_TEXT) checkConsistencyForDebug();
-            // This method is only called for enter or backspace when speaking to old applications
-            // (target SDK <= 15 (Build.VERSION_CODES.ICE_CREAM_SANDWICH_MR1)), or for digits.
-            // When talking to new applications we never use this method because it's inherently
-            // racy and has unpredictable results, but for backward compatibility we continue
-            // sending the key events for only Enter and Backspace because some applications
-            // mistakenly catch them to do some stuff.
+            // This method is only called for digits, and for backspace when the field has type
+            // TYPE_NULL or the cursor position is unknown. Otherwise we never use this method
+            // because it's inherently racy and has unpredictable results.
             switch (keyEvent.getKeyCode()) {
             case KeyEvent.KEYCODE_ENTER:
                 mCommittedTextBeforeComposingText.append("\n");
@@ -976,47 +970,5 @@ public final class RichInputConnection {
 
     public boolean isCursorPositionKnown() {
         return INVALID_CURSOR_POSITION != mExpectedSelStart;
-    }
-
-    /**
-     * Work around a bug that was present before Jelly Bean upon rotation.
-     *
-     * Before Jelly Bean, there is a bug where setComposingRegion and other committing
-     * functions on the input connection get ignored until the cursor moves. This method works
-     * around the bug by wiggling the cursor first, which reactivates the connection and has
-     * the subsequent methods work, then restoring it to its original position.
-     *
-     * On platforms on which this method is not present, this is a no-op.
-     */
-    public void maybeMoveTheCursorAroundAndRestoreToWorkaroundABug() {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.JELLY_BEAN) {
-            if (mExpectedSelStart > 0) {
-                mIC.setSelection(mExpectedSelStart - 1, mExpectedSelStart - 1);
-            } else {
-                mIC.setSelection(mExpectedSelStart + 1, mExpectedSelStart + 1);
-            }
-            mIC.setSelection(mExpectedSelStart, mExpectedSelEnd);
-        }
-    }
-
-    /**
-     * Requests the editor to call back {@link InputMethodManager#updateCursorAnchorInfo}.
-     * @param enableMonitor {@code true} to request the editor to call back the method whenever the
-     * cursor/anchor position is changed.
-     * @param requestImmediateCallback {@code true} to request the editor to call back the method
-     * as soon as possible to notify the current cursor/anchor position to the input method.
-     * @return {@code true} if the request is accepted. Returns {@code false} otherwise, which
-     * includes "not implemented" or "rejected" or "temporarily unavailable" or whatever which
-     * prevents the application from fulfilling the request. (TODO: Improve the API when it turns
-     * out that we actually need more detailed error codes)
-     */
-    public boolean requestCursorUpdates(final boolean enableMonitor,
-            final boolean requestImmediateCallback) {
-        mIC = mParent.getCurrentInputConnection();
-        if (!isConnected()) {
-            return false;
-        }
-        return InputConnectionCompatUtils.requestCursorUpdates(
-                mIC, enableMonitor, requestImmediateCallback);
     }
 }

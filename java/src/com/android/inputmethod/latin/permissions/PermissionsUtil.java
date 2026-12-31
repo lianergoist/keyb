@@ -19,7 +19,6 @@ package com.android.inputmethod.latin.permissions;
 import android.app.Activity;
 import android.content.Context;
 import android.content.pm.PackageManager;
-import android.os.Build;
 import androidx.annotation.NonNull;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
@@ -77,11 +76,6 @@ public class PermissionsUtil {
      * Queries if al the permissions are granted for the given permission strings.
      */
     public static boolean checkAllPermissionsGranted(Context context, String... permissions) {
-        if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.LOLLIPOP_MR1) {
-            // For all pre-M devices, we should have all the premissions granted on install.
-            return true;
-        }
-
         for (String permission : permissions) {
             if (ContextCompat.checkSelfPermission(context, permission)
                     != PackageManager.PERMISSION_GRANTED) {

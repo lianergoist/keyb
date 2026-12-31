@@ -62,7 +62,6 @@
     <string name="bigram_prediction" msgid="3973898748907276589">"Návrhy dalšího slova"</string>
     <string name="bigram_prediction_summary" msgid="9119170359306430265">"Návrhy na základě předchozího slova"</string>
     <string name="voice_input" msgid="7725046107052037926">"Klávesa hlasového zadávání"</string>
-    <string name="voice_input_disabled_summary" msgid="6419192385407621291">"Nejsou povoleny žádné metody hlasového vstupu. Zkontrolujte nastavení Jazyky a zadávání."</string>
     <string name="configure_input_method" msgid="4444925520298518217">"Konfigurace metod zadávání"</string>
     <string name="language_selection_title" msgid="6121948605923246957">"Jazyky"</string>
     <string name="help_and_feedback" msgid="5021534846181310255">"Nápověda a zpětná vazba"</string>

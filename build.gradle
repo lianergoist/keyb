@@ -20,7 +20,7 @@ android {
     defaultConfig {
         applicationId = 'dk.rpix.keyb'
         // Keep in sync with java/AndroidManifest.xml and java/Android.bp
-        minSdk = 21
+        minSdk = 26
         targetSdk = 30
         versionCode = 30
         versionName = '1.0'

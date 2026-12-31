@@ -62,7 +62,6 @@
     <string name="bigram_prediction" msgid="3973898748907276589">"Következő szóra vonatkozó javaslatok"</string>
     <string name="bigram_prediction_summary" msgid="9119170359306430265">"Az előző szó felhasználása a javaslatoknál"</string>
     <string name="voice_input" msgid="7725046107052037926">"Hangbeviteli gomb"</string>
-    <string name="voice_input_disabled_summary" msgid="6419192385407621291">"Nincs engedélyezett hangbeviteli módszer. Nézze meg a Nyelvek és bevitel alatti beállításokat."</string>
     <string name="configure_input_method" msgid="4444925520298518217">"Beviteli módok beállítása"</string>
     <string name="language_selection_title" msgid="6121948605923246957">"Nyelvek"</string>
     <string name="help_and_feedback" msgid="5021534846181310255">"Súgó és visszajelzés"</string>

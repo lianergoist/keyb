@@ -62,7 +62,6 @@
     <string name="bigram_prediction" msgid="3973898748907276589">"अगले शब्द के सुझाव"</string>
     <string name="bigram_prediction_summary" msgid="9119170359306430265">"सुझाव बनाने में पिछले शब्द का उपयोग करें"</string>
     <string name="voice_input" msgid="7725046107052037926">"ध्वनि संचालन बटन"</string>
-    <string name="voice_input_disabled_summary" msgid="6419192385407621291">"बोलकर फ़ोन को निर्देश देने का तरीका सक्षम नहीं है. भाषा और इनपुट सेटिंग जाँचें."</string>
     <string name="configure_input_method" msgid="4444925520298518217">"इनपुट का तरीका कॉन्‍फ़िगर करें"</string>
     <string name="language_selection_title" msgid="6121948605923246957">"भाषाएं"</string>
     <string name="help_and_feedback" msgid="5021534846181310255">"सहायता और फ़ीडबैक"</string>

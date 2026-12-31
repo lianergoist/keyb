@@ -62,7 +62,6 @@
     <string name="bigram_prediction" msgid="3973898748907276589">"Подсказывать слова"</string>
     <string name="bigram_prediction_summary" msgid="9119170359306430265">"Предлагать подсказки на основе предыдущего слова"</string>
     <string name="voice_input" msgid="7725046107052037926">"Клавиша голосового ввода"</string>
-    <string name="voice_input_disabled_summary" msgid="6419192385407621291">"Голосовой способ ввода не включен. Проверьте раздел настроек \"Язык и ввод\"."</string>
     <string name="configure_input_method" msgid="4444925520298518217">"Настройка способов ввода"</string>
     <string name="language_selection_title" msgid="6121948605923246957">"Выберите язык"</string>
     <string name="help_and_feedback" msgid="5021534846181310255">"Справка/отзыв"</string>

@@ -62,7 +62,6 @@
     <string name="bigram_prediction" msgid="3973898748907276589">"ਅਗਲਾ-ਸ਼ਬਦ ਸੁਝਾਅ"</string>
     <string name="bigram_prediction_summary" msgid="9119170359306430265">"ਸੁਝਾਅ ਦੇਣ ਵਿੱਚ ਪਿਛਲਾ ਸ਼ਬਦ ਵਰਤੋ"</string>
     <string name="voice_input" msgid="7725046107052037926">"ਅਵਾਜ਼ੀ ਇਨਪੁੱਟ ਕੁੰਜੀ"</string>
-    <string name="voice_input_disabled_summary" msgid="6419192385407621291">"ਕੋਈ ਵੌਇਸ ਇਨਪੁੱਟ ਵਿਧੀਆਂ ਚਾਲੂ ਨਹੀਂ ਕੀਤੀਆਂ ਹਨ। ਭਾਸ਼ਾਵਾਂ ਅਤੇ ਇਨਪੁੱਟ ਸੈਟਿੰਗਾਂ ਦੀ ਜਾਂਚ ਕਰੋ।"</string>
     <string name="configure_input_method" msgid="4444925520298518217">"ਇਨਪੁੱਟ ਵਿਧੀਆਂ ਦੀ ਰੂਪ-ਰੇਖਾ ਬਦਲੋ"</string>
     <string name="language_selection_title" msgid="6121948605923246957">"ਭਾਸ਼ਾਵਾਂ"</string>
     <string name="help_and_feedback" msgid="5021534846181310255">"ਮਦਦ &amp; ਫੀਡਬੈਕ"</string>

@@ -62,7 +62,6 @@
     <string name="bigram_prediction" msgid="3973898748907276589">"આગલા શબ્દનું સૂચન"</string>
     <string name="bigram_prediction_summary" msgid="9119170359306430265">"સૂચનો બનાવવા માટે પહેલાનાં શબ્દનો ઉપયોગ કરો"</string>
     <string name="voice_input" msgid="7725046107052037926">"વૉઇસ ઇનપુટ કી"</string>
-    <string name="voice_input_disabled_summary" msgid="6419192385407621291">"કોઈ વૉઇસ ઇનપુટ પદ્ધતિઓ સક્ષમ કરેલ નથી. ભાષાઓ અને ઇનપુટ સેટિંગ્સને ચેક કરો."</string>
     <string name="configure_input_method" msgid="4444925520298518217">"ઇનપુટ પદ્ધતિઓ ગોઠવો"</string>
     <string name="language_selection_title" msgid="6121948605923246957">"ભાષાઓ"</string>
     <string name="help_and_feedback" msgid="5021534846181310255">"સહાય અને પ્રતિસાદ"</string>

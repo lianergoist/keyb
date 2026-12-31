@@ -23,13 +23,11 @@ import static com.android.inputmethod.latin.common.Constants.Subtype.ExtraValue.
 import static com.android.inputmethod.latin.common.Constants.Subtype.ExtraValue.KEYBOARD_LAYOUT_SET;
 import static com.android.inputmethod.latin.common.Constants.Subtype.ExtraValue.UNTRANSLATABLE_STRING_IN_SUBTYPE_NAME;
 
-import android.os.Build;
 import android.text.TextUtils;
 import android.util.Log;
 import android.view.inputmethod.InputMethodSubtype;
 
 import com.android.inputmethod.annotations.UsedForTesting;
-import com.android.inputmethod.compat.InputMethodSubtypeCompatUtils;
 import com.android.inputmethod.latin.R;
 import com.android.inputmethod.latin.common.StringUtils;
 
@@ -66,9 +64,8 @@ public final class AdditionalSubtypeUtils {
                 localeString, keyboardLayoutSetName, isAsciiCapable, isEmojiCapable);
         final int platformVersionIndependentSubtypeId =
                 getPlatformVersionIndependentSubtypeId(localeString, keyboardLayoutSetName);
-        // NOTE: In KitKat and later, InputMethodSubtypeBuilder#setIsAsciiCapable is also available.
         // TODO: Use InputMethodSubtypeBuilder#setIsAsciiCapable when appropriate.
-        return InputMethodSubtypeCompatUtils.newInputMethodSubtype(nameId,
+        return new InputMethodSubtype(nameId,
                 R.drawable.ic_ime_switcher_dark, localeString, KEYBOARD_MODE,
                 platformVersionDependentExtraValues,
                 false /* isAuxiliary */, false /* overrideImplicitlyEnabledSubtype */,
@@ -181,12 +178,11 @@ public final class AdditionalSubtypeUtils {
         if (isAsciiCapable) {
             extraValueItems.add(ASCII_CAPABLE);
         }
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN &&
-                SubtypeLocaleUtils.isExceptionalLocale(localeString)) {
+        if (SubtypeLocaleUtils.isExceptionalLocale(localeString)) {
             extraValueItems.add(UNTRANSLATABLE_STRING_IN_SUBTYPE_NAME + "=" +
                     SubtypeLocaleUtils.getKeyboardLayoutSetDisplayName(keyboardLayoutSetName));
         }
-        if (isEmojiCapable && Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT) {
+        if (isEmojiCapable) {
             extraValueItems.add(EMOJI_CAPABLE);
         }
         extraValueItems.add(IS_ADDITIONAL_SUBTYPE);

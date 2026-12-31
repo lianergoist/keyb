@@ -62,7 +62,6 @@
     <string name="bigram_prediction" msgid="3973898748907276589">"შემდეგი სიტყვის შეთავაზებები"</string>
     <string name="bigram_prediction_summary" msgid="9119170359306430265">"შეთავაზებებისას წინა სიტყვის გამოყენება"</string>
     <string name="voice_input" msgid="7725046107052037926">"ხმოვანი შეყვანის კლავიში"</string>
-    <string name="voice_input_disabled_summary" msgid="6419192385407621291">"ხმოვანი შეყვანის მეთოდები ჩართული არ არის. შეამოწმეთ ენის და შეყვანის პარამეტრები."</string>
     <string name="configure_input_method" msgid="4444925520298518217">"შეყვანის მეთოდების კონფიგურაცია"</string>
     <string name="language_selection_title" msgid="6121948605923246957">"ენები"</string>
     <string name="help_and_feedback" msgid="5021534846181310255">"დახმარება და უკუკავშირი"</string>
