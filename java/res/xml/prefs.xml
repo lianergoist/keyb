@@ -103,4 +103,8 @@
             android:key="clear_learned_words"
             android:title="@string/clear_learned_words" />
     </PreferenceCategory>
+    <PreferenceScreen
+        android:fragment="com.android.inputmethod.latin.settings.LicensesFragment"
+        android:key="licenses"
+        android:title="@string/licenses" />
 </PreferenceScreen>
