@@ -27,7 +27,6 @@ import android.view.inputmethod.InputMethodInfo;
 import android.view.inputmethod.InputMethodSubtype;
 
 import com.android.inputmethod.keyboard.KeyboardLayoutSet.Builder;
-import com.android.inputmethod.latin.R;
 import com.android.inputmethod.latin.RichInputMethodManager;
 import com.android.inputmethod.latin.RichInputMethodSubtype;
 import com.android.inputmethod.latin.common.Constants;
@@ -63,7 +62,6 @@ public abstract class KeyboardLayoutSetTestsBase extends AndroidTestCase {
     };
 
     private RichInputMethodManager mRichImm;
-    private InputMethodSubtype[] mSavedAdditionalSubtypes;
     private int mScreenMetrics;
 
     protected abstract int getKeyboardThemeForTests();
@@ -76,13 +74,8 @@ public abstract class KeyboardLayoutSetTestsBase extends AndroidTestCase {
         RichInputMethodManager.init(context);
         mRichImm = RichInputMethodManager.getInstance();
 
-        // Save and reset additional subtypes preference.
-        mSavedAdditionalSubtypes = mRichImm.getAdditionalSubtypes();
-        final InputMethodSubtype[] predefinedAdditionalSubtypes =
-                AdditionalSubtypeUtils.createAdditionalSubtypesArray(
-                        AdditionalSubtypeUtils.createPrefSubtypes(
-                                res.getStringArray(R.array.predefined_subtypes)));
-        mRichImm.setAdditionalInputMethodSubtypes(predefinedAdditionalSubtypes);
+        mRichImm.setAdditionalInputMethodSubtypes(
+                AdditionalSubtypeUtils.createPredefinedSubtypes());
 
         final KeyboardTheme keyboardTheme = KeyboardTheme.searchKeyboardThemeById(
                 getKeyboardThemeForTests());
@@ -100,8 +93,7 @@ public abstract class KeyboardLayoutSetTestsBase extends AndroidTestCase {
 
     @Override
     protected void tearDown() throws Exception {
-        // Restore additional subtypes preference.
-        mRichImm.setAdditionalInputMethodSubtypes(mSavedAdditionalSubtypes);
+        mRichImm.setAdditionalInputMethodSubtypes(new InputMethodSubtype[0]);
         super.tearDown();
     }
 

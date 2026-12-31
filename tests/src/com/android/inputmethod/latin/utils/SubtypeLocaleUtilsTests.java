@@ -12,6 +12,8 @@
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
  * See the License for the specific language governing permissions and
  * limitations under the License.
+ *
+ * Modified for Rpix Keyboard.
  */
 
 package com.android.inputmethod.latin.utils;
@@ -30,7 +32,6 @@ import androidx.test.InstrumentationRegistry;
 import androidx.test.filters.SmallTest;
 import androidx.test.runner.AndroidJUnit4;
 
-import com.android.inputmethod.latin.R;
 import com.android.inputmethod.latin.RichInputMethodManager;
 import com.android.inputmethod.latin.RichInputMethodSubtype;
 
@@ -50,7 +51,6 @@ public class SubtypeLocaleUtilsTests {
 
     private RichInputMethodManager mRichImm;
     private Resources mRes;
-    private InputMethodSubtype mSavedAddtionalSubtypes[];
 
     InputMethodSubtype EN_US;
     InputMethodSubtype EN_GB;
@@ -84,13 +84,8 @@ public class SubtypeLocaleUtilsTests {
         RichInputMethodManager.init(context);
         mRichImm = RichInputMethodManager.getInstance();
 
-        // Save and reset additional subtypes
-        mSavedAddtionalSubtypes = mRichImm.getAdditionalSubtypes();
-        final InputMethodSubtype[] predefinedAddtionalSubtypes =
-                AdditionalSubtypeUtils.createAdditionalSubtypesArray(
-                        AdditionalSubtypeUtils.createPrefSubtypes(
-                                mRes.getStringArray(R.array.predefined_subtypes)));
-        mRichImm.setAdditionalInputMethodSubtypes(predefinedAddtionalSubtypes);
+        mRichImm.setAdditionalInputMethodSubtypes(
+                AdditionalSubtypeUtils.createPredefinedSubtypes());
 
         final InputMethodInfo imi = mRichImm.getInputMethodInfoOfThisIme();
         final int subtypeCount = imi.getSubtypeCount();
@@ -150,8 +145,7 @@ public class SubtypeLocaleUtilsTests {
 
     @After
     public void tearDown() throws Exception {
-        // Restore additional subtypes.
-        mRichImm.setAdditionalInputMethodSubtypes(mSavedAddtionalSubtypes);
+        mRichImm.setAdditionalInputMethodSubtypes(new InputMethodSubtype[0]);
     }
 
     @Test

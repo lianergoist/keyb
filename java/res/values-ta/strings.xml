@@ -71,17 +71,6 @@
     <string name="subtype_no_language_pcqwerty" msgid="6021681322207866486">"அகரவரிசை (பிசி)"</string>
     <string name="subtype_emoji" msgid="3021958791567267290">"எமோஜி"</string>
     <string name="keyboard_theme" msgid="6760202984936877690">"விசைப்பலகை தீம்"</string>
-    <string name="custom_input_styles_title" msgid="4825941816075899639">"தனிப்பயன் உள்ளீட்டு நடைகள்"</string>
-    <string name="add_style" msgid="8304208538938230889">"நடையைச் சேர்"</string>
-    <string name="add" msgid="6822705504410731743">"சேர்"</string>
-    <string name="remove" msgid="4473717811376496460">"அகற்று"</string>
-    <string name="save" msgid="1396012053841537145">"சேமி"</string>
-    <string name="subtype_locale" msgid="705244739623031884">"மொழி"</string>
-    <string name="keyboard_layout_set" msgid="1637617996906076019">"தளவமைப்பு"</string>
-    <string name="custom_input_style_note_message" msgid="7172574301336711360">"உங்கள் தனிப்பயன் உள்ளீட்டு நடையை பயன்படுத்த தொடங்கும் முன்பு, அதை இயக்க வேண்டும். அதை இப்போது இயக்க விரும்புகிறீர்களா?"</string>
-    <string name="enable" msgid="3465950915897490353">"இயக்கு"</string>
-    <string name="not_now" msgid="6385104011963838405">"இப்பொழுது வேண்டாம்"</string>
-    <string name="custom_input_style_already_exists" msgid="691995042134481799">"இதே உள்ளீட்டு நடை ஏற்கனவே உள்ளது: <xliff:g id="INPUT_STYLE_NAME">%s</xliff:g>"</string>
     <string name="button_default" msgid="4824983794085575316">"இயல்புநிலை"</string>
     <string name="setup_welcome_title" msgid="6678758294706106216">"<xliff:g id="APPLICATION_NAME">%s</xliff:g> பயன்பாட்டிற்கு வரவேற்கிறோம்"</string>
     <string name="setup_start_action" msgid="4261815646635054773">"தொடங்குக"</string>

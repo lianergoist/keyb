@@ -71,17 +71,6 @@
     <string name="subtype_no_language_pcqwerty" msgid="6021681322207866486">"alfabetoa (PC)"</string>
     <string name="subtype_emoji" msgid="3021958791567267290">"Emojiak"</string>
     <string name="keyboard_theme" msgid="6760202984936877690">"Teklatuaren gaia"</string>
-    <string name="custom_input_styles_title" msgid="4825941816075899639">"Idazketa-estilo pertsonalizatuak"</string>
-    <string name="add_style" msgid="8304208538938230889">"Gehitu estiloa"</string>
-    <string name="add" msgid="6822705504410731743">"Gehitu"</string>
-    <string name="remove" msgid="4473717811376496460">"Kendu"</string>
-    <string name="save" msgid="1396012053841537145">"Gorde"</string>
-    <string name="subtype_locale" msgid="705244739623031884">"Hizkuntza"</string>
-    <string name="keyboard_layout_set" msgid="1637617996906076019">"Diseinua"</string>
-    <string name="custom_input_style_note_message" msgid="7172574301336711360">"Idazketa-estilo pertsonalizatua gaitu behar duzu erabiltzen hasi aurretik. Estiloa gaitu nahi duzu?"</string>
-    <string name="enable" msgid="3465950915897490353">"Gaitu"</string>
-    <string name="not_now" msgid="6385104011963838405">"Orain ez"</string>
-    <string name="custom_input_style_already_exists" msgid="691995042134481799">"Idazketa-estilo hori badago lehendik ere: <xliff:g id="INPUT_STYLE_NAME">%s</xliff:g>"</string>
     <string name="button_default" msgid="4824983794085575316">"Lehenetsia"</string>
     <string name="setup_welcome_title" msgid="6678758294706106216">"Ongi etorri <xliff:g id="APPLICATION_NAME">%s</xliff:g> aplikaziora"</string>
     <string name="setup_start_action" msgid="4261815646635054773">"Hasi erabiltzen"</string>

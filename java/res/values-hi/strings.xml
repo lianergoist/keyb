@@ -71,17 +71,6 @@
     <string name="subtype_no_language_pcqwerty" msgid="6021681322207866486">"वर्णाक्षर (PC)"</string>
     <string name="subtype_emoji" msgid="3021958791567267290">"Emoji"</string>
     <string name="keyboard_theme" msgid="6760202984936877690">"कीबोर्ड थीम"</string>
-    <string name="custom_input_styles_title" msgid="4825941816075899639">"आपके मुताबिक इनपुट के तरीके"</string>
-    <string name="add_style" msgid="8304208538938230889">"शैली जोड़ें"</string>
-    <string name="add" msgid="6822705504410731743">"जोड़ें"</string>
-    <string name="remove" msgid="4473717811376496460">"निकालें"</string>
-    <string name="save" msgid="1396012053841537145">"जोड़ें"</string>
-    <string name="subtype_locale" msgid="705244739623031884">"भाषा"</string>
-    <string name="keyboard_layout_set" msgid="1637617996906076019">"लेआउट"</string>
-    <string name="custom_input_style_note_message" msgid="7172574301336711360">"अपने मुताबिक इनपुट के तरीके का इस्तेमाल करने से पहले उसे चालू करना होगा. उसे चालू करना चाहते हैं?"</string>
-    <string name="enable" msgid="3465950915897490353">"चालू करें"</string>
-    <string name="not_now" msgid="6385104011963838405">"रद्द करें"</string>
-    <string name="custom_input_style_already_exists" msgid="691995042134481799">"ऐसी ही इनपुट शैली पहले से मौजूद है: <xliff:g id="INPUT_STYLE_NAME">%s</xliff:g>"</string>
     <string name="button_default" msgid="4824983794085575316">"सामान्य"</string>
     <string name="setup_welcome_title" msgid="6678758294706106216">"<xliff:g id="APPLICATION_NAME">%s</xliff:g> में आपका स्वागत है"</string>
     <string name="setup_start_action" msgid="4261815646635054773">"आरंभ करें"</string>

@@ -29,7 +29,6 @@ import android.text.TextUtils;
 import android.util.Log;
 import android.view.inputmethod.InputMethodSubtype;
 
-import com.android.inputmethod.annotations.UsedForTesting;
 import com.android.inputmethod.latin.R;
 import com.android.inputmethod.latin.common.StringUtils;
 
@@ -45,9 +44,15 @@ public final class AdditionalSubtypeUtils {
         // This utility class is not publicly instantiable.
     }
 
-    @UsedForTesting
     public static boolean isAdditionalSubtype(final InputMethodSubtype subtype) {
         return subtype.containsExtraValueKey(IS_ADDITIONAL_SUBTYPE);
+    }
+
+    /**
+     * Returns additional subtypes that make sure that a language can have several layouts.
+     */
+    public static InputMethodSubtype[] createPredefinedSubtypes() {
+        return createAdditionalSubtypesArray("de:qwerty;fr:qwertz");
     }
 
     private static final String LOCALE_AND_LAYOUT_SEPARATOR = ":";

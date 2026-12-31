@@ -101,13 +101,6 @@ public final class SettingsFragment extends InputMethodSettingsFragment
     }
 
     @Override
-    public void onResume() {
-        super.onResume();
-        CustomInputStyleSettingsFragment.updateCustomInputStylesSummary(
-                findPreference(Settings.PREF_CUSTOM_INPUT_STYLES));
-    }
-
-    @Override
     public void onDestroy() {
         getPreferenceManager().getSharedPreferences()
                 .unregisterOnSharedPreferenceChangeListener(this);

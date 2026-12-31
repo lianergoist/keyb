@@ -15,8 +15,8 @@ It is not published, endorsed or supported by Google.
   type. They are stored on the device only.
 - No internet permission
 
-Compared to LatinIME, gesture typing, typo correction, the bundled dictionaries and the native
-(C++) code have been removed.
+Compared to LatinIME, gesture typing, custom input styles, typo correction, the bundled dictionaries
+and the native (C++) code have been removed.
 
 ## Word lists
 

@@ -37,10 +37,6 @@
             android:title="@string/prefs_keyboard_height_scale"
             latin:minValue="50"
             latin:maxValue="120" /> <!-- percentage -->
-        <PreferenceScreen
-            android:fragment="com.android.inputmethod.latin.settings.CustomInputStyleSettingsFragment"
-            android:key="custom_input_styles"
-            android:title="@string/custom_input_styles_title" />
     </PreferenceCategory>
     <PreferenceCategory
         android:title="@string/settings_screen_preferences">

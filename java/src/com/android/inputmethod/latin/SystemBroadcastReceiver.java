@@ -23,10 +23,12 @@ import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.preference.PreferenceManager;
 import android.util.Log;
 import android.view.inputmethod.InputMethodSubtype;
 
 import com.android.inputmethod.keyboard.KeyboardLayoutSet;
+import com.android.inputmethod.latin.settings.Settings;
 import com.android.inputmethod.latin.setup.SetupActivity;
 
 /**
@@ -44,12 +46,12 @@ public final class SystemBroadcastReceiver extends BroadcastReceiver {
         final String intentAction = intent.getAction();
         if (Intent.ACTION_MY_PACKAGE_REPLACED.equals(intentAction)) {
             Log.i(TAG, "Package has been replaced: " + context.getPackageName());
-            // Need to restore additional subtypes because system always clears additional
-            // subtypes when the package is replaced.
+            // Remove the extra keyboards that were added with a setting of an earlier version.
+            Settings.removeCustomInputStyles(
+                    PreferenceManager.getDefaultSharedPreferences(context));
             RichInputMethodManager.init(context);
-            final RichInputMethodManager richImm = RichInputMethodManager.getInstance();
-            final InputMethodSubtype[] additionalSubtypes = richImm.getAdditionalSubtypes();
-            richImm.setAdditionalInputMethodSubtypes(additionalSubtypes);
+            RichInputMethodManager.getInstance().setAdditionalInputMethodSubtypes(
+                    new InputMethodSubtype[0]);
             showAppIcon(context);
         } else if (Intent.ACTION_LOCALE_CHANGED.equals(intentAction)) {
             Log.i(TAG, "System locale changed");
