@@ -18,6 +18,7 @@ package com.android.inputmethod.keyboard;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.content.res.Configuration;
 import android.preference.PreferenceManager;
 import android.util.Log;
 
@@ -26,33 +27,27 @@ import com.android.inputmethod.latin.R;
 public final class KeyboardTheme {
     private static final String TAG = KeyboardTheme.class.getSimpleName();
 
-    static final String KEYBOARD_THEME_KEY = "pref_keyboard_theme_20140509";
+    public static final String KEYBOARD_THEME_KEY = "pref_keyboard_theme_20140509";
 
-    // These should be aligned with Keyboard.themeId and Keyboard.Case.keyboardTheme
-    // attributes' values in attrs.xml.
-    public static final int THEME_ID_ICS = 0;
-    public static final int THEME_ID_KLP = 2;
+    // These should be aligned with the values of the Keyboard.themeId attribute in attrs.xml.
     public static final int THEME_ID_LXX_LIGHT = 3;
     public static final int THEME_ID_LXX_DARK = 4;
-    public static final int DEFAULT_THEME_ID = THEME_ID_LXX_LIGHT;
+    // Not a theme of its own: follows the dark mode of the system.
+    static final int THEME_ID_SYSTEM = -1;
 
     // These should be aligned with keyboard_theme_ids in keyboard-themes.xml.
     private static final KeyboardTheme[] KEYBOARD_THEMES = {
-        new KeyboardTheme(THEME_ID_ICS, "ICS", R.style.KeyboardTheme_ICS),
-        new KeyboardTheme(THEME_ID_KLP, "KLP", R.style.KeyboardTheme_KLP),
-        new KeyboardTheme(THEME_ID_LXX_LIGHT, "LXXLight", R.style.KeyboardTheme_LXX_Light),
-        new KeyboardTheme(THEME_ID_LXX_DARK, "LXXDark", R.style.KeyboardTheme_LXX_Dark),
+        new KeyboardTheme(THEME_ID_LXX_LIGHT, R.style.KeyboardTheme_LXX_Light),
+        new KeyboardTheme(THEME_ID_LXX_DARK, R.style.KeyboardTheme_LXX_Dark),
     };
 
     public final int mThemeId;
     public final int mStyleId;
-    public final String mThemeName;
 
     // Note: The themeId should be aligned with "themeId" attribute of Keyboard style
     // in values/themes-<style>.xml.
-    private KeyboardTheme(final int themeId, final String themeName, final int styleId) {
+    private KeyboardTheme(final int themeId, final int styleId) {
         mThemeId = themeId;
-        mThemeName = themeName;
         mStyleId = styleId;
     }
 
@@ -77,35 +72,32 @@ public final class KeyboardTheme {
         return null;
     }
 
-    public static String getKeyboardThemeName(final int themeId) {
-        return searchKeyboardThemeById(themeId).mThemeName;
-    }
-
-    public static void saveKeyboardThemeId(final int themeId, final SharedPreferences prefs) {
-        prefs.edit().putString(KEYBOARD_THEME_KEY, Integer.toString(themeId)).apply();
-    }
-
     public static KeyboardTheme getKeyboardTheme(final Context context) {
-        return getKeyboardTheme(PreferenceManager.getDefaultSharedPreferences(context));
+        final int nightMode = context.getResources().getConfiguration().uiMode
+                & Configuration.UI_MODE_NIGHT_MASK;
+        return getKeyboardTheme(PreferenceManager.getDefaultSharedPreferences(context),
+                nightMode == Configuration.UI_MODE_NIGHT_YES);
     }
 
-    /* package private for testing */
-    static KeyboardTheme getKeyboardTheme(final SharedPreferences prefs) {
+    static KeyboardTheme getKeyboardTheme(final SharedPreferences prefs,
+            final boolean isSystemInDarkMode) {
         final String themeIdString = prefs.getString(KEYBOARD_THEME_KEY, null);
-        if (themeIdString == null) {
-            return searchKeyboardThemeById(DEFAULT_THEME_ID);
-        }
-        try {
-            final KeyboardTheme theme = searchKeyboardThemeById(Integer.parseInt(themeIdString));
-            if (theme != null) {
-                return theme;
+        if (themeIdString != null) {
+            try {
+                final int themeId = Integer.parseInt(themeIdString);
+                final KeyboardTheme theme = searchKeyboardThemeById(themeId);
+                if (theme != null) {
+                    return theme;
+                }
+                if (themeId != THEME_ID_SYSTEM) {
+                    Log.w(TAG, "Unknown keyboard theme in preference: " + themeIdString);
+                    prefs.edit().remove(KEYBOARD_THEME_KEY).apply();
+                }
+            } catch (final NumberFormatException e) {
+                Log.w(TAG, "Illegal keyboard theme in preference: " + themeIdString, e);
+                prefs.edit().remove(KEYBOARD_THEME_KEY).apply();
             }
-            Log.w(TAG, "Unknown keyboard theme in preference: " + themeIdString);
-        } catch (final NumberFormatException e) {
-            Log.w(TAG, "Illegal keyboard theme in preference: " + themeIdString, e);
         }
-        // Remove preference that contains unknown or illegal theme id.
-        prefs.edit().remove(KEYBOARD_THEME_KEY).apply();
-        return searchKeyboardThemeById(DEFAULT_THEME_ID);
+        return searchKeyboardThemeById(isSystemInDarkMode ? THEME_ID_LXX_DARK : THEME_ID_LXX_LIGHT);
     }
 }

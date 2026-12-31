@@ -22,7 +22,6 @@ import android.util.Pair;
 import android.view.KeyEvent;
 
 import com.android.inputmethod.keyboard.KeyboardSwitcher;
-import com.android.inputmethod.latin.settings.Settings;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -151,10 +150,8 @@ final class EmojiAltPhysicalKeyDetector {
             Log.d(TAG, "onKeyDown(): " + keyEvent);
         }
 
-        if (shouldProcessEvent(keyEvent)) {
-            for (EmojiHotKeys hotKeys : mHotKeysList) {
-                hotKeys.onKeyDown(keyEvent);
-            }
+        for (EmojiHotKeys hotKeys : mHotKeysList) {
+            hotKeys.onKeyDown(keyEvent);
         }
     }
 
@@ -163,23 +160,9 @@ final class EmojiAltPhysicalKeyDetector {
             Log.d(TAG, "onKeyUp(): " + keyEvent);
         }
 
-        if (shouldProcessEvent(keyEvent)) {
-            for (EmojiHotKeys hotKeys : mHotKeysList) {
-                hotKeys.onKeyUp(keyEvent);
-            }
+        for (EmojiHotKeys hotKeys : mHotKeysList) {
+            hotKeys.onKeyUp(keyEvent);
         }
-    }
-
-    private static boolean shouldProcessEvent(@Nonnull final KeyEvent keyEvent) {
-        if (!Settings.getInstance().getCurrent().mEnableEmojiAltPhysicalKey) {
-            // The feature is disabled.
-            if (DEBUG) {
-                Log.d(TAG, "shouldProcessEvent(): Disabled");
-            }
-            return false;
-        }
-
-        return true;
     }
 
     private static HotKeySet parseHotKeys(

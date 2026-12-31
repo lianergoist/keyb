@@ -46,12 +46,10 @@ public interface DictionaryFacilitator {
 
     public static final String[] ALL_DICTIONARY_TYPES = new String[] {
             Dictionary.TYPE_MAIN,
-            Dictionary.TYPE_CONTACTS,
             Dictionary.TYPE_USER_HISTORY,
             Dictionary.TYPE_USER};
 
     public static final String[] DYNAMIC_DICTIONARY_TYPES = new String[] {
-            Dictionary.TYPE_CONTACTS,
             Dictionary.TYPE_USER_HISTORY,
             Dictionary.TYPE_USER};
 
@@ -100,12 +98,9 @@ public interface DictionaryFacilitator {
 
     Locale getLocale();
 
-    boolean usesContacts();
-
     void resetDictionaries(
             final Context context,
             final Locale newLocale,
-            final boolean useContactsDict,
             final boolean usePersonalizedDicts,
             final boolean forceReloadMainDictionary,
             final String dictNamePrefix,
@@ -159,7 +154,6 @@ public interface DictionaryFacilitator {
 
     String dump(final Context context);
 
-    void dumpDictionaryForDebug(final String dictName);
 
     @Nonnull List<DictionaryStats> getDictionaryStats(final Context context);
 }

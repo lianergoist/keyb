@@ -23,6 +23,7 @@ import android.view.View;
 import android.widget.LinearLayout;
 
 import com.android.inputmethod.latin.R;
+import com.android.inputmethod.latin.settings.Settings;
 import com.android.inputmethod.latin.utils.ResourceUtils;
 
 final class EmojiLayoutParams {
@@ -40,23 +41,24 @@ final class EmojiLayoutParams {
 
     public EmojiLayoutParams(final Context context) {
         final Resources res = context.getResources();
-        final int defaultKeyboardHeight = ResourceUtils.getDefaultKeyboardHeight(res);
+        final int keyboardHeight = ResourceUtils.getKeyboardHeight(
+                res, Settings.getInstance().getCurrent());
         final int defaultKeyboardWidth = ResourceUtils.getDefaultKeyboardWidth(context);
         mKeyVerticalGap = (int) res.getFraction(R.fraction.config_key_vertical_gap_holo,
-                defaultKeyboardHeight, defaultKeyboardHeight);
+                keyboardHeight, keyboardHeight);
         mBottomPadding = (int) res.getFraction(R.fraction.config_keyboard_bottom_padding_holo,
-                defaultKeyboardHeight, defaultKeyboardHeight);
+                keyboardHeight, keyboardHeight);
         mTopPadding = (int) res.getFraction(R.fraction.config_keyboard_top_padding_holo,
-                defaultKeyboardHeight, defaultKeyboardHeight);
+                keyboardHeight, keyboardHeight);
         mKeyHorizontalGap = (int) (res.getFraction(R.fraction.config_key_horizontal_gap_holo,
                 defaultKeyboardWidth, defaultKeyboardWidth));
         mEmojiCategoryPageIdViewHeight =
                 (int) (res.getDimension(R.dimen.config_emoji_category_page_id_height));
-        final int baseheight = defaultKeyboardHeight - mBottomPadding - mTopPadding
+        final int baseheight = keyboardHeight - mBottomPadding - mTopPadding
                 + mKeyVerticalGap;
         mEmojiActionBarHeight = baseheight / DEFAULT_KEYBOARD_ROWS
                 - (mKeyVerticalGap - mBottomPadding) / 2;
-        mEmojiPagerHeight = defaultKeyboardHeight - mEmojiActionBarHeight
+        mEmojiPagerHeight = keyboardHeight - mEmojiActionBarHeight
                 - mEmojiCategoryPageIdViewHeight;
         mEmojiPagerBottomMargin = 0;
         mEmojiKeyboardHeight = mEmojiPagerHeight - mEmojiPagerBottomMargin - 1;

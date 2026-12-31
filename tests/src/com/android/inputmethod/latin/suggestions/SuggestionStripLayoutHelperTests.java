@@ -33,12 +33,7 @@ import org.junit.runner.RunWith;
 @RunWith(AndroidJUnit4.class)
 public class SuggestionStripLayoutHelperTests {
     private static void confirmShowTypedWord(final String message, final int inputType) {
-        assertFalse(message, SuggestionStripLayoutHelper.shouldOmitTypedWord(
-                inputType,
-                false /* shouldShowUiToAcceptTypedWord */));
-        assertFalse(message, SuggestionStripLayoutHelper.shouldOmitTypedWord(
-                inputType,
-                true /* shouldShowUiToAcceptTypedWord */));
+        assertFalse(message, SuggestionStripLayoutHelper.shouldOmitTypedWord(inputType));
     }
 
     @Test
@@ -53,12 +48,8 @@ public class SuggestionStripLayoutHelperTests {
 
     @Test
     public void testShouldOmitTypedWordWhileTyping() {
-        assertFalse("typing", SuggestionStripLayoutHelper.shouldOmitTypedWord(
-                SuggestedWords.INPUT_STYLE_TYPING,
-                false /* shouldShowUiToAcceptTypedWord */));
         assertTrue("typing", SuggestionStripLayoutHelper.shouldOmitTypedWord(
-                SuggestedWords.INPUT_STYLE_TYPING,
-                true /* shouldShowUiToAcceptTypedWord */));
+                SuggestedWords.INPUT_STYLE_TYPING));
     }
 
     // Note that this unit test assumes that the number of suggested words in the suggestion strip

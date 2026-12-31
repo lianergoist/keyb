@@ -21,28 +21,17 @@
 <resources xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="english_ime_input_options" msgid="4262655277902459172">"Giriş seçenekleri"</string>
-    <string name="use_contacts_for_spellchecking_option_title" msgid="5006788115094214047">"Kişi adlarını denetle"</string>
-    <string name="use_contacts_for_spellchecking_option_summary" msgid="3637428873952490597">"Yazım denetleyici, kişi listenizdeki girişleri kullanır"</string>
     <string name="vibrate_on_keypress" msgid="4198642474308147572">"Tuşa basıldığında titret"</string>
     <string name="sound_on_keypress" msgid="961585885443836044">"Tuşa basıldığında ses çıkar"</string>
     <string name="popup_on_keypress" msgid="8957173605079893697">"Tuşa basıldığında pop-up aç"</string>
     <string name="settings_screen_preferences" msgid="2651344303433215540">"Tercihler"</string>
     <string name="settings_screen_appearance" msgid="5433429477750100471">"Görünüm ve Düzenler"</string>
     <string name="settings_screen_correction" msgid="5457740749558200546">"Metin düzeltme"</string>
-    <string name="settings_screen_advanced" msgid="2905347720063899478">"Gelişmiş"</string>
     <string name="settings_screen_theme" msgid="6744206826660778092">"Tema"</string>
-    <string name="enable_split_keyboard" msgid="7299522384075400050">"Bölünmüş klavyeyi etkinleştir"</string>
     <string name="include_other_imes_in_language_switch_list" msgid="2523063290372613355">"Diğer giriş yöntemine geç"</string>
     <string name="include_other_imes_in_language_switch_list_summary" msgid="478140358131075690">"Dil geçiş tuşu diğer giriş yöntemlerini de kapsar"</string>
     <string name="show_language_switch_key" msgid="8756330695904259459">"Dil değiştirme tuşu"</string>
     <string name="show_language_switch_key_summary" msgid="8384511980090372506">"Birden fazla giriş dili etkin olduğunda göster"</string>
-    <string name="key_preview_popup_dismiss_delay" msgid="8614997927810442853">"Tuş popup\'ının kapatılmasını geciktirme"</string>
-    <string name="key_preview_popup_dismiss_no_delay" msgid="432663218827821108">"Gecikme yok"</string>
-    <string name="key_preview_popup_dismiss_default_delay" msgid="5550664463804963104">"Varsayılan"</string>
-    <string name="abbreviation_unit_milliseconds" msgid="3255301845626146979">"<xliff:g id="MILLISECONDS">%s</xliff:g> ms"</string>
-    <string name="settings_system_default" msgid="677003402757146199">"Sistem varsayılanı"</string>
-    <string name="use_contacts_dict" msgid="1625971825786907643">"Kişi Adları öner"</string>
-    <string name="use_contacts_dict_summary" msgid="3820744038619192013">"Öneri ve düzeltmeler için Kişiler\'deki adları kullan"</string>
     <string name="use_personalized_dicts" msgid="7400413665774169711">"Kişisel öneriler"</string>
     <string name="use_double_space_period" msgid="7172135098923900609">"Çift boşlukla nokta ekle"</string>
     <string name="use_double_space_period_summary" msgid="7812112507596640969">"Boşluk çubuğuna iki kez dokunmak nokta ve ardından bir boşluk ekler"</string>
@@ -51,16 +40,12 @@
     <string name="edit_personal_dictionary" msgid="7587143150525708396">"Kişisel sözlük"</string>
     <string name="prefs_show_suggestions" msgid="1283142612397683159">"Düzeltme önerilerini göster"</string>
     <string name="prefs_show_suggestions_summary" msgid="9066941288258400606">"Yazarken, önerilen kelimeleri görüntüle"</string>
-    <string name="prefs_block_potentially_offensive_title" msgid="4773164613955867072">"Rahatsız edici kelimeleri engelle"</string>
-    <string name="prefs_block_potentially_offensive_summary" msgid="4742951880365181110">"Rahatsız edici olabilecek kelimeleri önermez"</string>
     <string name="auto_correction" msgid="4585482324756913868">"Otomatik düzelt"</string>
     <string name="auto_correction_summary" msgid="2460455056470633907">"Boşluk tuşu ve noktalama işaretleri yanlış yazılan kelimeleri otomatikman düzeltir"</string>
     <string name="auto_correction_threshold_mode_off" msgid="3439365513347374953">"Kapalı"</string>
     <string name="auto_correction_threshold_mode_modest" msgid="2760377181788020652">"Ölçülü"</string>
     <string name="auto_correction_threshold_mode_aggressive" msgid="1318808016356749967">"Geniş ölçekte"</string>
     <string name="auto_correction_threshold_mode_very_aggressive" msgid="1002799845510475500">"Çok geniş ölçekte"</string>
-    <string name="bigram_prediction" msgid="3973898748907276589">"Sonraki kelime önerileri"</string>
-    <string name="bigram_prediction_summary" msgid="9119170359306430265">"Öneride bulunurken önceki kelimeyi kullanır"</string>
     <string name="voice_input" msgid="7725046107052037926">"Ses girişi tuşu"</string>
     <string name="configure_input_method" msgid="4444925520298518217">"Giriş yöntemlerini yapılandır"</string>
     <string name="language_selection_title" msgid="6121948605923246957">"Diller"</string>
@@ -101,11 +86,6 @@
     <string name="enable" msgid="3465950915897490353">"Etkinleştir"</string>
     <string name="not_now" msgid="6385104011963838405">"Şimdi değil"</string>
     <string name="custom_input_style_already_exists" msgid="691995042134481799">"Aynı giriş stili zaten var: <xliff:g id="INPUT_STYLE_NAME">%s</xliff:g>"</string>
-    <string name="prefs_keypress_vibration_duration_settings" msgid="1191846765985854173">"Tuşa basma titreşim süresi"</string>
-    <string name="prefs_keypress_sound_volume_settings" msgid="871310008809673416">"Tuşa basma ses seviyesi"</string>
-    <string name="prefs_key_longpress_timeout_settings" msgid="5901254294943018798">"Tuşa uzun basma gecikmesi"</string>
-    <string name="prefs_enable_emoji_alt_physical_key" msgid="2935264131313540056">"Fiziksel klavye için emoji"</string>
-    <string name="prefs_enable_emoji_alt_physical_key_summary" msgid="1002326516601127090">"Fiziksel Alt tuşu, emoji paletini gösterir"</string>
     <string name="button_default" msgid="4824983794085575316">"Varsayılan"</string>
     <string name="setup_welcome_title" msgid="6678758294706106216">"<xliff:g id="APPLICATION_NAME">%s</xliff:g> uygulamasına hoş geldiniz"</string>
     <string name="setup_start_action" msgid="4261815646635054773">"Başlayın"</string>
@@ -122,13 +102,10 @@
     <string name="setup_step3_instruction" msgid="6738330437227290519">"Artık <xliff:g id="APPLICATION_NAME">%s</xliff:g> ile tüm favori uygulamalarınızda yazabilirsiniz."</string>
     <string name="setup_step3_action" msgid="1049832326490515701">"Ek dilleri yapılandırın"</string>
     <string name="setup_finish_action" msgid="4208185697271120108">"Tamamlandı"</string>
-    <string name="show_setup_wizard_icon" msgid="2985876024078390815">"Uygulama simgesini göster"</string>
-    <string name="show_setup_wizard_icon_summary" msgid="714961006007836349">"Uygulama simgesini başlatıcıda gösterir"</string>
     <string name="app_name" msgid="1388609705083271907">"Sözlük Sağlayıcı"</string>
     <string name="message_updating" msgid="7158989361989504143">"Güncellemeler denetleniyor"</string>
     <string name="cancel" msgid="5611033781118852820">"İptal"</string>
     <string name="go_to_settings" msgid="3019191145506686424">"Ayarlar"</string>
-    <string name="version_text" msgid="3213200439763585436">"Sürüm <xliff:g id="VERSION_NUMBER">%1$s</xliff:g>"</string>
     <string name="user_dict_settings_add_menu_title" msgid="2094235623352820667">"Ekle"</string>
     <string name="user_dict_settings_add_dialog_title" msgid="2721075588858235712">"Sözlüğe ekle"</string>
     <string name="user_dict_settings_add_screen_title" msgid="3777988967870363317">"Kelime öbeği"</string>

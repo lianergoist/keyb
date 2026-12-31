@@ -17,20 +17,38 @@
 package com.android.inputmethod.latin.settings;
 
 import android.app.Activity;
+import android.app.backup.BackupManager;
+import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
+import android.content.SharedPreferences.OnSharedPreferenceChangeListener;
+import android.content.pm.PackageManager;
+import android.content.res.Resources;
 import android.os.Bundle;
+import android.preference.Preference;
 import android.preference.PreferenceScreen;
 import android.provider.Settings.Secure;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
 
+import com.android.inputmethod.latin.AudioAndHapticFeedbackManager;
 import com.android.inputmethod.latin.R;
+import com.android.inputmethod.latin.RichInputMethodManager;
+import com.android.inputmethod.latin.userdictionary.UserDictionaryList;
+import com.android.inputmethod.latin.userdictionary.UserDictionarySettings;
 import com.android.inputmethod.latin.utils.ApplicationUtils;
 import com.android.inputmethod.latin.utils.FeedbackUtils;
 import com.android.inputmethodcommon.InputMethodSettingsFragment;
 
-public final class SettingsFragment extends InputMethodSettingsFragment {
+import java.util.Locale;
+import java.util.TreeSet;
+
+/**
+ * The settings screen of the keyboard.
+ */
+public final class SettingsFragment extends InputMethodSettingsFragment
+        implements OnSharedPreferenceChangeListener {
     // We don't care about menu grouping.
     private static final int NO_MENU_GROUP = Menu.NONE;
     // The first menu item id and order.
@@ -48,6 +66,118 @@ public final class SettingsFragment extends InputMethodSettingsFragment {
         final PreferenceScreen preferenceScreen = getPreferenceScreen();
         preferenceScreen.setTitle(
                 ApplicationUtils.getActivityTitleResId(getActivity(), SettingsActivity.class));
+
+        // When we are called from the Settings application but we are not already running, some
+        // singleton and utility classes may not have been initialized.  We have to call
+        // initialization method of these classes here. See {@link LatinIME#onCreate()}.
+        final Context context = getActivity();
+        RichInputMethodManager.init(context);
+        AudioAndHapticFeedbackManager.init(context);
+
+        final Resources res = getResources();
+        if (!res.getBoolean(R.bool.config_enable_show_voice_key_option)) {
+            removePreference(Settings.PREF_VOICE_INPUT_KEY);
+        }
+        if (!AudioAndHapticFeedbackManager.getInstance().hasVibrator()) {
+            removePreference(Settings.PREF_VIBRATE_ON);
+        }
+        if (!Settings.readFromBuildConfigIfToShowKeyPreviewPopupOption(res)) {
+            removePreference(Settings.PREF_POPUP_ON);
+        }
+        setupKeyboardHeight();
+        setupPersonalDictionary();
+        getPreferenceManager().getSharedPreferences()
+                .registerOnSharedPreferenceChangeListener(this);
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        CustomInputStyleSettingsFragment.updateCustomInputStylesSummary(
+                findPreference(Settings.PREF_CUSTOM_INPUT_STYLES));
+    }
+
+    @Override
+    public void onDestroy() {
+        getPreferenceManager().getSharedPreferences()
+                .unregisterOnSharedPreferenceChangeListener(this);
+        super.onDestroy();
+    }
+
+    @Override
+    public void onSharedPreferenceChanged(final SharedPreferences prefs, final String key) {
+        final Context context = getActivity();
+        if (context != null) {
+            new BackupManager(context).dataChanged();
+        }
+    }
+
+    private void removePreference(final String key) {
+        final Preference preference = findPreference(key);
+        preference.getParent().removePreference(preference);
+    }
+
+    private void setupKeyboardHeight() {
+        final SharedPreferences prefs = getPreferenceManager().getSharedPreferences();
+        final SeekBarDialogPreference pref = (SeekBarDialogPreference)findPreference(
+                Settings.PREF_KEYBOARD_HEIGHT_SCALE);
+        pref.setInterface(new SeekBarDialogPreference.ValueProxy() {
+            private static final float PERCENTAGE_FLOAT = 100.0f;
+
+            @Override
+            public void writeValue(final int value, final String key) {
+                prefs.edit().putFloat(key, value / PERCENTAGE_FLOAT).apply();
+            }
+
+            @Override
+            public void writeDefaultValue(final String key) {
+                prefs.edit().remove(key).apply();
+            }
+
+            @Override
+            public int readValue(final String key) {
+                return Math.round(Settings.readKeyboardHeight(prefs) * PERCENTAGE_FLOAT);
+            }
+
+            @Override
+            public int readDefaultValue(final String key) {
+                return Math.round(Settings.DEFAULT_KEYBOARD_HEIGHT_SCALE * PERCENTAGE_FLOAT);
+            }
+
+            @Override
+            public String getValueText(final int value) {
+                return String.format(Locale.ROOT, "%d%%", value);
+            }
+
+            @Override
+            public void feedbackValue(final int value) {}
+        });
+    }
+
+    /**
+     * Opens our own personal dictionary editor if the system doesn't have one.
+     */
+    private void setupPersonalDictionary() {
+        final Preference pref = findPreference(Settings.PREF_EDIT_PERSONAL_DICTIONARY);
+        final PackageManager pm = getActivity().getPackageManager();
+        if (pm.resolveActivity(pref.getIntent(), PackageManager.MATCH_DEFAULT_ONLY) != null) {
+            return;
+        }
+        final TreeSet<String> localeList =
+                UserDictionaryList.getUserDictionaryLocalesSet(getActivity());
+        if (localeList == null) {
+            // The locale list is null if and only if the user dictionary service is
+            // not present or disabled. In this case we need to remove the preference.
+            removePreference(Settings.PREF_EDIT_PERSONAL_DICTIONARY);
+        } else if (localeList.size() <= 1) {
+            pref.setFragment(UserDictionarySettings.class.getName());
+            // Without a locale {@link UserDictionarySettings} uses the current one.
+            if (localeList.size() == 1) {
+                pref.getExtras().putString("locale", localeList.first());
+            }
+        } else {
+            pref.setFragment(UserDictionaryList.class.getName());
+        }
     }
 
     @Override

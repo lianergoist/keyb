@@ -46,13 +46,12 @@ public class TestsDvorakUrl extends LayoutTestsBase {
     @Override
     protected KeyboardLayoutSet createKeyboardLayoutSet(final InputMethodSubtype subtype,
             final EditorInfo editorInfo, final boolean voiceInputKeyEnabled,
-            final boolean languageSwitchKeyEnabled, final boolean splitLayoutEnabled) {
+            final boolean languageSwitchKeyEnabled) {
         final EditorInfo emailField = new EditorInfo();
         emailField.inputType =
                 InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_URI;
         return super.createKeyboardLayoutSet(
-                subtype, emailField, voiceInputKeyEnabled, languageSwitchKeyEnabled,
-                splitLayoutEnabled);
+                subtype, emailField, voiceInputKeyEnabled, languageSwitchKeyEnabled);
     }
 
     private static class DvorakUrlCustomizer extends EnglishDvorakCustomizer {

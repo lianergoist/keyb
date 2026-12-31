@@ -21,28 +21,17 @@
 <resources xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="english_ime_input_options" msgid="4262655277902459172">"ఇన్‌పుట్ ఎంపికలు"</string>
-    <string name="use_contacts_for_spellchecking_option_title" msgid="5006788115094214047">"పరిచయ పేర్లను వెతకండి"</string>
-    <string name="use_contacts_for_spellchecking_option_summary" msgid="3637428873952490597">"స్పెల్ చెకర్ మీ పరిచయ జాబితా నుండి నమోదులను ఉపయోగిస్తుంది"</string>
     <string name="vibrate_on_keypress" msgid="4198642474308147572">"కీని నొక్కినప్పుడు వైబ్రేట్"</string>
     <string name="sound_on_keypress" msgid="961585885443836044">"కీని నొక్కినప్పుడు ధ్వని"</string>
     <string name="popup_on_keypress" msgid="8957173605079893697">"కీని నొక్కినప్పుడు పాప్‌అప్ చూపు"</string>
     <string name="settings_screen_preferences" msgid="2651344303433215540">"ప్రాధాన్యతలు"</string>
     <string name="settings_screen_appearance" msgid="5433429477750100471">"కనిపించే తీరు &amp; లేఅవుట్‌లు"</string>
     <string name="settings_screen_correction" msgid="5457740749558200546">"వచన సవరణ"</string>
-    <string name="settings_screen_advanced" msgid="2905347720063899478">"అధునాతనం"</string>
     <string name="settings_screen_theme" msgid="6744206826660778092">"థీమ్"</string>
-    <string name="enable_split_keyboard" msgid="7299522384075400050">"విభజన కీబోర్డ్‌ను ప్రారంభించు"</string>
     <string name="include_other_imes_in_language_switch_list" msgid="2523063290372613355">"ఇతర ఇన్‌పుట్ పద్ధతులకు మారండి"</string>
     <string name="include_other_imes_in_language_switch_list_summary" msgid="478140358131075690">"భాష మార్పు కీ ఇతర ఇన్‌పుట్ పద్ధతులను కూడా కవర్ చేస్తుంది"</string>
     <string name="show_language_switch_key" msgid="8756330695904259459">"భాష మార్పు కీ"</string>
     <string name="show_language_switch_key_summary" msgid="8384511980090372506">"బహుళ ఇన్‌పుట్ భాషలు ప్రారంభించబడినప్పుడు చూపు"</string>
-    <string name="key_preview_popup_dismiss_delay" msgid="8614997927810442853">"కీ పాప్‌అప్ తీసివేత ఆలస్యం"</string>
-    <string name="key_preview_popup_dismiss_no_delay" msgid="432663218827821108">"ఆలస్యం లేదు"</string>
-    <string name="key_preview_popup_dismiss_default_delay" msgid="5550664463804963104">"డిఫాల్ట్"</string>
-    <string name="abbreviation_unit_milliseconds" msgid="3255301845626146979">"<xliff:g id="MILLISECONDS">%s</xliff:g>మిసె"</string>
-    <string name="settings_system_default" msgid="677003402757146199">"సిస్టమ్ డిఫాల్ట్"</string>
-    <string name="use_contacts_dict" msgid="1625971825786907643">"పరిచయ పేర్లను సూచించు"</string>
-    <string name="use_contacts_dict_summary" msgid="3820744038619192013">"సూచనలు మరియు సవరణల కోసం పరిచయాల నుండి పేర్లను ఉపయోగించు"</string>
     <string name="use_personalized_dicts" msgid="7400413665774169711">"వ్యక్తిగతీకరించబడిన సూచనలు"</string>
     <string name="use_double_space_period" msgid="7172135098923900609">"రెండు-అంతరాల చుక్క గుర్తు"</string>
     <string name="use_double_space_period_summary" msgid="7812112507596640969">"స్పేస్ బార్‌పై రెండుసార్లు నొక్కడం వలన చుక్క, దాని ప్రక్కన అంతరం చొప్పించబడుతుంది"</string>
@@ -51,16 +40,12 @@
     <string name="edit_personal_dictionary" msgid="7587143150525708396">"వ్యక్తిగత నిఘంటువు"</string>
     <string name="prefs_show_suggestions" msgid="1283142612397683159">"సవరణ సూచనలను చూపు"</string>
     <string name="prefs_show_suggestions_summary" msgid="9066941288258400606">"టైప్ చేసేటప్పుడు సూచిత పదాలను ప్రదర్శించు"</string>
-    <string name="prefs_block_potentially_offensive_title" msgid="4773164613955867072">"కించపరిచే పదాలను బ్లాక్ చేయి"</string>
-    <string name="prefs_block_potentially_offensive_summary" msgid="4742951880365181110">"కించ‌ప‌ర‌చ‌డానికి అవకాశం ఇచ్చే పదాలను సూచించవద్దు"</string>
     <string name="auto_correction" msgid="4585482324756913868">"స్వీయ-సవరణ"</string>
     <string name="auto_correction_summary" msgid="2460455056470633907">"స్పేస్ బార్ మరియు విరామ చిహ్నాలు తప్పుగా టైప్ చేసిన పదాలను ఆటోమేటిక్‌గా సరి చేస్తాయి"</string>
     <string name="auto_correction_threshold_mode_off" msgid="3439365513347374953">"ఆఫ్‌ చేయి"</string>
     <string name="auto_correction_threshold_mode_modest" msgid="2760377181788020652">"మధ్యస్థం"</string>
     <string name="auto_correction_threshold_mode_aggressive" msgid="1318808016356749967">"తీవ్రం"</string>
     <string name="auto_correction_threshold_mode_very_aggressive" msgid="1002799845510475500">"చాలా తీవ్రం"</string>
-    <string name="bigram_prediction" msgid="3973898748907276589">"తర్వాతి-పదం సూచనలు"</string>
-    <string name="bigram_prediction_summary" msgid="9119170359306430265">"సూచనలను రూపొందించడంలో మునుపటి పదాన్ని ఉపయోగించు"</string>
     <string name="voice_input" msgid="7725046107052037926">"వాయిస్ ఇన్‌పుట్ కీ"</string>
     <string name="configure_input_method" msgid="4444925520298518217">"ఇన్‌పుట్ పద్ధతులను కాన్ఫిగర్ చేయండి"</string>
     <string name="language_selection_title" msgid="6121948605923246957">"భాషలు"</string>
@@ -101,11 +86,6 @@
     <string name="enable" msgid="3465950915897490353">"ప్రారంభించండి"</string>
     <string name="not_now" msgid="6385104011963838405">"ఇప్పుడు కాదు"</string>
     <string name="custom_input_style_already_exists" msgid="691995042134481799">"ఇదే ఇన్‌పుట్ శైలి ఇప్పటికే ఉంది: <xliff:g id="INPUT_STYLE_NAME">%s</xliff:g>"</string>
-    <string name="prefs_keypress_vibration_duration_settings" msgid="1191846765985854173">"కీని నొక్కినప్పుడు వైబ్రేషన్ వ్యవధి"</string>
-    <string name="prefs_keypress_sound_volume_settings" msgid="871310008809673416">"కీని నొక్కినప్పుడు చేసే ధ్వని వాల్యూమ్"</string>
-    <string name="prefs_key_longpress_timeout_settings" msgid="5901254294943018798">"కీని ఎక్కువసేపు నొక్కి ఉంచాల్సిన సమయంలో ఆలస్యం"</string>
-    <string name="prefs_enable_emoji_alt_physical_key" msgid="2935264131313540056">"భౌతిక కీబోర్డ్ కోసం ఎమోజి"</string>
-    <string name="prefs_enable_emoji_alt_physical_key_summary" msgid="1002326516601127090">"భౌతిక Alt కీ ఎమోజి ఫలకాన్ని చూపుతుంది"</string>
     <string name="button_default" msgid="4824983794085575316">"డిఫాల్ట్"</string>
     <string name="setup_welcome_title" msgid="6678758294706106216">"<xliff:g id="APPLICATION_NAME">%s</xliff:g>కు స్వాగతం"</string>
     <string name="setup_start_action" msgid="4261815646635054773">"ప్రారంభించండి"</string>
@@ -122,13 +102,10 @@
     <string name="setup_step3_instruction" msgid="6738330437227290519">"ఇప్పుడు మీరు <xliff:g id="APPLICATION_NAME">%s</xliff:g>తో మీకు ఇష్టమైన అన్ని అనువర్తనాల్లో టైప్ చేయవచ్చు."</string>
     <string name="setup_step3_action" msgid="1049832326490515701">"అదనపు భాషలను కాన్ఫిగర్ చేయండి"</string>
     <string name="setup_finish_action" msgid="4208185697271120108">"పూర్తయింది"</string>
-    <string name="show_setup_wizard_icon" msgid="2985876024078390815">"యాప్‌ చిహ్నాన్ని చూపు"</string>
-    <string name="show_setup_wizard_icon_summary" msgid="714961006007836349">"లాంచర్‌లో యాప్‌ చిహ్నాన్ని ప్రదర్శించు"</string>
     <string name="app_name" msgid="1388609705083271907">"నిఘంటువు ప్రదాత"</string>
     <string name="message_updating" msgid="7158989361989504143">"అప్‌డేట్‌ల కోసం తనిఖీ చేస్తోంది"</string>
     <string name="cancel" msgid="5611033781118852820">"రద్దు చేయి"</string>
     <string name="go_to_settings" msgid="3019191145506686424">"సెట్టింగ్‌లు"</string>
-    <string name="version_text" msgid="3213200439763585436">"వెర్షన్ <xliff:g id="VERSION_NUMBER">%1$s</xliff:g>"</string>
     <string name="user_dict_settings_add_menu_title" msgid="2094235623352820667">"జోడించు"</string>
     <string name="user_dict_settings_add_dialog_title" msgid="2721075588858235712">"నిఘంటువుకి జోడించు"</string>
     <string name="user_dict_settings_add_screen_title" msgid="3777988967870363317">"పదబంధం"</string>

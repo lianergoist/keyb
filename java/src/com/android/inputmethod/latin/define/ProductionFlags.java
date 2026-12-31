@@ -28,9 +28,4 @@ public final class ProductionFlags {
      * {@link com.android.inputmethod.latin.SuggestedWords#mRawSuggestions}.
      */
     public static final boolean INCLUDE_RAW_SUGGESTIONS = false;
-
-    /**
-     * When {@code false}, the split keyboard is not yet ready to be enabled.
-     */
-    public static final boolean IS_SPLIT_KEYBOARD_SUPPORTED = true;
 }

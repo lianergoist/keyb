@@ -17,10 +17,9 @@
 package com.android.inputmethod.keyboard;
 
 import static com.android.inputmethod.keyboard.KeyboardTheme.KEYBOARD_THEME_KEY;
-import static com.android.inputmethod.keyboard.KeyboardTheme.THEME_ID_ICS;
-import static com.android.inputmethod.keyboard.KeyboardTheme.THEME_ID_KLP;
 import static com.android.inputmethod.keyboard.KeyboardTheme.THEME_ID_LXX_DARK;
 import static com.android.inputmethod.keyboard.KeyboardTheme.THEME_ID_LXX_LIGHT;
+import static com.android.inputmethod.keyboard.KeyboardTheme.THEME_ID_SYSTEM;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
@@ -68,23 +67,36 @@ public class KeyboardThemeTests {
         mPrefs.edit().putString(KEYBOARD_THEME_KEY, value).commit();
     }
 
+    private void assertTheme(final int expectedThemeId, final boolean isSystemInDarkMode) {
+        assertEquals(expectedThemeId,
+                KeyboardTheme.getKeyboardTheme(mPrefs, isSystemInDarkMode).mThemeId);
+    }
+
     private void assertSelectedTheme(final int themeId) {
-        KeyboardTheme.saveKeyboardThemeId(themeId, mPrefs);
-        assertEquals(themeId, KeyboardTheme.getKeyboardTheme(mPrefs).mThemeId);
+        setPreference(Integer.toString(themeId));
+        assertTheme(themeId, false /* isSystemInDarkMode */);
+        assertTheme(themeId, true /* isSystemInDarkMode */);
         assertEquals(Integer.toString(themeId), mPrefs.getString(KEYBOARD_THEME_KEY, null));
     }
 
     @Test
+    public void testSystemTheme() {
+        setPreference(Integer.toString(THEME_ID_SYSTEM));
+        assertTheme(THEME_ID_LXX_LIGHT, false /* isSystemInDarkMode */);
+        assertTheme(THEME_ID_LXX_DARK, true /* isSystemInDarkMode */);
+        assertEquals(Integer.toString(THEME_ID_SYSTEM), mPrefs.getString(KEYBOARD_THEME_KEY, null));
+    }
+
+    @Test
     public void testSelectedTheme() {
-        assertSelectedTheme(THEME_ID_ICS);
-        assertSelectedTheme(THEME_ID_KLP);
         assertSelectedTheme(THEME_ID_LXX_LIGHT);
         assertSelectedTheme(THEME_ID_LXX_DARK);
     }
 
     private void assertFallsBackToDefaultTheme(final String preference) {
         setPreference(preference);
-        assertEquals(THEME_ID_LXX_LIGHT, KeyboardTheme.getKeyboardTheme(mPrefs).mThemeId);
+        assertTheme(THEME_ID_LXX_LIGHT, false /* isSystemInDarkMode */);
+        assertTheme(THEME_ID_LXX_DARK, true /* isSystemInDarkMode */);
         // An unusable preference must be removed.
         assertFalse(mPrefs.contains(KEYBOARD_THEME_KEY));
     }
@@ -106,8 +118,12 @@ public class KeyboardThemeTests {
 
     @Test
     public void testAllSelectableThemesExist() {
-        for (final int id : getContext().getResources().getIntArray(R.array.keyboard_theme_ids)) {
-            assertNotNull("theme id=" + id, KeyboardTheme.searchKeyboardThemeById(id));
+        for (final String value : getContext().getResources().getStringArray(
+                R.array.keyboard_theme_ids)) {
+            final int id = Integer.parseInt(value);
+            if (id != THEME_ID_SYSTEM) {
+                assertNotNull("theme id=" + id, KeyboardTheme.searchKeyboardThemeById(id));
+            }
         }
     }
 }

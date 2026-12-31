@@ -21,28 +21,17 @@
 <resources xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="english_ime_input_options" msgid="4262655277902459172">"Idazketa-aukerak"</string>
-    <string name="use_contacts_for_spellchecking_option_title" msgid="5006788115094214047">"Bilatu kontaktu-izenak"</string>
-    <string name="use_contacts_for_spellchecking_option_summary" msgid="3637428873952490597">"Ortografia-zuzentzaileak kontaktuak erabiltzen ditu"</string>
     <string name="vibrate_on_keypress" msgid="4198642474308147572">"Egin dar-dar sakatzean"</string>
     <string name="sound_on_keypress" msgid="961585885443836044">"Soinua teklak sakatzean"</string>
     <string name="popup_on_keypress" msgid="8957173605079893697">"Handitu teklak, sakatzean"</string>
     <string name="settings_screen_preferences" msgid="2651344303433215540">"Hobespenak"</string>
     <string name="settings_screen_appearance" msgid="5433429477750100471">"Itxura eta diseinuak"</string>
     <string name="settings_screen_correction" msgid="5457740749558200546">"Testu-zuzenketa"</string>
-    <string name="settings_screen_advanced" msgid="2905347720063899478">"Aurreratuak"</string>
     <string name="settings_screen_theme" msgid="6744206826660778092">"Gaia"</string>
-    <string name="enable_split_keyboard" msgid="7299522384075400050">"Gaitu teklatu banatua"</string>
     <string name="include_other_imes_in_language_switch_list" msgid="2523063290372613355">"Aldatu idazketa-metodoa"</string>
     <string name="include_other_imes_in_language_switch_list_summary" msgid="478140358131075690">"Hizkuntza aldatzeko teklak beste idazketa-metodoetarako ere balio du"</string>
     <string name="show_language_switch_key" msgid="8756330695904259459">"Hizkuntza aldatzeko tekla"</string>
     <string name="show_language_switch_key_summary" msgid="8384511980090372506">"Erakutsi hainbat sarrera-hizkuntza gaituta daudenean"</string>
-    <string name="key_preview_popup_dismiss_delay" msgid="8614997927810442853">"Desagertzeko atzerapena"</string>
-    <string name="key_preview_popup_dismiss_no_delay" msgid="432663218827821108">"Atzerapenik gabe"</string>
-    <string name="key_preview_popup_dismiss_default_delay" msgid="5550664463804963104">"Lehenetsia"</string>
-    <string name="abbreviation_unit_milliseconds" msgid="3255301845626146979">"<xliff:g id="MILLISECONDS">%s</xliff:g> ms"</string>
-    <string name="settings_system_default" msgid="677003402757146199">"Sistemaren balio lehenetsia"</string>
-    <string name="use_contacts_dict" msgid="1625971825786907643">"Iradoki kontaktu-izenak"</string>
-    <string name="use_contacts_dict_summary" msgid="3820744038619192013">"Erabili kontaktuetako izenak iradokizunak eta zuzenketak egiteko"</string>
     <string name="use_personalized_dicts" msgid="7400413665774169711">"Iradokizun pertsonalizatuak"</string>
     <string name="use_double_space_period" msgid="7172135098923900609">"Zuriune bikoitzarekin puntu"</string>
     <string name="use_double_space_period_summary" msgid="7812112507596640969">"Zuriune-tekla bi aldiz sakatuta, puntua eta zuriunea txertatzen dira"</string>
@@ -51,16 +40,12 @@
     <string name="edit_personal_dictionary" msgid="7587143150525708396">"Hiztegi pertsonala"</string>
     <string name="prefs_show_suggestions" msgid="1283142612397683159">"Erakutsi zuzenketa-iradokizunak"</string>
     <string name="prefs_show_suggestions_summary" msgid="9066941288258400606">"Bistaratu iradokitako hitzak idatzi bitartean"</string>
-    <string name="prefs_block_potentially_offensive_title" msgid="4773164613955867072">"Blokeatu hitz iraingarriak"</string>
-    <string name="prefs_block_potentially_offensive_summary" msgid="4742951880365181110">"Ez iradoki iraingarria izan daitekeen hitzik"</string>
     <string name="auto_correction" msgid="4585482324756913868">"Zuzenketa automatikoa"</string>
     <string name="auto_correction_summary" msgid="2460455056470633907">"Zuzendu auto. zuriuneak eta puntuazioa gaizki idatzitako hitzetan"</string>
     <string name="auto_correction_threshold_mode_off" msgid="3439365513347374953">"Desaktibatu"</string>
     <string name="auto_correction_threshold_mode_modest" msgid="2760377181788020652">"Zuhurra"</string>
     <string name="auto_correction_threshold_mode_aggressive" msgid="1318808016356749967">"Neurriz gainekoa"</string>
     <string name="auto_correction_threshold_mode_very_aggressive" msgid="1002799845510475500">"Oso neurriz gainekoa"</string>
-    <string name="bigram_prediction" msgid="3973898748907276589">"Hurrengo hitza iradokitzea"</string>
-    <string name="bigram_prediction_summary" msgid="9119170359306430265">"Erabili aurreko hitza iradokizunak egiteko"</string>
     <string name="voice_input" msgid="7725046107052037926">"Ahozko idazketaren tekla"</string>
     <string name="configure_input_method" msgid="4444925520298518217">"Konfiguratu idazketa-metodoak"</string>
     <string name="language_selection_title" msgid="6121948605923246957">"Hizkuntzak"</string>
@@ -101,11 +86,6 @@
     <string name="enable" msgid="3465950915897490353">"Gaitu"</string>
     <string name="not_now" msgid="6385104011963838405">"Orain ez"</string>
     <string name="custom_input_style_already_exists" msgid="691995042134481799">"Idazketa-estilo hori badago lehendik ere: <xliff:g id="INPUT_STYLE_NAME">%s</xliff:g>"</string>
-    <string name="prefs_keypress_vibration_duration_settings" msgid="1191846765985854173">"Tekla sakatzearen dardararen iraupena"</string>
-    <string name="prefs_keypress_sound_volume_settings" msgid="871310008809673416">"Tekla sakatzearen bolumena"</string>
-    <string name="prefs_key_longpress_timeout_settings" msgid="5901254294943018798">"Luze sakatzearen atzerapena"</string>
-    <string name="prefs_enable_emoji_alt_physical_key" msgid="2935264131313540056">"Teklatu fisikorako emojiak"</string>
-    <string name="prefs_enable_emoji_alt_physical_key_summary" msgid="1002326516601127090">"Teklatu fisikoko Alt tekla sakatuta emojiak agertzen dira"</string>
     <string name="button_default" msgid="4824983794085575316">"Lehenetsia"</string>
     <string name="setup_welcome_title" msgid="6678758294706106216">"Ongi etorri <xliff:g id="APPLICATION_NAME">%s</xliff:g> aplikaziora"</string>
     <string name="setup_start_action" msgid="4261815646635054773">"Hasi erabiltzen"</string>
@@ -122,13 +102,10 @@
     <string name="setup_step3_instruction" msgid="6738330437227290519">"Gogokoen dituzun aplikazioetan idatz dezakezu dagoeneko <xliff:g id="APPLICATION_NAME">%s</xliff:g> erabilita."</string>
     <string name="setup_step3_action" msgid="1049832326490515701">"Konfiguratu hizkuntza gehigarriak"</string>
     <string name="setup_finish_action" msgid="4208185697271120108">"Amaituta"</string>
-    <string name="show_setup_wizard_icon" msgid="2985876024078390815">"Erakutsi aplikazioaren ikonoa"</string>
-    <string name="show_setup_wizard_icon_summary" msgid="714961006007836349">"Bistaratu aplikazioaren ikonoa abiarazlean"</string>
     <string name="app_name" msgid="1388609705083271907">"Hiztegi-hornitzailea"</string>
     <string name="message_updating" msgid="7158989361989504143">"Eguneratzeak bilatzen"</string>
     <string name="cancel" msgid="5611033781118852820">"Utzi"</string>
     <string name="go_to_settings" msgid="3019191145506686424">"Ezarpenak"</string>
-    <string name="version_text" msgid="3213200439763585436">"<xliff:g id="VERSION_NUMBER">%1$s</xliff:g> bertsioa"</string>
     <string name="user_dict_settings_add_menu_title" msgid="2094235623352820667">"Gehitu"</string>
     <string name="user_dict_settings_add_dialog_title" msgid="2721075588858235712">"Gehitu hiztegian"</string>
     <string name="user_dict_settings_add_screen_title" msgid="3777988967870363317">"Esaldia"</string>

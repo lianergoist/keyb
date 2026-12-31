@@ -21,28 +21,17 @@
 <resources xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="english_ime_input_options" msgid="4262655277902459172">"ជម្រើស​​បញ្ចូល"</string>
-    <string name="use_contacts_for_spellchecking_option_title" msgid="5006788115094214047">"រក​មើល​ឈ្មោះ​ទំនាក់ទំនង"</string>
-    <string name="use_contacts_for_spellchecking_option_summary" msgid="3637428873952490597">"កម្មវិធី​ពិនិត្យ​អក្ខរាវិរុទ្ធ​ប្រើ​ធាតុ​ពី​​ក្នុង​បញ្ជី​ទំនាក់ទំនង​របស់​អ្នក"</string>
     <string name="vibrate_on_keypress" msgid="4198642474308147572">"ញ័រ​នៅ​ពេល​ចុច​គ្រាប់ចុច"</string>
     <string name="sound_on_keypress" msgid="961585885443836044">"សំឡេង​នៅ​ពេល​ចុច​គ្រាប់ចុច"</string>
     <string name="popup_on_keypress" msgid="8957173605079893697">"លេច​ឡើង​នៅ​​ពេល​ចុច​គ្រាប់​ចុច"</string>
     <string name="settings_screen_preferences" msgid="2651344303433215540">"ចំណូលចិត្ត"</string>
     <string name="settings_screen_appearance" msgid="5433429477750100471">"រូបរាង &amp;amp ប្លង់"</string>
     <string name="settings_screen_correction" msgid="5457740749558200546">"ការ​កែ​​អត្ថបទ"</string>
-    <string name="settings_screen_advanced" msgid="2905347720063899478">"កម្រិត​ខ្ពស់"</string>
     <string name="settings_screen_theme" msgid="6744206826660778092">"រូបរាង"</string>
-    <string name="enable_split_keyboard" msgid="7299522384075400050">"បើក​ការ​បំបែក​ក្ដារចុច"</string>
     <string name="include_other_imes_in_language_switch_list" msgid="2523063290372613355">"ប្ដូរ​ទៅ​​​វិធីសាស្ត្រ​បញ្ចូល​​​ផ្សេង​ទៀត"</string>
     <string name="include_other_imes_in_language_switch_list_summary" msgid="478140358131075690">"គ្រាប់ចុច​ប្ដូរ​ភាសា​តាម​វិធីសាស្ត្រ​បញ្ចូល​ផ្សេងទៀត"</string>
     <string name="show_language_switch_key" msgid="8756330695904259459">"គ្រាប់​ចុច​ប្ដូរ​​ភាសា"</string>
     <string name="show_language_switch_key_summary" msgid="8384511980090372506">"បង្ហាញ​នៅ​ពេល​ដែល​បើក​ភាសា​បញ្ចូល​ច្រើន"</string>
-    <string name="key_preview_popup_dismiss_delay" msgid="8614997927810442853">"​សោ​លេចឡើង​បោះបង់​ការ​​ពន្យារពេល​"</string>
-    <string name="key_preview_popup_dismiss_no_delay" msgid="432663218827821108">"គ្មាន​ការ​ពន្យារពេល"</string>
-    <string name="key_preview_popup_dismiss_default_delay" msgid="5550664463804963104">"លំនាំដើម"</string>
-    <string name="abbreviation_unit_milliseconds" msgid="3255301845626146979">"<xliff:g id="MILLISECONDS">%s</xliff:g> មិល្លី​វិនាទី"</string>
-    <string name="settings_system_default" msgid="677003402757146199">"លំនាំ​ដើម​​​ប្រព័ន្ធ"</string>
-    <string name="use_contacts_dict" msgid="1625971825786907643">"ស្នើ​ឈ្មោះ​ទំនាក់ទំនង"</string>
-    <string name="use_contacts_dict_summary" msgid="3820744038619192013">"ប្រើ​ឈ្មោះ​ពី​ទំនាក់ទំនង​សម្រាប់​ការ​​ស្នើ និង​​​កែ"</string>
     <string name="use_personalized_dicts" msgid="7400413665774169711">"ការ​ស្នើ​ផ្ទាល់​ខ្លួន"</string>
     <string name="use_double_space_period" msgid="7172135098923900609">"រយៈ​ពេល​ចុច​ដកឃ្លា​ពីរដង"</string>
     <string name="use_double_space_period_summary" msgid="7812112507596640969">"ប៉ះ​ដកឃ្លា​ពីរ​​ដង​បញ្ចូល​​​រយៈ​ពេល​ដែល​អនុវត្ត​តាម​ដកឃ្លា"</string>
@@ -51,16 +40,12 @@
     <string name="edit_personal_dictionary" msgid="7587143150525708396">"វចនានុក្រម​ផ្ទាល់ខ្លួន"</string>
     <string name="prefs_show_suggestions" msgid="1283142612397683159">"បង្ហាញ​ការ​ស្នើ​​កែ"</string>
     <string name="prefs_show_suggestions_summary" msgid="9066941288258400606">"បង្ហាញ​ពាក្យ​​បាន​​ផ្ដល់​​ស្នើ​​ខណៈ​ពេល​​​វាយ​បញ្ចូល"</string>
-    <string name="prefs_block_potentially_offensive_title" msgid="4773164613955867072">"ទប់ស្កាត់​​ពាក្យ​​បំពាន"</string>
-    <string name="prefs_block_potentially_offensive_summary" msgid="4742951880365181110">"កុំ​ស្នើ​ឲ្យ​ពាក្យ​បំពាន​មាន​សក្ដានុពល​"</string>
     <string name="auto_correction" msgid="4585482324756913868">"ការ​កែ​​​ស្វ័យប្រវត្តិ"</string>
     <string name="auto_correction_summary" msgid="2460455056470633907">"ចន្លោះ​មិន​ឃើញ ​និង​សញ្ញា​​វណ្ណយុត្ត​កែ​ពាក្យ​ដែល​បាន​វាយ​ខុស​ស្វ័យប្រវត្តិ"</string>
     <string name="auto_correction_threshold_mode_off" msgid="3439365513347374953">"បិទ"</string>
     <string name="auto_correction_threshold_mode_modest" msgid="2760377181788020652">"ល្មម"</string>
     <string name="auto_correction_threshold_mode_aggressive" msgid="1318808016356749967">"បំពាន"</string>
     <string name="auto_correction_threshold_mode_very_aggressive" msgid="1002799845510475500">"បំពាន​ខ្លាំង"</string>
-    <string name="bigram_prediction" msgid="3973898748907276589">"ការ​ស្នើ​ពាក្យ​បន្ទាប់"</string>
-    <string name="bigram_prediction_summary" msgid="9119170359306430265">"ប្រើ​ពាក្យ​មុន​​នៅ​ពេល​ធ្វើ​ការ​​​ស្នើ"</string>
     <string name="voice_input" msgid="7725046107052037926">"គ្រាប់​ចុច​បញ្ចូល​​សំឡេង"</string>
     <string name="configure_input_method" msgid="4444925520298518217">"កំណត់​រចនាសម្ព័ន្ធ​វិធីសាស្ត្រ​បញ្ចូល"</string>
     <string name="language_selection_title" msgid="6121948605923246957">"ភាសា"</string>
@@ -101,11 +86,6 @@
     <string name="enable" msgid="3465950915897490353">"បើក"</string>
     <string name="not_now" msgid="6385104011963838405">"មិនមែន​ឥឡូវ"</string>
     <string name="custom_input_style_already_exists" msgid="691995042134481799">"មាន​រចនាប័ទ្ម​បញ្ចូល​ដូច​គ្នា​ដូច​ហើយ៖ <xliff:g id="INPUT_STYLE_NAME">%s</xliff:g>"</string>
-    <string name="prefs_keypress_vibration_duration_settings" msgid="1191846765985854173">"ថិរវេលា​​ញ័រ​​ពេល​ចុច​គ្រាប់ចុច"</string>
-    <string name="prefs_keypress_sound_volume_settings" msgid="871310008809673416">"កម្រិត​សំឡេង​ពេល​ចុច​គ្រាប់​ចុច"</string>
-    <string name="prefs_key_longpress_timeout_settings" msgid="5901254294943018798">"ពន្យារពេល​​​ចុច​គ្រាប់​ចុច​ឲ្យ​​យូរ"</string>
-    <string name="prefs_enable_emoji_alt_physical_key" msgid="2935264131313540056">"សញ្ញាអារម្មណ៍សម្រាប់ក្តារចុចពិតប្រាកដ"</string>
-    <string name="prefs_enable_emoji_alt_physical_key_summary" msgid="1002326516601127090">"គ្រាប់ចុច Alt បង្ហាញផ្ទាំងសញ្ញាអារម្មណ៍"</string>
     <string name="button_default" msgid="4824983794085575316">"លំនាំដើម"</string>
     <string name="setup_welcome_title" msgid="6678758294706106216">"សូម​ស្វាគមន៍​មក​កាន់ <xliff:g id="APPLICATION_NAME">%s</xliff:g>"</string>
     <string name="setup_start_action" msgid="4261815646635054773">"បាន​ចាប់ផ្ដើម"</string>
@@ -122,13 +102,10 @@
     <string name="setup_step3_instruction" msgid="6738330437227290519">"ឥឡូវ​​អ្នក​អាច​​វាយ​បញ្ចូល​នៅ​ក្នុង​​កម្មវិធី​​ពេញ​ចិត្ត​របស់​អ្នក​ទាំងអស់​ជាមួយ <xliff:g id="APPLICATION_NAME">%s</xliff:g> ។"</string>
     <string name="setup_step3_action" msgid="1049832326490515701">"កំណត់​រចនា​សម្ព័ន្ធ​ភាសា​បន្ថែម"</string>
     <string name="setup_finish_action" msgid="4208185697271120108">"បាន​បញ្ចប់"</string>
-    <string name="show_setup_wizard_icon" msgid="2985876024078390815">"បង្ហាញ​រូប​កម្មវិធី"</string>
-    <string name="show_setup_wizard_icon_summary" msgid="714961006007836349">"បង្ហាញ​រូប​កម្មវិធី​នៅ​ក្នុង​កម្ម​​វិធី​ចាប់ផ្ដើម"</string>
     <string name="app_name" msgid="1388609705083271907">"កម្មវិធី​ផ្ដល់​វចនានុក្រម"</string>
     <string name="message_updating" msgid="7158989361989504143">"ពិនិត្យមើល​បច្ចុប្បន្នភាព"</string>
     <string name="cancel" msgid="5611033781118852820">"បោះ​បង់​"</string>
     <string name="go_to_settings" msgid="3019191145506686424">"ការ​កំណត់"</string>
-    <string name="version_text" msgid="3213200439763585436">"កំណែ <xliff:g id="VERSION_NUMBER">%1$s</xliff:g>"</string>
     <string name="user_dict_settings_add_menu_title" msgid="2094235623352820667">"បន្ថែម"</string>
     <string name="user_dict_settings_add_dialog_title" msgid="2721075588858235712">"បន្ថែម​ទៅ​វចនានុក្រម"</string>
     <string name="user_dict_settings_add_screen_title" msgid="3777988967870363317">"ឃ្លា"</string>

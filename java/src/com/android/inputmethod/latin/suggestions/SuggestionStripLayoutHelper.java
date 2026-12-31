@@ -49,8 +49,6 @@ import com.android.inputmethod.latin.PunctuationSuggestions;
 import com.android.inputmethod.latin.R;
 import com.android.inputmethod.latin.SuggestedWords;
 import com.android.inputmethod.latin.SuggestedWords.SuggestedWordInfo;
-import com.android.inputmethod.latin.settings.Settings;
-import com.android.inputmethod.latin.settings.SettingsValues;
 import com.android.inputmethod.latin.utils.ResourceUtils;
 import com.android.inputmethod.latin.utils.ViewLayoutUtils;
 
@@ -233,19 +231,14 @@ final class SuggestionStripLayoutHelper {
      */
     private int getPositionInSuggestionStrip(final int indexInSuggestedWords,
             final SuggestedWords suggestedWords) {
-        final SettingsValues settingsValues = Settings.getInstance().getCurrent();
-        final boolean shouldOmitTypedWord = shouldOmitTypedWord(suggestedWords.mInputStyle,
-                settingsValues.mShouldShowLxxSuggestionUi);
         return getPositionInSuggestionStrip(indexInSuggestedWords, suggestedWords.mWillAutoCorrect,
-                settingsValues.mShouldShowLxxSuggestionUi && shouldOmitTypedWord,
+                shouldOmitTypedWord(suggestedWords.mInputStyle),
                 mCenterPositionInStrip, mTypedWordPositionWhenAutocorrect);
     }
 
     @UsedForTesting
-    static boolean shouldOmitTypedWord(final int inputStyle,
-            final boolean shouldShowUiToAcceptTypedWord) {
-        return shouldShowUiToAcceptTypedWord
-                && inputStyle == SuggestedWords.INPUT_STYLE_TYPING;
+    static boolean shouldOmitTypedWord(final int inputStyle) {
+        return inputStyle == SuggestedWords.INPUT_STYLE_TYPING;
     }
 
     @UsedForTesting
@@ -349,8 +342,7 @@ final class SuggestionStripLayoutHelper {
                     (PunctuationSuggestions)suggestedWords, stripView);
         }
 
-        final int wordCountToShow = suggestedWords.getWordCountToShow(
-                Settings.getInstance().getCurrent().mShouldShowLxxSuggestionUi);
+        final int wordCountToShow = suggestedWords.getWordCountToShow();
         final int startIndexOfMoreSuggestions = setupWordViewsAndReturnStartIndexOfMoreSuggestions(
                 suggestedWords, mSuggestionsCountInStrip);
         final TextView centerWordView = mWordViews.get(mCenterPositionInStrip);
@@ -537,18 +529,6 @@ final class SuggestionStripLayoutHelper {
         }
         mMoreSuggestionsAvailable = (punctuationSuggestions.size() > countInStrip);
         return countInStrip;
-    }
-
-    public void layoutImportantNotice(final View importantNoticeStrip,
-            final String importantNoticeTitle) {
-        final TextView titleView = (TextView)importantNoticeStrip.findViewById(
-                R.id.important_notice_title);
-        final int width = titleView.getWidth() - titleView.getPaddingLeft()
-                - titleView.getPaddingRight();
-        titleView.setTextColor(mColorAutoCorrect);
-        titleView.setText(importantNoticeTitle); // TextView.setText() resets text scale x to 1.0.
-        final float titleScaleX = getTextScaleX(importantNoticeTitle, width, titleView.getPaint());
-        titleView.setTextScaleX(titleScaleX);
     }
 
     static void setLayoutWeight(final View v, final float weight, final int height) {

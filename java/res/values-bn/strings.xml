@@ -21,28 +21,17 @@
 <resources xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="english_ime_input_options" msgid="4262655277902459172">"ইনপুট বিকল্পগুলি"</string>
-    <string name="use_contacts_for_spellchecking_option_title" msgid="5006788115094214047">"পরিচিতি নাম খুঁজুন"</string>
-    <string name="use_contacts_for_spellchecking_option_summary" msgid="3637428873952490597">"বানান পরীক্ষক আপনার পরিচিতি তালিকা থেকে এন্ট্রি ব্যবহার করে"</string>
     <string name="vibrate_on_keypress" msgid="4198642474308147572">"কীপ্রেস এর সময় ভাইব্রেট"</string>
     <string name="sound_on_keypress" msgid="961585885443836044">"কীপ্রেস এর সময়ের শব্দ"</string>
     <string name="popup_on_keypress" msgid="8957173605079893697">"কীপ্রেস এর ফলে পপআপ"</string>
     <string name="settings_screen_preferences" msgid="2651344303433215540">"পছন্দসমূহ"</string>
     <string name="settings_screen_appearance" msgid="5433429477750100471">"চেহারা ও লে-আউট"</string>
     <string name="settings_screen_correction" msgid="5457740749558200546">"পাঠ্য সংশোধন"</string>
-    <string name="settings_screen_advanced" msgid="2905347720063899478">"উন্নত"</string>
     <string name="settings_screen_theme" msgid="6744206826660778092">"থিম"</string>
-    <string name="enable_split_keyboard" msgid="7299522384075400050">"বিভক্ত কীবোর্ড সক্ষম করুন"</string>
     <string name="include_other_imes_in_language_switch_list" msgid="2523063290372613355">"অন্য ইনপুট পদ্ধতিতে স্যুইচ করুন"</string>
     <string name="include_other_imes_in_language_switch_list_summary" msgid="478140358131075690">"ভাষা স্যুইচ কীতে অন্যান্য ইনপুট পদ্ধতি পাওয়া যায়"</string>
     <string name="show_language_switch_key" msgid="8756330695904259459">"ভাষা স্যুইচ কী"</string>
     <string name="show_language_switch_key_summary" msgid="8384511980090372506">"যখন একাধিক ইনপুট ভাষা সক্ষম থাকে তখন দেখান"</string>
-    <string name="key_preview_popup_dismiss_delay" msgid="8614997927810442853">"কী পপআপ বিলম্ব খারিজ"</string>
-    <string name="key_preview_popup_dismiss_no_delay" msgid="432663218827821108">"কোনো বিলম্ব হয়নি"</string>
-    <string name="key_preview_popup_dismiss_default_delay" msgid="5550664463804963104">"ডিফল্ট"</string>
-    <string name="abbreviation_unit_milliseconds" msgid="3255301845626146979">"<xliff:g id="MILLISECONDS">%s</xliff:g>মিলি.সে."</string>
-    <string name="settings_system_default" msgid="677003402757146199">"সিস্টেম ডিফল্ট"</string>
-    <string name="use_contacts_dict" msgid="1625971825786907643">"পরিচিতি নাম প্রস্তাব দিন"</string>
-    <string name="use_contacts_dict_summary" msgid="3820744038619192013">"পরামর্শ ও সংশোধনীর জন্য পরিচিতি থেকে নাম ব্যবহার করুন"</string>
     <string name="use_personalized_dicts" msgid="7400413665774169711">"ব্যক্তিগতকৃত পরামর্শ"</string>
     <string name="use_double_space_period" msgid="7172135098923900609">"ডাবল-স্পেস পিরিয়ড"</string>
     <string name="use_double_space_period_summary" msgid="7812112507596640969">"স্পেসবার দুবার টিপলে একটি স্পেস এর পর একটি পিরিয়ড লেখা হয়"</string>
@@ -51,16 +40,12 @@
     <string name="edit_personal_dictionary" msgid="7587143150525708396">"ব্যক্তিগত অভিধান"</string>
     <string name="prefs_show_suggestions" msgid="1283142612397683159">"সংশোধনের পরামর্শগুলি দেখান"</string>
     <string name="prefs_show_suggestions_summary" msgid="9066941288258400606">"লেখার সময় প্রস্তাবিত শব্দের প্রদর্শন"</string>
-    <string name="prefs_block_potentially_offensive_title" msgid="4773164613955867072">"আপত্তিজনক শব্দ অবরোধ করুন"</string>
-    <string name="prefs_block_potentially_offensive_summary" msgid="4742951880365181110">"সম্ভাব্য অশোভন শব্দ সুপারিশ করবেন না"</string>
     <string name="auto_correction" msgid="4585482324756913868">"স্বত:সংশোধন"</string>
     <string name="auto_correction_summary" msgid="2460455056470633907">"স্পেসবার ও যতিচিহ্ন ভুলভাবে টাইপ করা শব্দ অটোমেটিক সংশোধন করে"</string>
     <string name="auto_correction_threshold_mode_off" msgid="3439365513347374953">"বন্ধ করুন"</string>
     <string name="auto_correction_threshold_mode_modest" msgid="2760377181788020652">"মাঝারি"</string>
     <string name="auto_correction_threshold_mode_aggressive" msgid="1318808016356749967">"আক্রমণাত্মক"</string>
     <string name="auto_correction_threshold_mode_very_aggressive" msgid="1002799845510475500">"খুব আক্রমণাত্মক"</string>
-    <string name="bigram_prediction" msgid="3973898748907276589">"পরবর্তী-শব্দের জন্য পরামর্শগুলি"</string>
-    <string name="bigram_prediction_summary" msgid="9119170359306430265">"পরামর্শ দিতে পূর্ববর্তী শব্দ ব্যবহার করুন"</string>
     <string name="voice_input" msgid="7725046107052037926">"ভয়েস ইনপুট কী"</string>
     <string name="configure_input_method" msgid="4444925520298518217">"ইনপুট পদ্ধতি কনফিগার করুন"</string>
     <string name="language_selection_title" msgid="6121948605923246957">"ভাষা"</string>
@@ -101,11 +86,6 @@
     <string name="enable" msgid="3465950915897490353">"সক্ষম করুন"</string>
     <string name="not_now" msgid="6385104011963838405">"এখন নয়"</string>
     <string name="custom_input_style_already_exists" msgid="691995042134481799">"একই ইনপুট স্টাইল ইতোমধ্যে বিদ্যমান: <xliff:g id="INPUT_STYLE_NAME">%s</xliff:g>"</string>
-    <string name="prefs_keypress_vibration_duration_settings" msgid="1191846765985854173">"কীপ্রেস ভাইব্রেট সময়কাল"</string>
-    <string name="prefs_keypress_sound_volume_settings" msgid="871310008809673416">"কীপ্রেস সাউন্ড ভলিউম"</string>
-    <string name="prefs_key_longpress_timeout_settings" msgid="5901254294943018798">"কী প্রেসে দীর্ঘ বিলম্ব"</string>
-    <string name="prefs_enable_emoji_alt_physical_key" msgid="2935264131313540056">"ফিজিক্যাল কীবোর্ডের জন্য ইমোজি"</string>
-    <string name="prefs_enable_emoji_alt_physical_key_summary" msgid="1002326516601127090">"ফিজিক্যাল Alt কী ইমোজি প্যালেট দেখায়"</string>
     <string name="button_default" msgid="4824983794085575316">"ডিফল্ট"</string>
     <string name="setup_welcome_title" msgid="6678758294706106216">"<xliff:g id="APPLICATION_NAME">%s</xliff:g> এ স্বাগতম"</string>
     <string name="setup_start_action" msgid="4261815646635054773">"শুরু করা যাক"</string>
@@ -122,13 +102,10 @@
     <string name="setup_step3_instruction" msgid="6738330437227290519">"এখন <xliff:g id="APPLICATION_NAME">%s</xliff:g> এর সাহায্যে আপনার সব পছন্দসই অ্যাপ্লিকেশানে লিখতে পারবেন।"</string>
     <string name="setup_step3_action" msgid="1049832326490515701">"অতিরিক্ত ভাষাগুলি কনফিগার করুন"</string>
     <string name="setup_finish_action" msgid="4208185697271120108">"শেষ হয়েছে"</string>
-    <string name="show_setup_wizard_icon" msgid="2985876024078390815">"অ্যাপ্লিকেশান আইকন দেখান"</string>
-    <string name="show_setup_wizard_icon_summary" msgid="714961006007836349">"লঞ্চারে অ্যাপ্লিকেশন আইকন প্রদর্শন"</string>
     <string name="app_name" msgid="1388609705083271907">"অভিধান প্রদানকারী"</string>
     <string name="message_updating" msgid="7158989361989504143">"আপডেটের জন্য পরীক্ষা করছে"</string>
     <string name="cancel" msgid="5611033781118852820">"বাতিল করুন"</string>
     <string name="go_to_settings" msgid="3019191145506686424">"সেটিংস"</string>
-    <string name="version_text" msgid="3213200439763585436">"ভার্সন<xliff:g id="VERSION_NUMBER">%1$s</xliff:g>"</string>
     <string name="user_dict_settings_add_menu_title" msgid="2094235623352820667">"জুড়ুন"</string>
     <string name="user_dict_settings_add_dialog_title" msgid="2721075588858235712">"অভিধানে জুড়ুন"</string>
     <string name="user_dict_settings_add_screen_title" msgid="3777988967870363317">"শব্দবন্ধ"</string>

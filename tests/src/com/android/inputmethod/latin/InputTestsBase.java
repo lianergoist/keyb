@@ -43,7 +43,6 @@ import com.android.inputmethod.latin.Dictionary.PhonyDictionary;
 import com.android.inputmethod.latin.SuggestedWords.SuggestedWordInfo;
 import com.android.inputmethod.latin.common.Constants;
 import com.android.inputmethod.latin.common.LocaleUtils;
-import com.android.inputmethod.latin.settings.DebugSettings;
 import com.android.inputmethod.latin.settings.Settings;
 import com.android.inputmethod.latin.utils.SubtypeLocaleUtils;
 
@@ -74,7 +73,6 @@ public class InputTestsBase extends ServiceTestCase<LatinIMEForTests> {
     protected View mInputView;
     protected InputConnection mInputConnection;
     private boolean mPreviousAutoCorrectSetting;
-    private boolean mPreviousBigramPredictionSettings;
 
     // A helper class to ease span tests
     public static class SpanGetter {
@@ -176,11 +174,6 @@ public class InputTestsBase extends ServiceTestCase<LatinIMEForTests> {
         return previousSetting;
     }
 
-    protected void setDebugMode(final boolean value) {
-        setBooleanPreference(DebugSettings.PREF_DEBUG_MODE, value, false);
-        setBooleanPreference(Settings.PREF_KEY_IS_INTERNAL, value, false);
-    }
-
     protected EditorInfo enrichEditorInfo(final EditorInfo ei) {
         // Some tests that inherit from us need to add some data in the EditorInfo (see
         // AppWorkaroundsTests#enrichEditorInfo() for a concrete example of this). Since we
@@ -202,9 +195,6 @@ public class InputTestsBase extends ServiceTestCase<LatinIMEForTests> {
         }
         setupService();
         mLatinIME = getService();
-        setDebugMode(true);
-        mPreviousBigramPredictionSettings = setBooleanPreference(Settings.PREF_BIGRAM_PREDICTIONS,
-                true, true /* defaultValue */);
         mPreviousAutoCorrectSetting = setBooleanPreference(Settings.PREF_AUTO_CORRECTION,
                 DEFAULT_AUTO_CORRECTION, DEFAULT_AUTO_CORRECTION);
         mLatinIME.onCreate();
@@ -235,11 +225,8 @@ public class InputTestsBase extends ServiceTestCase<LatinIMEForTests> {
         mLatinIME.onFinishInput();
         runMessages();
         mLatinIME.mHandler.removeAllMessages();
-        setBooleanPreference(Settings.PREF_BIGRAM_PREDICTIONS, mPreviousBigramPredictionSettings,
-                true /* defaultValue */);
         setBooleanPreference(Settings.PREF_AUTO_CORRECTION, mPreviousAutoCorrectSetting,
                 DEFAULT_AUTO_CORRECTION);
-        setDebugMode(false);
         mLatinIME.recycle();
         super.tearDown();
         mLatinIME = null;

@@ -21,28 +21,17 @@
 <resources xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="english_ime_input_options" msgid="4262655277902459172">"입력 옵션"</string>
-    <string name="use_contacts_for_spellchecking_option_title" msgid="5006788115094214047">"연락처 이름 조회"</string>
-    <string name="use_contacts_for_spellchecking_option_summary" msgid="3637428873952490597">"맞춤법 검사기가 연락처 목록의 항목을 사용합니다."</string>
     <string name="vibrate_on_keypress" msgid="4198642474308147572">"키를 누를 때 진동 발생"</string>
     <string name="sound_on_keypress" msgid="961585885443836044">"키를 누를 때 소리 발생"</string>
     <string name="popup_on_keypress" msgid="8957173605079893697">"키를 누를 때 팝업"</string>
     <string name="settings_screen_preferences" msgid="2651344303433215540">"환경설정"</string>
     <string name="settings_screen_appearance" msgid="5433429477750100471">"모양 및 레이아웃"</string>
     <string name="settings_screen_correction" msgid="5457740749558200546">"텍스트 수정"</string>
-    <string name="settings_screen_advanced" msgid="2905347720063899478">"고급"</string>
     <string name="settings_screen_theme" msgid="6744206826660778092">"테마"</string>
-    <string name="enable_split_keyboard" msgid="7299522384075400050">"분할 키보드 사용"</string>
     <string name="include_other_imes_in_language_switch_list" msgid="2523063290372613355">"다른 입력 방법으로 전환"</string>
     <string name="include_other_imes_in_language_switch_list_summary" msgid="478140358131075690">"언어 전환 키가 제공하는 기타 입력 방법"</string>
     <string name="show_language_switch_key" msgid="8756330695904259459">"언어 전환 키"</string>
     <string name="show_language_switch_key_summary" msgid="8384511980090372506">"여러 입력 언어를 사용하도록 설정할 때 표시"</string>
-    <string name="key_preview_popup_dismiss_delay" msgid="8614997927810442853">"키 팝업 해제 지연"</string>
-    <string name="key_preview_popup_dismiss_no_delay" msgid="432663218827821108">"지연 없음"</string>
-    <string name="key_preview_popup_dismiss_default_delay" msgid="5550664463804963104">"기본값"</string>
-    <string name="abbreviation_unit_milliseconds" msgid="3255301845626146979">"<xliff:g id="MILLISECONDS">%s</xliff:g>ms"</string>
-    <string name="settings_system_default" msgid="677003402757146199">"시스템 기본값"</string>
-    <string name="use_contacts_dict" msgid="1625971825786907643">"주소록 이름 활용"</string>
-    <string name="use_contacts_dict_summary" msgid="3820744038619192013">"추천 및 수정에 주소록의 이름 사용"</string>
     <string name="use_personalized_dicts" msgid="7400413665774169711">"맞춤 추천 검색어"</string>
     <string name="use_double_space_period" msgid="7172135098923900609">"더블스페이스 마침표"</string>
     <string name="use_double_space_period_summary" msgid="7812112507596640969">"스페이스바를 두 번 탭하여 마침표와 공백 한 개 삽입"</string>
@@ -51,16 +40,12 @@
     <string name="edit_personal_dictionary" msgid="7587143150525708396">"개인 사전"</string>
     <string name="prefs_show_suggestions" msgid="1283142612397683159">"수정 제안 표시"</string>
     <string name="prefs_show_suggestions_summary" msgid="9066941288258400606">"글자를 입력하는 동안 추천 단어 표시"</string>
-    <string name="prefs_block_potentially_offensive_title" msgid="4773164613955867072">"불쾌감을 주는 단어 차단"</string>
-    <string name="prefs_block_potentially_offensive_summary" msgid="4742951880365181110">"불쾌감을 줄 수 있는 단어는 추천하지 않음"</string>
     <string name="auto_correction" msgid="4585482324756913868">"자동 수정"</string>
     <string name="auto_correction_summary" msgid="2460455056470633907">"스페이스바와 문장부호 키를 사용하면 오타가 자동으로 교정됩니다."</string>
     <string name="auto_correction_threshold_mode_off" msgid="3439365513347374953">"사용 안함"</string>
     <string name="auto_correction_threshold_mode_modest" msgid="2760377181788020652">"약"</string>
     <string name="auto_correction_threshold_mode_aggressive" msgid="1318808016356749967">"강력"</string>
     <string name="auto_correction_threshold_mode_very_aggressive" msgid="1002799845510475500">"매우 강력"</string>
-    <string name="bigram_prediction" msgid="3973898748907276589">"다음 단어 추천"</string>
-    <string name="bigram_prediction_summary" msgid="9119170359306430265">"추천할 때 이전 단어를 사용"</string>
     <string name="voice_input" msgid="7725046107052037926">"음성 입력 키"</string>
     <string name="configure_input_method" msgid="4444925520298518217">"입력 방법 설정"</string>
     <string name="language_selection_title" msgid="6121948605923246957">"언어"</string>
@@ -101,11 +86,6 @@
     <string name="enable" msgid="3465950915897490353">"사용"</string>
     <string name="not_now" msgid="6385104011963838405">"나중에"</string>
     <string name="custom_input_style_already_exists" msgid="691995042134481799">"같은 입력 스타일이 다음과 같이 이미 존재합니다. <xliff:g id="INPUT_STYLE_NAME">%s</xliff:g>"</string>
-    <string name="prefs_keypress_vibration_duration_settings" msgid="1191846765985854173">"키를 누를 때 진동 시간"</string>
-    <string name="prefs_keypress_sound_volume_settings" msgid="871310008809673416">"키를 누를 때 소리 볼륨"</string>
-    <string name="prefs_key_longpress_timeout_settings" msgid="5901254294943018798">"키 길게 누르기 지연"</string>
-    <string name="prefs_enable_emoji_alt_physical_key" msgid="2935264131313540056">"물리적 키보드용 그림 이모티콘"</string>
-    <string name="prefs_enable_emoji_alt_physical_key_summary" msgid="1002326516601127090">"물리적 Alt 키로 그림 이모티콘 팔레트 표시"</string>
     <string name="button_default" msgid="4824983794085575316">"기본값"</string>
     <string name="setup_welcome_title" msgid="6678758294706106216">"<xliff:g id="APPLICATION_NAME">%s</xliff:g>에 오신 것을 환영합니다."</string>
     <string name="setup_start_action" msgid="4261815646635054773">"시작하기"</string>
@@ -122,13 +102,10 @@
     <string name="setup_step3_instruction" msgid="6738330437227290519">"이제 즐겨찾는 앱을 <xliff:g id="APPLICATION_NAME">%s</xliff:g>에 입력할 수 있습니다."</string>
     <string name="setup_step3_action" msgid="1049832326490515701">"추가 언어 설정"</string>
     <string name="setup_finish_action" msgid="4208185697271120108">"완료됨"</string>
-    <string name="show_setup_wizard_icon" msgid="2985876024078390815">"앱 아이콘 표시"</string>
-    <string name="show_setup_wizard_icon_summary" msgid="714961006007836349">"런처에 애플리케이션 아이콘 표시"</string>
     <string name="app_name" msgid="1388609705083271907">"사전 제공업체"</string>
     <string name="message_updating" msgid="7158989361989504143">"업데이트를 확인하는 중"</string>
     <string name="cancel" msgid="5611033781118852820">"취소"</string>
     <string name="go_to_settings" msgid="3019191145506686424">"설정"</string>
-    <string name="version_text" msgid="3213200439763585436">"버전 <xliff:g id="VERSION_NUMBER">%1$s</xliff:g>"</string>
     <string name="user_dict_settings_add_menu_title" msgid="2094235623352820667">"추가"</string>
     <string name="user_dict_settings_add_dialog_title" msgid="2721075588858235712">"사전에 추가"</string>
     <string name="user_dict_settings_add_screen_title" msgid="3777988967870363317">"구문"</string>

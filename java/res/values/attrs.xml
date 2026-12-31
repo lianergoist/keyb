@@ -186,9 +186,7 @@
     <declare-styleable name="Keyboard">
         <attr name="themeId" format="enum">
             <!-- This should be aligned with
-                 {@link com.android.inputmethod.keyboard.KeyboardTheme#THEME_ID_ICS} etc. -->
-            <enum name="ICS" value="0" />
-            <enum name="KLP" value="2" />
+                 {@link com.android.inputmethod.keyboard.KeyboardTheme#THEME_ID_LXX_LIGHT} etc. -->
             <enum name="LXXLight" value="3" />
             <enum name="LXXDark" value="4" />
         </attr>
@@ -428,14 +426,6 @@
             <enum name="emojiCategory15" value="25" />
             <enum name="emojiCategory16" value="26" />
         </attr>
-        <!-- This should be aligned with Keyboard.themeId and
-             {@link com.android.inputmethod.keyboard.KeyboardTheme#THEME_ID_ICS} etc. -->
-        <attr name="keyboardTheme" format="enum|string">
-            <enum name="ICS" value="0" />
-            <enum name="KLP" value="2" />
-            <enum name="LXXLight" value="3" />
-            <enum name="LXXDark" value="4" />
-        </attr>
         <!-- This should be aligned with
              {@link com.android.inputmethod.keyboard.KeyboardId#MODE_TEXT} etc. -->
         <attr name="mode" format="enum|string">
@@ -473,7 +463,6 @@
         <attr name="languageCode" format="string" />
         <attr name="countryCode" format="string" />
         <!-- Enable split keyboard layout. Disabled by default. -->
-        <attr name="isSplitLayout" format="boolean" />
     </declare-styleable>
 
     <declare-styleable name="Keyboard_KeyStyle">
@@ -516,8 +505,6 @@
         <attr name="elementKeyboard" format="reference"/>
         <!-- Enable proximity characters correction. Disabled by default. -->
         <attr name="enableProximityCharsCorrection" format="boolean" />
-        <!-- Indicates if the keyboard layout supports being split or not. false by default -->
-        <attr name="supportsSplitLayout" format="boolean" />
         <!-- Allow redundant more keys when they are in the base layout. true by default. -->
         <attr name="allowRedundantMoreKeys" format="boolean" />
     </declare-styleable>

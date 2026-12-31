@@ -48,6 +48,14 @@ public final class InputView extends FrameLayout {
     }
 
     @Override
+    protected void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        // A view that is added to a window that is already showing, as when the theme or the height
+        // of the keyboard has been changed, doesn't get any insets unless it asks for them.
+        requestApplyInsets();
+    }
+
+    @Override
     public WindowInsets onApplyWindowInsets(final WindowInsets insets) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM) {
             // Since Android 15 the window is always drawn behind the navigation bar, so the

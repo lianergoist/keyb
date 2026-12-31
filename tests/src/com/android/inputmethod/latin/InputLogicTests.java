@@ -27,20 +27,6 @@ import com.android.inputmethod.latin.settings.Settings;
 @LargeTest
 public class InputLogicTests extends InputTestsBase {
 
-    private boolean mNextWordPrediction;
-
-    @Override
-    public void setUp() throws Exception {
-        super.setUp();
-        mNextWordPrediction = getBooleanPreference(Settings.PREF_BIGRAM_PREDICTIONS, true);
-    }
-
-    @Override
-    public void tearDown() throws Exception {
-        setBooleanPreference(Settings.PREF_BIGRAM_PREDICTIONS, mNextWordPrediction, true);
-        super.tearDown();
-    }
-
     public void testTypeWord() {
         final String WORD_TO_TYPE = "abcd";
         type(WORD_TO_TYPE);
@@ -699,22 +685,6 @@ public class InputLogicTests extends InputTestsBase {
         type(WORD2_TO_TYPE);
         assertEquals("clustering punctuation for French", EXPECTED_RESULT,
                 mEditText.getText().toString());
-    }
-
-    public void testWordThenSpaceThenPunctuationFromStripTwice() {
-        setBooleanPreference(Settings.PREF_BIGRAM_PREDICTIONS, false, true);
-
-        final String WORD_TO_TYPE = "test ";
-        final String PUNCTUATION_FROM_STRIP = "!";
-        final String EXPECTED_RESULT = "test!! ";
-        type(WORD_TO_TYPE);
-        sleep(DELAY_TO_WAIT_FOR_UNDERLINE_MILLIS);
-        runMessages();
-        assertTrue("type word then type space should display punctuation strip",
-                mLatinIME.getSuggestedWordsForTest().isPunctuationSuggestions());
-        pickSuggestionManually(PUNCTUATION_FROM_STRIP);
-        pickSuggestionManually(PUNCTUATION_FROM_STRIP);
-        assertEquals(EXPECTED_RESULT, mEditText.getText().toString());
     }
 
     public void testWordThenSpaceDisplaysPredictions() {

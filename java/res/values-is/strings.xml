@@ -21,28 +21,17 @@
 <resources xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="english_ime_input_options" msgid="4262655277902459172">"Valkostir innsláttar"</string>
-    <string name="use_contacts_for_spellchecking_option_title" msgid="5006788115094214047">"Fletta upp tengiliðum"</string>
-    <string name="use_contacts_for_spellchecking_option_summary" msgid="3637428873952490597">"Ritvilluleit notar færslur úr tengiliðalistanum þínum"</string>
     <string name="vibrate_on_keypress" msgid="4198642474308147572">"Titringur þegar ýtt er á lykla"</string>
     <string name="sound_on_keypress" msgid="961585885443836044">"Hljóð þegar ýtt er á lykil"</string>
     <string name="popup_on_keypress" msgid="8957173605079893697">"Stækkaðir stafir við innslátt"</string>
     <string name="settings_screen_preferences" msgid="2651344303433215540">"Kjörstillingar"</string>
     <string name="settings_screen_appearance" msgid="5433429477750100471">"Útlit og uppsetning"</string>
     <string name="settings_screen_correction" msgid="5457740749558200546">"Textaleiðrétting"</string>
-    <string name="settings_screen_advanced" msgid="2905347720063899478">"Ítarlegt"</string>
     <string name="settings_screen_theme" msgid="6744206826660778092">"Þema"</string>
-    <string name="enable_split_keyboard" msgid="7299522384075400050">"Virkja skipt lyklaborð"</string>
     <string name="include_other_imes_in_language_switch_list" msgid="2523063290372613355">"Skipta um innsláttaraðferð"</string>
     <string name="include_other_imes_in_language_switch_list_summary" msgid="478140358131075690">"Lykill til að skipta um mál inniheldur aðrar innsláttaraðferðir"</string>
     <string name="show_language_switch_key" msgid="8756330695904259459">"Lykill til að breyta tungumáli"</string>
     <string name="show_language_switch_key_summary" msgid="8384511980090372506">"Sýna þegar mörg innsláttartungumál eru virk"</string>
-    <string name="key_preview_popup_dismiss_delay" msgid="8614997927810442853">"Hunsunartöf lyklaglugga"</string>
-    <string name="key_preview_popup_dismiss_no_delay" msgid="432663218827821108">"Engin töf"</string>
-    <string name="key_preview_popup_dismiss_default_delay" msgid="5550664463804963104">"Sjálfgefið"</string>
-    <string name="abbreviation_unit_milliseconds" msgid="3255301845626146979">"<xliff:g id="MILLISECONDS">%s</xliff:g> ms."</string>
-    <string name="settings_system_default" msgid="677003402757146199">"Sjálfgildi kerfis"</string>
-    <string name="use_contacts_dict" msgid="1625971825786907643">"Stinga upp á tengiliðum"</string>
-    <string name="use_contacts_dict_summary" msgid="3820744038619192013">"Nota nöfn úr tengiliðum fyrir tillögur og leiðréttingar"</string>
     <string name="use_personalized_dicts" msgid="7400413665774169711">"Persónulegar tillögur"</string>
     <string name="use_double_space_period" msgid="7172135098923900609">"Punktur við tvöfalt bil"</string>
     <string name="use_double_space_period_summary" msgid="7812112507596640969">"Ef ýtt er tvisvar á bilslána er settur inn punktur og svo bil"</string>
@@ -51,16 +40,12 @@
     <string name="edit_personal_dictionary" msgid="7587143150525708396">"Sérsniðin orðabók"</string>
     <string name="prefs_show_suggestions" msgid="1283142612397683159">"Sýna leiðréttingartillögur"</string>
     <string name="prefs_show_suggestions_summary" msgid="9066941288258400606">"Sýna orðatillögur við innslátt"</string>
-    <string name="prefs_block_potentially_offensive_title" msgid="4773164613955867072">"Útiloka dónaleg orð"</string>
-    <string name="prefs_block_potentially_offensive_summary" msgid="4742951880365181110">"Ekki stinga upp á orðum sem kunna að vera dónaleg"</string>
     <string name="auto_correction" msgid="4585482324756913868">"Sjálfv. leiðrétting"</string>
     <string name="auto_correction_summary" msgid="2460455056470633907">"Bil og greinarmerki leiðrétta sjálfkrafa innsláttarvillur"</string>
     <string name="auto_correction_threshold_mode_off" msgid="3439365513347374953">"Slökkt"</string>
     <string name="auto_correction_threshold_mode_modest" msgid="2760377181788020652">"Hófleg"</string>
     <string name="auto_correction_threshold_mode_aggressive" msgid="1318808016356749967">"Mikil"</string>
     <string name="auto_correction_threshold_mode_very_aggressive" msgid="1002799845510475500">"Mjög mikil"</string>
-    <string name="bigram_prediction" msgid="3973898748907276589">"Tillögur að næsta orði"</string>
-    <string name="bigram_prediction_summary" msgid="9119170359306430265">"Nota fyrra orð til að útbúa tillögur"</string>
     <string name="voice_input" msgid="7725046107052037926">"Raddinntakslykill"</string>
     <string name="configure_input_method" msgid="4444925520298518217">"Stilla innsláttaraðferðir"</string>
     <string name="language_selection_title" msgid="6121948605923246957">"Tungumál"</string>
@@ -101,11 +86,6 @@
     <string name="enable" msgid="3465950915897490353">"Kveikja"</string>
     <string name="not_now" msgid="6385104011963838405">"Ekki núna"</string>
     <string name="custom_input_style_already_exists" msgid="691995042134481799">"Sama innsláttaraðferð er þegar fyrir hendi: <xliff:g id="INPUT_STYLE_NAME">%s</xliff:g>"</string>
-    <string name="prefs_keypress_vibration_duration_settings" msgid="1191846765985854173">"Lengd lyklatitrings"</string>
-    <string name="prefs_keypress_sound_volume_settings" msgid="871310008809673416">"Styrkur lyklahljóða"</string>
-    <string name="prefs_key_longpress_timeout_settings" msgid="5901254294943018798">"Töf áður en lykli er haldið inni"</string>
-    <string name="prefs_enable_emoji_alt_physical_key" msgid="2935264131313540056">"Emoji fyrir vélbúnaðarlyklaborð"</string>
-    <string name="prefs_enable_emoji_alt_physical_key_summary" msgid="1002326516601127090">"Alt-lykillinn á lyklaborðinu birtir töflu yfir emoji-tákn"</string>
     <string name="button_default" msgid="4824983794085575316">"Sjálfgefið"</string>
     <string name="setup_welcome_title" msgid="6678758294706106216">"Velkomin(n) í <xliff:g id="APPLICATION_NAME">%s</xliff:g>"</string>
     <string name="setup_start_action" msgid="4261815646635054773">"Hefjast handa"</string>
@@ -122,13 +102,10 @@
     <string name="setup_step3_instruction" msgid="6738330437227290519">"Nú geturðu notað <xliff:g id="APPLICATION_NAME">%s</xliff:g> til að skrifa í öllum uppáhaldsforritunum þínum."</string>
     <string name="setup_step3_action" msgid="1049832326490515701">"Stilla önnur tungumál"</string>
     <string name="setup_finish_action" msgid="4208185697271120108">"Lokið"</string>
-    <string name="show_setup_wizard_icon" msgid="2985876024078390815">"Sýna forritstákn"</string>
-    <string name="show_setup_wizard_icon_summary" msgid="714961006007836349">"Sýna forritstákn í ræsiforritinu"</string>
     <string name="app_name" msgid="1388609705083271907">"Orðabókarveita"</string>
     <string name="message_updating" msgid="7158989361989504143">"Leitar að uppfærslum"</string>
     <string name="cancel" msgid="5611033781118852820">"Hætta við"</string>
     <string name="go_to_settings" msgid="3019191145506686424">"Stillingar"</string>
-    <string name="version_text" msgid="3213200439763585436">"Útgáfa <xliff:g id="VERSION_NUMBER">%1$s</xliff:g>"</string>
     <string name="user_dict_settings_add_menu_title" msgid="2094235623352820667">"Bæta við"</string>
     <string name="user_dict_settings_add_dialog_title" msgid="2721075588858235712">"Bæta við orðabók"</string>
     <string name="user_dict_settings_add_screen_title" msgid="3777988967870363317">"Setning"</string>

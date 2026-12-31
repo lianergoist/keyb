@@ -35,7 +35,6 @@ public class DictionaryFacilitatorLruCache {
     private final String mDictionaryNamePrefix;
     private final Object mLock = new Object();
     private final DictionaryFacilitator mDictionaryFacilitator;
-    private boolean mUseContactsDictionary;
     private Locale mLocale;
 
     public DictionaryFacilitatorLruCache(final Context context, final String dictionaryNamePrefix) {
@@ -68,21 +67,9 @@ public class DictionaryFacilitatorLruCache {
         // Nothing to do if the locale is null.  This would be the case before any get() calls.
         if (mLocale != null) {
           mDictionaryFacilitator.resetDictionaries(mContext, mLocale,
-              mUseContactsDictionary, false /* usePersonalizedDicts */,
+              false /* usePersonalizedDicts */,
               false /* forceReloadMainDictionary */,
               mDictionaryNamePrefix, null /* listener */);
-        }
-    }
-
-    public void setUseContactsDictionary(final boolean useContactsDictionary) {
-        synchronized (mLock) {
-            if (mUseContactsDictionary == useContactsDictionary) {
-                // The value has not been changed.
-                return;
-            }
-            mUseContactsDictionary = useContactsDictionary;
-            resetDictionariesForLocaleLocked();
-            waitForLoadingMainDictionary(mDictionaryFacilitator);
         }
     }
 

@@ -21,28 +21,17 @@
 <resources xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="english_ime_input_options" msgid="4262655277902459172">"इनपुट विकल्पहरू"</string>
-    <string name="use_contacts_for_spellchecking_option_title" msgid="5006788115094214047">"सम्पर्क नामहरू हेर्नुहोस्"</string>
-    <string name="use_contacts_for_spellchecking_option_summary" msgid="3637428873952490597">"तपाईँको सम्पर्क सूचीबाट हिज्जे परीक्षकले प्रविष्टिहरूको प्रयोग गर्छ"</string>
     <string name="vibrate_on_keypress" msgid="4198642474308147572">"कुञ्जी थिच्दा भाइब्रेट"</string>
     <string name="sound_on_keypress" msgid="961585885443836044">"कुञ्जी थिच्दा आवाज"</string>
     <string name="popup_on_keypress" msgid="8957173605079893697">"कुञ्जी दबाउँदा पपअप"</string>
     <string name="settings_screen_preferences" msgid="2651344303433215540">"प्राथमिकताहरू"</string>
     <string name="settings_screen_appearance" msgid="5433429477750100471">"आवरण तथा लेआउटहरू"</string>
     <string name="settings_screen_correction" msgid="5457740749558200546">"पाठ सुधार"</string>
-    <string name="settings_screen_advanced" msgid="2905347720063899478">"उन्नत"</string>
     <string name="settings_screen_theme" msgid="6744206826660778092">"विषयवस्तु"</string>
-    <string name="enable_split_keyboard" msgid="7299522384075400050">"विभाजित कुञ्जीपाटी सक्षम गर्नुहोस्"</string>
     <string name="include_other_imes_in_language_switch_list" msgid="2523063290372613355">"अन्य इनपुट विधिमा स्विच गर्नुहोस्"</string>
     <string name="include_other_imes_in_language_switch_list_summary" msgid="478140358131075690">"भाषा स्विच किले अन्य इनपुट विधि पनि समेट्छ"</string>
     <string name="show_language_switch_key" msgid="8756330695904259459">"भाषा स्विच कुञ्जी"</string>
     <string name="show_language_switch_key_summary" msgid="8384511980090372506">"जब बहुसङ्ख्यक इनपुट भाषाहरू सक्षम भएपछि देखाउनुहोस्"</string>
-    <string name="key_preview_popup_dismiss_delay" msgid="8614997927810442853">"कि पपअप खारेजी ढिलाइ"</string>
-    <string name="key_preview_popup_dismiss_no_delay" msgid="432663218827821108">"ढिलाइ छैन"</string>
-    <string name="key_preview_popup_dismiss_default_delay" msgid="5550664463804963104">"पूर्वनिर्धारित"</string>
-    <string name="abbreviation_unit_milliseconds" msgid="3255301845626146979">"<xliff:g id="MILLISECONDS">%s</xliff:g> मिलिसेकेन्ड"</string>
-    <string name="settings_system_default" msgid="677003402757146199">"पूर्वनिर्धारित प्रणाली"</string>
-    <string name="use_contacts_dict" msgid="1625971825786907643">"सम्पर्क नामहरू सुझाव गर्नुहोस्"</string>
-    <string name="use_contacts_dict_summary" msgid="3820744038619192013">"सुझाव र सुधारका लागि सम्पर्कबाट नामहरू प्रयोग गर्नुहोस्"</string>
     <string name="use_personalized_dicts" msgid="7400413665774169711">"निजीकृत सुझावहरू"</string>
     <string name="use_double_space_period" msgid="7172135098923900609">"डबल-स्पेस पूर्णविराम"</string>
     <string name="use_double_space_period_summary" msgid="7812112507596640969">"स्पेसबारमा डबल ट्याप गर्नाले पूर्णविरामपछि स्पेस राख्दछ"</string>
@@ -51,16 +40,12 @@
     <string name="edit_personal_dictionary" msgid="7587143150525708396">"व्यक्तिगत शब्दकोश"</string>
     <string name="prefs_show_suggestions" msgid="1283142612397683159">"सुधार सुझावहरू देखाउने"</string>
     <string name="prefs_show_suggestions_summary" msgid="9066941288258400606">"टाइप गर्ने बेलामा सुझाव शब्दहरू देखाउनुहोस्"</string>
-    <string name="prefs_block_potentially_offensive_title" msgid="4773164613955867072">"आपत्तिजनक शब्दहरूलाई रोक्नुहोस्"</string>
-    <string name="prefs_block_potentially_offensive_summary" msgid="4742951880365181110">"सम्भावित आपत्तिजनक शब्दहरू सुझाव नगर्नुहोस्"</string>
     <string name="auto_correction" msgid="4585482324756913868">"स्वतः सुधार"</string>
     <string name="auto_correction_summary" msgid="2460455056470633907">"गल्ती टाइप भएका शब्दहरूलाई स्पेसबार र पङ्चुएसनले स्वचालित रूपमा सच्याउँछन्।"</string>
     <string name="auto_correction_threshold_mode_off" msgid="3439365513347374953">"बन्द"</string>
     <string name="auto_correction_threshold_mode_modest" msgid="2760377181788020652">"सामान्य"</string>
     <string name="auto_correction_threshold_mode_aggressive" msgid="1318808016356749967">"आक्रामक"</string>
     <string name="auto_correction_threshold_mode_very_aggressive" msgid="1002799845510475500">"ज्यादै आक्रामक"</string>
-    <string name="bigram_prediction" msgid="3973898748907276589">"अर्को शब्द सुझाव"</string>
-    <string name="bigram_prediction_summary" msgid="9119170359306430265">"सुझावहरू निर्माण गर्न अघिल्लो शब्द प्रयोग गर्नुहोस्"</string>
     <string name="voice_input" msgid="7725046107052037926">"आवाज इनपुट कुञ्जी"</string>
     <string name="configure_input_method" msgid="4444925520298518217">"इनपुट विधिहरू कन्फिगर गर्नुहोस्"</string>
     <string name="language_selection_title" msgid="6121948605923246957">"भाषाहरू"</string>
@@ -101,11 +86,6 @@
     <string name="enable" msgid="3465950915897490353">"सक्षम पार्नुहोस्"</string>
     <string name="not_now" msgid="6385104011963838405">"अहिले होइन"</string>
     <string name="custom_input_style_already_exists" msgid="691995042134481799">"यस्तो इनपुट शैली पहिले नै अवस्थित छ: <xliff:g id="INPUT_STYLE_NAME">%s</xliff:g>"</string>
-    <string name="prefs_keypress_vibration_duration_settings" msgid="1191846765985854173">"कुञ्जी थिचाइ भाइब्रेसन अवधि"</string>
-    <string name="prefs_keypress_sound_volume_settings" msgid="871310008809673416">"कुञ्जी थिचाइ आवाज भोल्युम"</string>
-    <string name="prefs_key_longpress_timeout_settings" msgid="5901254294943018798">"कुञ्जीको लामो थिचाइमा ढिलाइ"</string>
-    <string name="prefs_enable_emoji_alt_physical_key" msgid="2935264131313540056">"भौतिक किबोर्डको लागि इमोजी"</string>
-    <string name="prefs_enable_emoji_alt_physical_key_summary" msgid="1002326516601127090">"भौतिक Alt कुञ्जीले इमोजी प्यालेट देखाउँछ"</string>
     <string name="button_default" msgid="4824983794085575316">"पूर्वनिर्धारित"</string>
     <string name="setup_welcome_title" msgid="6678758294706106216">"तपाईँलाई स्वागत छ<xliff:g id="APPLICATION_NAME">%s</xliff:g>"</string>
     <string name="setup_start_action" msgid="4261815646635054773">"सुरु गरौं"</string>
@@ -122,13 +102,10 @@
     <string name="setup_step3_instruction" msgid="6738330437227290519">"अब तपाईं <xliff:g id="APPLICATION_NAME">%s</xliff:g>का साथ तपाईंका सम्पूर्ण मन पर्ने अनुप्रयोगहरू टाइप गर्न सक्नुहुन्छ।"</string>
     <string name="setup_step3_action" msgid="1049832326490515701">"थप भाषाहरू कन्फिगर गर्नुहोस्"</string>
     <string name="setup_finish_action" msgid="4208185697271120108">"समाप्त भयो"</string>
-    <string name="show_setup_wizard_icon" msgid="2985876024078390815">"अनुप्रयोग आइकन देखाउनुहोस्"</string>
-    <string name="show_setup_wizard_icon_summary" msgid="714961006007836349">"लन्चरमा अनुप्रयोग आइकन देखाउनुहोस्"</string>
     <string name="app_name" msgid="1388609705083271907">"शब्दकोश प्रदायक"</string>
     <string name="message_updating" msgid="7158989361989504143">"अद्यावधिकको लागि जाँच गर्दै"</string>
     <string name="cancel" msgid="5611033781118852820">"रद्द गर्नुहोस्"</string>
     <string name="go_to_settings" msgid="3019191145506686424">"सेटिङहरू"</string>
-    <string name="version_text" msgid="3213200439763585436">"संस्करण <xliff:g id="VERSION_NUMBER">%1$s</xliff:g>"</string>
     <string name="user_dict_settings_add_menu_title" msgid="2094235623352820667">"थप्नुहोस्"</string>
     <string name="user_dict_settings_add_dialog_title" msgid="2721075588858235712">"शब्दकोशमा थप्नुहोस्"</string>
     <string name="user_dict_settings_add_screen_title" msgid="3777988967870363317">"पदावली"</string>
