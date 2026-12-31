@@ -1,0 +1,37 @@
+# Rpix Keyboard
+
+A simple Android keyboard with few settings, for Android 8 and later.
+
+Rpix Keyboard is a modified version of LatinIME, the keyboard of the
+[Android Open Source Project](https://android.googlesource.com/platform/packages/inputmethods/LatinIME).
+It is not published, endorsed or supported by Google.
+
+## Features
+
+- Rounded keys in a light and a dark theme. The colors follow the system since Android 12.
+- A number row, which can be turned off, and an adjustable keyboard height
+- Emoji, tablet layouts and the languages and layouts of LatinIME
+- Word suggestions from a word list that you download and load yourself, and from the words you
+  type. They are stored on the device only.
+- No internet permission
+
+Compared to LatinIME, gesture typing, typo correction, the bundled dictionaries and the native
+(C++) code have been removed.
+
+## Word lists
+
+The app comes without word lists. Its settings link to the
+[lists of the HeliBoard project](https://codeberg.org/Helium314/aosp-dictionaries/src/branch/main/wordlists).
+Download a `.combined` file for your language and load it in the settings. The lists have their own
+licenses.
+
+## Building
+
+Open the project in Android Studio, or run:
+
+    ./gradlew assembleDebug
+
+## License
+
+[Apache License 2.0](LICENSE). See [NOTICE](NOTICE) for the notices of the original project. Files
+of LatinIME that have been changed say so in their header. The Git history shows all changes.

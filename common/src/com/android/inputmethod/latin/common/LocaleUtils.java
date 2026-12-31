@@ -1,3 +1,4 @@
+// Modified for Rpix Keyboard.
 /*
  * Copyright (C) 2011 The Android Open Source Project
  *
