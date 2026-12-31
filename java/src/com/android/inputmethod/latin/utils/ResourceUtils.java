@@ -205,7 +205,16 @@ public final class ResourceUtils {
     }
 
     public static int getKeyboardHeight(final Resources res, final SettingsValues settingsValues) {
-        return (int)(getDefaultKeyboardHeight(res) * settingsValues.mKeyboardHeightScale);
+        final int height = (int)(getDefaultKeyboardHeight(res)
+                * settingsValues.mKeyboardHeightScale);
+        return settingsValues.mNumberRowEnabled
+                ? height + (int)res.getFraction(R.fraction.config_number_row_height, height, height)
+                : height;
+    }
+
+    /** The opposite of what {@link #getKeyboardHeight} does when there is a number row. */
+    public static int getHeightWithoutNumberRow(final Resources res, final int height) {
+        return Math.round(height / (1 + res.getFraction(R.fraction.config_number_row_height, 1, 1)));
     }
 
     public static int getDefaultKeyboardHeight(final Resources res) {

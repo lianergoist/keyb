@@ -17,6 +17,7 @@
 package com.android.inputmethod.keyboard;
 
 import android.content.Context;
+import android.content.SharedPreferences;
 import android.content.res.Resources;
 import android.preference.PreferenceManager;
 import android.util.Log;
@@ -67,6 +68,7 @@ public final class KeyboardSwitcher implements KeyboardState.SwitchActions {
     private KeyboardTheme mKeyboardTheme;
     // The height that the emoji palettes were created with.
     private float mKeyboardHeightScale;
+    private boolean mNumberRowEnabled;
     private Context mThemeContext;
 
     private static final KeyboardSwitcher sInstance = new KeyboardSwitcher();
@@ -101,13 +103,16 @@ public final class KeyboardSwitcher implements KeyboardState.SwitchActions {
 
     private boolean updateKeyboardThemeAndContextThemeWrapper(final Context context,
             final KeyboardTheme keyboardTheme) {
-        final float heightScale = Settings.readKeyboardHeight(
-                PreferenceManager.getDefaultSharedPreferences(context));
+        final SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
+        final float heightScale = Settings.readKeyboardHeight(prefs);
+        final boolean numberRowEnabled = Settings.readNumberRowEnabled(prefs);
         if (mThemeContext == null || !keyboardTheme.equals(mKeyboardTheme)
                 || mKeyboardHeightScale != heightScale
+                || mNumberRowEnabled != numberRowEnabled
                 || !mThemeContext.getResources().equals(context.getResources())) {
             mKeyboardTheme = keyboardTheme;
             mKeyboardHeightScale = heightScale;
+            mNumberRowEnabled = numberRowEnabled;
             mThemeContext = new ContextThemeWrapper(context, keyboardTheme.mStyleId);
             KeyboardLayoutSet.onKeyboardThemeChanged();
             return true;
@@ -126,6 +131,7 @@ public final class KeyboardSwitcher implements KeyboardState.SwitchActions {
         builder.setSubtype(mRichImm.getCurrentSubtype());
         builder.setVoiceInputKeyEnabled(settingsValues.mShowsVoiceInputKey);
         builder.setLanguageSwitchKeyEnabled(mLatinIME.shouldShowLanguageSwitchKey());
+        builder.setNumberRowEnabled(settingsValues.mNumberRowEnabled);
         mKeyboardLayoutSet = builder.build();
         try {
             mState.onLoadKeyboard(currentAutoCapsState, currentRecapitalizeState);

@@ -140,4 +140,5 @@
     <string name="clear_learned_words_confirm">Slet</string>
     <string name="remove_suggestion_question">Fjern »%s« fra forslag?</string>
     <string name="remove_suggestion">Fjern</string>
+    <string name="number_row">Talrække</string>
 </resources>

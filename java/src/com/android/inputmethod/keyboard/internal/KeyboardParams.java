@@ -35,6 +35,9 @@ public class KeyboardParams {
     public int mThemeId;
 
     /** Total height and width of the keyboard, including the paddings and keys */
+    /** True if there is a row of digits above the letters. */
+    public boolean mHasNumberRow;
+
     public int mOccupiedHeight;
     public int mOccupiedWidth;
 

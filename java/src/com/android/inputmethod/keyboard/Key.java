@@ -156,6 +156,7 @@ public class Key implements Comparable<Key> {
     public static final int BACKGROUND_TYPE_STICKY_ON = 4;
     public static final int BACKGROUND_TYPE_ACTION = 5;
     public static final int BACKGROUND_TYPE_SPACEBAR = 6;
+    public static final int BACKGROUND_TYPE_NUMBER = 7;
 
     private final int mActionFlags;
     private static final int ACTION_FLAGS_IS_REPEATABLE = 0x01;
@@ -321,8 +322,11 @@ public class Key implements Comparable<Key> {
         if ((mLabelFlags & LABEL_FLAGS_DISABLE_ADDITIONAL_MORE_KEYS) != 0) {
             additionalMoreKeys = null;
         } else {
-            additionalMoreKeys = style.getStringArray(keyAttr,
+            final String[] keys = style.getStringArray(keyAttr,
                     R.styleable.Keyboard_Key_additionalMoreKeys);
+            additionalMoreKeys = (keys != null && params.mHasNumberRow)
+                    ? Arrays.stream(keys).filter(key -> !isDigit(key)).toArray(String[]::new)
+                    : keys;
         }
         moreKeys = MoreKeySpec.insertAdditionalMoreKeys(moreKeys, additionalMoreKeys);
         if (moreKeys != null) {
@@ -359,9 +363,14 @@ public class Key implements Comparable<Key> {
         } else {
             final String hintLabel = style.getString(
                     keyAttr, R.styleable.Keyboard_Key_keyHintLabel);
-            mHintLabel = needsToUpcase
-                    ? StringUtils.toTitleCaseOfKeyLabel(hintLabel, localeForUpcasing)
-                    : hintLabel;
+            if (params.mHasNumberRow && isDigit(hintLabel)) {
+                // The digit has a key of its own.
+                mHintLabel = null;
+            } else {
+                mHintLabel = needsToUpcase
+                        ? StringUtils.toTitleCaseOfKeyLabel(hintLabel, localeForUpcasing)
+                        : hintLabel;
+            }
         }
         String outputText = KeySpecParser.getOutputText(keySpec);
         if (needsToUpcase) {
@@ -555,6 +564,7 @@ public class Key implements Comparable<Key> {
         case BACKGROUND_TYPE_STICKY_ON: return "stickyOn";
         case BACKGROUND_TYPE_ACTION: return "action";
         case BACKGROUND_TYPE_SPACEBAR: return "spacebar";
+        case BACKGROUND_TYPE_NUMBER: return "number";
         default: return null;
         }
     }
@@ -949,6 +959,10 @@ public class Key implements Comparable<Key> {
         return dx * dx + dy * dy;
     }
 
+    private static boolean isDigit(@Nullable final String label) {
+        return label != null && label.length() == 1 && Character.isDigit(label.charAt(0));
+    }
+
     static class KeyBackgroundState {
         private final int[] mReleasedState;
         private final int[] mPressedState;
@@ -978,6 +992,8 @@ public class Key implements Comparable<Key> {
             new KeyBackgroundState(android.R.attr.state_active),
             // 6: BACKGROUND_TYPE_SPACEBAR
             new KeyBackgroundState(),
+            // 7: BACKGROUND_TYPE_NUMBER
+            new KeyBackgroundState(android.R.attr.state_single),
         };
     }
 

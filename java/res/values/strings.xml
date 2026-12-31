@@ -405,4 +405,6 @@ mobile devices. [CHAR LIMIT=25] -->
     <string name="remove_suggestion_question">Remove “%s” from suggestions?</string>
     <!-- Button that removes a word from the suggestions -->
     <string name="remove_suggestion">Remove</string>
+    <!-- Preference that shows a row of digits above the letters -->
+    <string name="number_row">Number row</string>
 </resources>

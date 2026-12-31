@@ -116,6 +116,7 @@ public final class KeyboardLayoutSet {
         boolean mVoiceInputKeyEnabled;
         boolean mNoSettingsKey;
         boolean mLanguageSwitchKeyEnabled;
+        boolean mNumberRowEnabled;
         RichInputMethodSubtype mSubtype;
         int mKeyboardWidth;
         int mKeyboardHeight;
@@ -298,6 +299,15 @@ public final class KeyboardLayoutSet {
 
         public Builder setLanguageSwitchKeyEnabled(final boolean enabled) {
             mParams.mLanguageSwitchKeyEnabled = enabled;
+            return this;
+        }
+
+        /**
+         * Adds a row of digits to the letters. The height given to {@link #setKeyboardGeometry}
+         * has to include it.
+         */
+        public Builder setNumberRowEnabled(final boolean enabled) {
+            mParams.mNumberRowEnabled = enabled;
             return this;
         }
 

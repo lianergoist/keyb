@@ -1,31 +1,86 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-/*
-**
-** Copyright 2014, The Android Open Source Project
-**
-** Licensed under the Apache License, Version 2.0 (the "License");
-** you may not use this file except in compliance with the License.
-** You may obtain a copy of the License at
-**
-**     http://www.apache.org/licenses/LICENSE-2.0
-**
-** Unless required by applicable law or agreed to in writing, software
-** distributed under the License is distributed on an "AS IS" BASIS,
-** WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-** See the License for the specific language governing permissions and
-** limitations under the License.
-*/
+ Licensed under the Apache License, Version 2.0 (the "License");
+ you may not use this file except in compliance with the License.
+ You may obtain a copy of the License at
+
+      http://www.apache.org/licenses/LICENSE-2.0
+
+ Unless required by applicable law or agreed to in writing, software
+ distributed under the License is distributed on an "AS IS" BASIS,
+ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ See the License for the specific language governing permissions and
+ limitations under the License.
 -->
 
 <resources xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- The light and the dark theme only differ in the colors. -->
+    <style name="KeyboardTheme" parent="KeyboardIcons.LXX">
+        <item name="inputViewStyle">@style/InputView.LXX</item>
+        <item name="keyboardViewStyle">@style/KeyboardView.LXX</item>
+        <item name="mainKeyboardViewStyle">@style/MainKeyboardView.LXX</item>
+        <item name="emojiPalettesViewStyle">@style/EmojiPalettesView.LXX</item>
+        <item name="moreKeysKeyboardStyle">@style/MoreKeysKeyboard.LXX</item>
+        <item name="moreKeysKeyboardViewStyle">@style/MoreKeysKeyboardView.LXX</item>
+        <item name="moreKeysKeyboardViewForActionStyle">@style/MoreKeysKeyboardView.LXX.Action</item>
+        <item name="suggestionStripViewStyle">@style/SuggestionStripView.LXX</item>
+        <item name="suggestionWordStyle">@style/SuggestionWord.LXX</item>
+    </style>
+    <style name="KeyboardTheme.LXX_Light">
+        <item name="keyboardStyle">@style/Keyboard.LXX_Light</item>
+        <item name="keyboardBackgroundColor">@color/keyboard_background_light</item>
+        <item name="keyboardKeyColor">@color/keyboard_key_light</item>
+        <item name="keyboardFunctionalKeyColor">@color/keyboard_functional_key_light</item>
+        <item name="keyboardAccentColor">@color/keyboard_accent_light</item>
+        <item name="keyboardTextColor">@color/keyboard_text_light</item>
+    </style>
+    <style name="Keyboard.LXX_Light">
+        <!-- This should be aligned with KeyboardTheme.THEME_ID_* -->
+        <item name="themeId">LXXLight</item>
+    </style>
+    <style name="KeyboardTheme.LXX_Dark">
+        <item name="keyboardStyle">@style/Keyboard.LXX_Dark</item>
+        <item name="keyboardBackgroundColor">@color/keyboard_background_dark</item>
+        <item name="keyboardKeyColor">@color/keyboard_key_dark</item>
+        <item name="keyboardFunctionalKeyColor">@color/keyboard_functional_key_dark</item>
+        <item name="keyboardAccentColor">@color/keyboard_accent_dark</item>
+        <item name="keyboardTextColor">@color/keyboard_text_dark</item>
+    </style>
+    <style name="Keyboard.LXX_Dark">
+        <!-- This should be aligned with KeyboardTheme.THEME_ID_* -->
+        <item name="themeId">LXXDark</item>
+    </style>
+
+    <style name="KeyboardIcons.LXX">
+        <!-- Keyboard icons -->
+        <item name="iconShiftKey">@drawable/ic_key_shift</item>
+        <item name="iconDeleteKey">@drawable/ic_key_delete</item>
+        <item name="iconSettingsKey">@drawable/ic_key_settings</item>
+        <item name="iconSpaceKey">@null</item>
+        <item name="iconEnterKey">@drawable/sym_keyboard_return_lxx_light</item>
+        <item name="iconGoKey">@drawable/sym_keyboard_go_lxx_light</item>
+        <item name="iconSearchKey">@drawable/sym_keyboard_search_lxx_light</item>
+        <item name="iconSendKey">@drawable/sym_keyboard_send_lxx_light</item>
+        <item name="iconNextKey">@drawable/sym_keyboard_next_lxx_light</item>
+        <item name="iconDoneKey">@drawable/sym_keyboard_done_lxx_light</item>
+        <item name="iconPreviousKey">@drawable/sym_keyboard_previous_lxx_light</item>
+        <item name="iconTabKey">@drawable/ic_key_tab</item>
+        <item name="iconShortcutKey">@drawable/ic_key_voice</item>
+        <item name="iconSpaceKeyForNumberLayout">@drawable/ic_key_space</item>
+        <item name="iconShiftKeyShifted">@drawable/ic_key_shifted</item>
+        <item name="iconShortcutKeyDisabled">@drawable/ic_key_voice_off</item>
+        <item name="iconLanguageSwitchKey">@drawable/ic_key_language</item>
+        <item name="iconZwnjKey">@drawable/ic_key_zwnj</item>
+        <item name="iconZwjKey">@drawable/ic_key_zwj</item>
+        <item name="iconEmojiActionKey">@drawable/sym_keyboard_smiley_lxx_dark</item>
+        <item name="iconEmojiNormalKey">@drawable/ic_key_emoji</item>
+    </style>
     <style
         name="InputView.LXX"
         parent="InputView"
     >
         <item name="android:elevation">8dp</item>
     </style>
-    <!-- LXX KeyboardView theme (LXX_Light and LXX_Dark) -->
     <style
         name="KeyboardView.LXX"
         parent="KeyboardView"
@@ -43,5 +98,110 @@
         <item name="spacebarIconWidthRatio">0.9</item>
         <!-- No popup hint letter -->
         <item name="keyPopupHintLetter"></item>
+
+        <item name="android:background">?attr/keyboardBackgroundColor</item>
+        <item name="keyBackground">@drawable/btn_key</item>
+        <item name="functionalKeyBackground">@drawable/btn_key_functional</item>
+        <item name="spacebarBackground">@drawable/btn_key</item>
+        <item name="keyTextColor">?attr/keyboardTextColor</item>
+        <item name="keyTextInactivatedColor">@color/keyboard_secondary_text</item>
+        <item name="functionalTextColor">?attr/keyboardTextColor</item>
+        <item name="keyHintLetterColor">@color/keyboard_secondary_text</item>
+        <item name="keyHintLabelColor">@color/keyboard_secondary_text</item>
+        <item name="keyShiftedLetterHintInactivatedColor">@color/keyboard_secondary_text</item>
+        <item name="keyShiftedLetterHintActivatedColor">?attr/keyboardTextColor</item>
+        <item name="keyPreviewTextColor">?attr/keyboardTextColor</item>
+    </style>
+
+    <style
+        name="MainKeyboardView.LXX"
+        parent="KeyboardView.LXX"
+    >
+        <item name="moreKeysKeyboardForActionLayout">@layout/more_keys_keyboard_for_action_lxx</item>
+        <item name="keyPreviewBackground">@drawable/key_preview_background</item>
+        <item name="keyPreviewHeight">@dimen/config_key_preview_height_lxx</item>
+        <item name="keyPreviewOffset">@dimen/config_key_preview_offset_lxx</item>
+        <item name="keyPreviewShowUpAnimator">@anim/key_preview_show_up_lxx</item>
+        <item name="keyPreviewDismissAnimator">@anim/key_preview_dismiss_lxx</item>
+        <item name="slidingKeyInputPreviewColor">@color/keyboard_trail</item>
+        <item name="languageOnSpacebarTextColor">@color/keyboard_secondary_text</item>
+        <!-- A negative value to disable text shadow layer. -->
+        <item name="languageOnSpacebarTextShadowRadius">-1.0</item>
+    </style>
+    <!-- Though {@link com.android.inputmethod.keyboard.emoji.EmojiPalettesView} doesn't extend
+         {@link com.android.inputmethod.keyboard.KeyboardView}, some views inside it, for instance
+         delete button, need themed {@link com.android.inputmethod.keyboard.KeyboardView}
+         attributes. -->
+    <style
+        name="EmojiPalettesView.LXX"
+        parent="MainKeyboardView.LXX"
+    >
+        <item name="categoryIndicatorEnabled">false</item>
+        <item name="categoryPageIndicatorColor">?attr/keyboardAccentColor</item>
+        <item name="categoryPageIndicatorBackground">?attr/keyboardBackgroundColor</item>
+        <item name="iconEmojiRecentsTab">@drawable/ic_emoji_recents</item>
+        <item name="iconEmojiCategory1Tab">@drawable/ic_emoji_people</item>
+        <item name="iconEmojiCategory2Tab">@drawable/ic_emoji_objects</item>
+        <item name="iconEmojiCategory3Tab">@drawable/ic_emoji_nature</item>
+        <item name="iconEmojiCategory4Tab">@drawable/ic_emoji_places</item>
+        <item name="iconEmojiCategory5Tab">@drawable/ic_emoji_symbols</item>
+        <item name="iconEmojiCategory6Tab">@drawable/ic_emoji_emoticons</item>
+        <item name="iconEmojiCategory7Tab">@drawable/ic_emoji_flag</item>
+        <item name="iconEmojiCategory8Tab">@drawable/ic_emoji_people</item>
+        <item name="iconEmojiCategory9Tab">@drawable/ic_emoji_nature</item>
+        <item name="iconEmojiCategory10Tab">@drawable/ic_emoji_food</item>
+        <item name="iconEmojiCategory11Tab">@drawable/ic_emoji_places</item>
+        <item name="iconEmojiCategory12Tab">@drawable/ic_emoji_activity</item>
+        <item name="iconEmojiCategory13Tab">@drawable/ic_emoji_objects</item>
+        <item name="iconEmojiCategory14Tab">@drawable/ic_emoji_symbols</item>
+        <item name="iconEmojiCategory15Tab">@drawable/ic_emoji_flag</item>
+        <item name="iconEmojiCategory16Tab">@drawable/ic_emoji_people</item>
+    </style>
+    <style
+        name="MoreKeysKeyboard.LXX"
+        parent="Keyboard"
+    >
+        <item name="keyboardTopPadding">0%p</item>
+        <item name="keyboardBottomPadding">0%p</item>
+        <item name="horizontalGap">0%p</item>
+    </style>
+    <style
+        name="MoreKeysKeyboardView.LXX"
+        parent="KeyboardView.LXX"
+    >
+        <item name="android:background">@drawable/popup_panel_background</item>
+        <item name="keyBackground">@drawable/btn_key_popup</item>
+        <item name="divider">@drawable/more_keys_divider</item>
+        <item name="keyTypeface">normal</item>
+        <item name="verticalCorrection">@dimen/config_more_keys_keyboard_vertical_correction_holo</item>
+    </style>
+    <style
+        name="MoreKeysKeyboardView.LXX.Action"
+        parent="MoreKeysKeyboardView.LXX"
+    >
+        <item name="android:background">@android:color/transparent</item>
+        <item name="keyBackground">@drawable/btn_key_popup_action</item>
+        <item name="divider">@null</item>
+        <item name="keyLabelFlags">keepBackgroundAspectRatio</item>
+    </style>
+    <style
+        name="SuggestionStripView.LXX"
+        parent="KeyboardView.LXX"
+    >
+        <item name="suggestionsCountInStrip">@integer/config_suggestions_count_in_strip</item>
+        <item name="centerSuggestionPercentile">@fraction/config_center_suggestion_percentile</item>
+        <item name="android:background">?attr/keyboardBackgroundColor</item>
+        <item name="suggestionStripOptions">autoCorrectBold|validTypedWordBold</item>
+        <item name="colorValidTypedWord">?attr/keyboardTextColor</item>
+        <item name="colorTypedWord">?attr/keyboardTextColor</item>
+        <item name="colorAutoCorrect">?attr/keyboardTextColor</item>
+        <item name="colorSuggested">?attr/keyboardTextColor</item>
+    </style>
+    <style
+        name="SuggestionWord.LXX"
+        parent="SuggestionWord"
+    >
+        <item name="android:background">@drawable/btn_suggestion</item>
+        <item name="android:textColor">?attr/keyboardAccentColor</item>
     </style>
 </resources>

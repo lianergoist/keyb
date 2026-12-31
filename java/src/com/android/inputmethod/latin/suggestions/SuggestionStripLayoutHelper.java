@@ -28,7 +28,6 @@ import android.text.TextUtils;
 import android.text.style.CharacterStyle;
 import android.text.style.StyleSpan;
 import android.util.AttributeSet;
-import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
@@ -54,7 +53,6 @@ final class SuggestionStripLayoutHelper {
     private static final float MIN_TEXT_XSCALE = 0.70f;
 
     public final int mPadding;
-    public final int mDividerWidth;
     public final int mSuggestionsStripHeight;
     private final int mSuggestionsCountInStrip;
 
@@ -62,7 +60,6 @@ final class SuggestionStripLayoutHelper {
     // increase towards the right for LTR scripts and the left for RTL scripts, starting with 0.
     // The position of the most important suggestion is in {@link #mCenterPositionInStrip}
     private final ArrayList<TextView> mWordViews;
-    private final ArrayList<View> mDividerViews;
 
     private final int mColorValidTypedWord;
     private final int mColorTypedWord;
@@ -79,17 +76,11 @@ final class SuggestionStripLayoutHelper {
     private static final int VALID_TYPED_WORD_BOLD = 0x04;
 
     public SuggestionStripLayoutHelper(final Context context, final AttributeSet attrs,
-            final int defStyle, final ArrayList<TextView> wordViews,
-            final ArrayList<View> dividerViews) {
+            final int defStyle, final ArrayList<TextView> wordViews) {
         mWordViews = wordViews;
-        mDividerViews = dividerViews;
 
         final TextView wordView = wordViews.get(0);
-        final View dividerView = dividerViews.get(0);
         mPadding = wordView.getCompoundPaddingLeft() + wordView.getCompoundPaddingRight();
-        dividerView.measure(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
-        mDividerWidth = dividerView.getMeasuredWidth();
 
         final Resources res = wordView.getResources();
         mSuggestionsStripHeight = res.getDimensionPixelSize(
@@ -181,13 +172,6 @@ final class SuggestionStripLayoutHelper {
         return color;
     }
 
-    private static void addDivider(final ViewGroup stripView, final View dividerView) {
-        stripView.addView(dividerView);
-        final LinearLayout.LayoutParams params =
-                (LinearLayout.LayoutParams)dividerView.getLayoutParams();
-        params.gravity = Gravity.CENTER;
-    }
-
     /**
      * Layout suggestions to the suggestions strip.
      *
@@ -218,12 +202,6 @@ final class SuggestionStripLayoutHelper {
 
         final int countInStrip = mSuggestionsCountInStrip;
         for (int positionInStrip = 0; positionInStrip < countInStrip; positionInStrip++) {
-            if (positionInStrip != 0) {
-                final View divider = mDividerViews.get(positionInStrip);
-                // Add divider if this isn't the left most suggestion in suggestions strip.
-                addDivider(stripView, divider);
-            }
-
             final int width = getSuggestionWidth(positionInStrip, stripWidth);
             final TextView wordView = layoutWord(context, positionInStrip, width);
             stripView.addView(wordView);
@@ -273,8 +251,7 @@ final class SuggestionStripLayoutHelper {
 
     private int getSuggestionWidth(final int positionInStrip, final int maxWidth) {
         final int paddings = mPadding * mSuggestionsCountInStrip;
-        final int dividers = mDividerWidth * (mSuggestionsCountInStrip - 1);
-        final int availableWidth = maxWidth - paddings - dividers;
+        final int availableWidth = maxWidth - paddings;
         return (int)(availableWidth * getSuggestionWeight(positionInStrip));
     }
 
@@ -318,11 +295,6 @@ final class SuggestionStripLayoutHelper {
             final PunctuationSuggestions punctuationSuggestions, final ViewGroup stripView) {
         final int countInStrip = Math.min(punctuationSuggestions.size(), PUNCTUATIONS_IN_STRIP);
         for (int positionInStrip = 0; positionInStrip < countInStrip; positionInStrip++) {
-            if (positionInStrip != 0) {
-                // Add divider if this isn't the left most suggestion in suggestions strip.
-                addDivider(stripView, mDividerViews.get(positionInStrip));
-            }
-
             final TextView wordView = mWordViews.get(positionInStrip);
             final String punctuation = punctuationSuggestions.getLabel(positionInStrip);
             // {@link TextView#getTag()} is used to get the index in suggestedWords at

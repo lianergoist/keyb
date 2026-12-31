@@ -52,6 +52,7 @@ public final class Settings implements SharedPreferences.OnSharedPreferenceChang
     public static final String PREF_KEY_USE_DOUBLE_SPACE_PERIOD =
             "pref_key_use_double_space_period";
     public static final String PREF_CUSTOM_INPUT_STYLES = "custom_input_styles";
+    public static final String PREF_NUMBER_ROW = "number_row";
     public static final String PREF_KEYBOARD_HEIGHT_SCALE = "pref_keyboard_height_scale";
 
     // Emoji
@@ -196,6 +197,10 @@ public final class Settings implements SharedPreferences.OnSharedPreferenceChang
 
     public static float readKeyboardHeight(final SharedPreferences prefs) {
         return prefs.getFloat(PREF_KEYBOARD_HEIGHT_SCALE, DEFAULT_KEYBOARD_HEIGHT_SCALE);
+    }
+
+    public static boolean readNumberRowEnabled(final SharedPreferences prefs) {
+        return prefs.getBoolean(PREF_NUMBER_ROW, true);
     }
 
     public static boolean readUseFullscreenMode(final Resources res) {

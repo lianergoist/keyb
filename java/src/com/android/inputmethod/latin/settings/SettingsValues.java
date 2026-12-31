@@ -56,6 +56,7 @@ public class SettingsValues {
     public final boolean mUsePersonalizedDicts;
     public final boolean mUseDoubleSpacePeriod;
     public final float mKeyboardHeightScale;
+    public final boolean mNumberRowEnabled;
     public final int mKeyLongpressTimeout;
 
     // From the input box
@@ -93,6 +94,7 @@ public class SettingsValues {
         mDoubleSpacePeriodTimeout = res.getInteger(R.integer.config_double_space_period_timeout);
         mHasHardwareKeyboard = Settings.readHasHardwareKeyboard(res.getConfiguration());
         mKeyboardHeightScale = Settings.readKeyboardHeight(prefs);
+        mNumberRowEnabled = Settings.readNumberRowEnabled(prefs);
         // Compute other readable settings
         mKeyLongpressTimeout = res.getInteger(R.integer.config_default_longpress_key_timeout);
         mKeypressVibrationDuration = Settings.readDefaultKeypressVibrationDuration(res);
@@ -176,6 +178,8 @@ public class SettingsValues {
         sb.append("" + mUseDoubleSpacePeriod);
         sb.append("\n   mKeyboardHeightScale = ");
         sb.append("" + mKeyboardHeightScale);
+        sb.append("\n   mNumberRowEnabled = ");
+        sb.append("" + mNumberRowEnabled);
         sb.append("\n   mKeyLongpressTimeout = ");
         sb.append("" + mKeyLongpressTimeout);
         sb.append("\n   mLocale = ");

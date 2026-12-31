@@ -16,6 +16,7 @@
 
 package com.android.inputmethod.latin.suggestions;
 
+import android.app.KeyguardManager;
 import android.content.Context;
 import android.content.res.TypedArray;
 import android.graphics.drawable.Drawable;
@@ -50,14 +51,15 @@ public final class SuggestionStripView extends RelativeLayout implements OnClick
     public interface Listener {
         public void pickSuggestionManually(SuggestedWordInfo word);
         public void onLongPressSuggestion(SuggestedWordInfo word);
+        public void onSettingsKeyClicked();
         public void onCodeInput(int primaryCode, int x, int y, boolean isKeyRepeat);
     }
 
     private final ViewGroup mSuggestionsStrip;
     private final ImageButton mVoiceKey;
+    private final ImageButton mSettingsKey;
 
     private final ArrayList<TextView> mWordViews = new ArrayList<>();
-    private final ArrayList<View> mDividerViews = new ArrayList<>();
 
     Listener mListener;
     private SuggestedWords mSuggestedWords = SuggestedWords.getEmptyInstance();
@@ -82,6 +84,7 @@ public final class SuggestionStripView extends RelativeLayout implements OnClick
 
         mSuggestionsStrip = (ViewGroup)findViewById(R.id.suggestions_strip);
         mVoiceKey = (ImageButton)findViewById(R.id.suggestions_strip_voice_key);
+        mSettingsKey = (ImageButton)findViewById(R.id.suggestions_strip_settings_key);
 
         for (int pos = 0; pos < SuggestedWords.MAX_SUGGESTIONS; pos++) {
             final TextView word = new TextView(context, null, R.attr.suggestionWordStyle);
@@ -89,19 +92,21 @@ public final class SuggestionStripView extends RelativeLayout implements OnClick
             word.setOnClickListener(this);
             word.setOnLongClickListener(this);
             mWordViews.add(word);
-            final View divider = inflater.inflate(R.layout.suggestion_divider, null);
-            mDividerViews.add(divider);
         }
 
         mLayoutHelper = new SuggestionStripLayoutHelper(
-                context, attrs, defStyle, mWordViews, mDividerViews);
+                context, attrs, defStyle, mWordViews);
 
         final TypedArray keyboardAttr = context.obtainStyledAttributes(attrs,
                 R.styleable.Keyboard, defStyle, R.style.SuggestionStripView);
         final Drawable iconVoice = keyboardAttr.getDrawable(R.styleable.Keyboard_iconShortcutKey);
+        final Drawable iconSettings =
+                keyboardAttr.getDrawable(R.styleable.Keyboard_iconSettingsKey);
         keyboardAttr.recycle();
         mVoiceKey.setImageDrawable(iconVoice);
         mVoiceKey.setOnClickListener(this);
+        mSettingsKey.setImageDrawable(iconSettings);
+        mSettingsKey.setOnClickListener(this);
     }
 
     /**
@@ -112,11 +117,12 @@ public final class SuggestionStripView extends RelativeLayout implements OnClick
         mListener = listener;
     }
 
-    public void updateVisibility(final boolean shouldBeVisible, final boolean isFullscreenMode) {
-        final int visibility = shouldBeVisible ? VISIBLE : (isFullscreenMode ? GONE : INVISIBLE);
-        setVisibility(visibility);
+    public void updateKeys() {
         final SettingsValues currentSettingsValues = Settings.getInstance().getCurrent();
-        mVoiceKey.setVisibility(currentSettingsValues.mShowsVoiceInputKey ? VISIBLE : INVISIBLE);
+        mVoiceKey.setVisibility(currentSettingsValues.mShowsVoiceInputKey ? VISIBLE : GONE);
+        // The settings can't be opened from the lock screen.
+        mSettingsKey.setVisibility(getContext().getSystemService(KeyguardManager.class)
+                .isDeviceLocked() ? GONE : VISIBLE);
     }
 
     public void setSuggestions(final SuggestedWords suggestedWords, final boolean isRtlLanguage) {
@@ -166,6 +172,11 @@ public final class SuggestionStripView extends RelativeLayout implements OnClick
             mListener.onCodeInput(Constants.CODE_SHORTCUT,
                     Constants.SUGGESTION_STRIP_COORDINATE, Constants.SUGGESTION_STRIP_COORDINATE,
                     false /* isKeyRepeat */);
+            return;
+        }
+
+        if (view == mSettingsKey) {
+            mListener.onSettingsKeyClicked();
             return;
         }
 

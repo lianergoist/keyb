@@ -55,6 +55,8 @@ import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputMethodSubtype;
 
 import androidx.annotation.NonNull;
+import androidx.core.graphics.ColorUtils;
+import androidx.core.view.WindowCompat;
 
 import com.android.inputmethod.accessibility.AccessibilityUtils;
 import com.android.inputmethod.annotations.UsedForTesting;
@@ -1268,17 +1270,10 @@ public class LatinIME extends InputMethodService implements KeyboardActionListen
             return;
         }
 
-        final boolean shouldShowSuggestionCandidates =
-                currentSettingsValues.mInputAttributes.mShouldShowSuggestions
-                && currentSettingsValues.isSuggestionsEnabledPerUserSettings();
-        final boolean shouldShowSuggestionsStripUnlessPassword =
-                currentSettingsValues.mShowsVoiceInputKey
-                || shouldShowSuggestionCandidates
-                || currentSettingsValues.isApplicationSpecifiedCompletionsOn();
-        final boolean shouldShowSuggestionsStrip = shouldShowSuggestionsStripUnlessPassword
-                && !currentSettingsValues.mInputAttributes.mIsPasswordField;
-        mSuggestionStripView.updateVisibility(shouldShowSuggestionsStrip, isFullscreenMode());
-        if (!shouldShowSuggestionsStrip) {
+        // The strip is always there for the sake of its keys, but has no words for passwords.
+        mSuggestionStripView.updateKeys();
+        if (currentSettingsValues.mInputAttributes.mIsPasswordField) {
+            mSuggestionStripView.clear();
             return;
         }
 
@@ -1530,6 +1525,11 @@ public class LatinIME extends InputMethodService implements KeyboardActionListen
                 ActivityOptions.makeBasic().setLaunchDisplayId(currentDisplayId).toBundle());
     }
 
+    @Override
+    public void onSettingsKeyClicked() {
+        launchSettings(SettingsActivity.EXTRA_ENTRY_VALUE_SUGGESTION_STRIP);
+    }
+
     void launchSettings(final String extraEntryValue) {
         mInputLogic.commitTyped(mSettings.getCurrent());
         requestHideSelf(0);
@@ -1658,6 +1658,17 @@ public class LatinIME extends InputMethodService implements KeyboardActionListen
         // IMEs can specify Color.TRANSPARENT to make the navigation bar transparent. For other
         // colors the system uses the default color.
         // Has no effect since Android 15, where {@link InputView} draws the background instead.
-        getWindow().getWindow().setNavigationBarColor(visible ? Color.BLACK : Color.TRANSPARENT);
+        final Window window = getWindow().getWindow();
+        if (!visible || !(mInputView instanceof InputView)) {
+            window.setNavigationBarColor(Color.TRANSPARENT);
+            return;
+        }
+        final int color = ((InputView)mInputView).getNavigationBarColor();
+        window.setNavigationBarColor(color);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            window.setNavigationBarContrastEnforced(false);
+        }
+        WindowCompat.getInsetsController(window, window.getDecorView())
+                .setAppearanceLightNavigationBars(ColorUtils.calculateLuminance(color) > 0.5);
     }
 }

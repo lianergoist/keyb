@@ -176,11 +176,8 @@
         <attr name="colorTypedWord" format="color" />
         <attr name="colorAutoCorrect" format="color" />
         <attr name="colorSuggested" format="color" />
-        <attr name="alphaObsoleted" format="fraction" />
         <attr name="suggestionsCountInStrip" format="integer" />
         <attr name="centerSuggestionPercentile" format="fraction" />
-        <attr name="maxMoreSuggestionsRow" format="integer" />
-        <attr name="minMoreSuggestionsWidth" format="float" />
     </declare-styleable>
 
     <declare-styleable name="Keyboard">
@@ -260,6 +257,7 @@
             <enum name="stickyOn" value="4" />
             <enum name="action" value="5" />
             <enum name="spacebar" value="6" />
+            <enum name="number" value="7" />
         </attr>
         <!-- The key action flags. -->
         <attr name="keyActionFlags" format="integer">
@@ -537,4 +535,11 @@
         <attr name="minValue" format="integer" />
         <attr name="stepValue" format="integer" />
     </declare-styleable>
+
+    <!-- Colors of the keyboard themes. -->
+    <attr name="keyboardBackgroundColor" format="color" />
+    <attr name="keyboardKeyColor" format="color" />
+    <attr name="keyboardFunctionalKeyColor" format="color" />
+    <attr name="keyboardAccentColor" format="color" />
+    <attr name="keyboardTextColor" format="color" />
 </resources>

@@ -26,6 +26,10 @@
             android:entries="@array/keyboard_theme_names"
             android:entryValues="@array/keyboard_theme_ids"
             android:defaultValue="-1" />
+        <SwitchPreference
+            android:key="number_row"
+            android:title="@string/number_row"
+            android:defaultValue="true" />
         <com.android.inputmethod.latin.settings.SeekBarDialogPreference
             android:key="pref_keyboard_height_scale"
             android:title="@string/prefs_keyboard_height_scale"

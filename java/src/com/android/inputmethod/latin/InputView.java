@@ -17,6 +17,7 @@
 package com.android.inputmethod.latin;
 
 import android.content.Context;
+import android.content.res.TypedArray;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Insets;
@@ -42,7 +43,14 @@ public final class InputView extends FrameLayout {
 
     public InputView(final Context context, final AttributeSet attrs) {
         super(context, attrs, 0);
-        mNavigationBarPaint.setColor(Color.BLACK);
+        final TypedArray a = context.obtainStyledAttributes(
+                new int[] { R.attr.keyboardBackgroundColor });
+        mNavigationBarPaint.setColor(a.getColor(0, Color.BLACK));
+        a.recycle();
+    }
+
+    public int getNavigationBarColor() {
+        return mNavigationBarPaint.getColor();
     }
 
     @Override

@@ -146,6 +146,7 @@ public class KeyboardBuilder<KP extends KeyboardParams> {
     private KeyboardRow mCurrentRow = null;
     private boolean mLeftEdge;
     private boolean mTopEdge;
+    private boolean mNumberRowAdded;
     private Key mRightEdgeKey = null;
 
     public KeyboardBuilder(final Context context, @Nonnull final KP params) {
@@ -234,9 +235,17 @@ public class KeyboardBuilder<KP extends KeyboardParams> {
         final TypedArray keyAttr = mResources.obtainAttributes(attr, R.styleable.Keyboard_Key);
         try {
             final KeyboardParams params = mParams;
-            final int height = params.mId.mHeight;
+            final int occupiedHeight = params.mId.mHeight;
+            // Layouts with rows of their own height have five rows already, most of them with
+            // the digits in the first one.
+            params.mHasNumberRow = params.mId.mNumberRowEnabled && params.mId.isAlphabetKeyboard()
+                    && !hasOwnRowHeight(attr);
+            // Everything is in proportion to the height without the number row.
+            final int height = params.mHasNumberRow
+                    ? ResourceUtils.getHeightWithoutNumberRow(mResources, occupiedHeight)
+                    : occupiedHeight;
             final int width = params.mId.mWidth;
-            params.mOccupiedHeight = height;
+            params.mOccupiedHeight = occupiedHeight;
             params.mOccupiedWidth = width;
             params.mTopPadding = (int)keyboardAttr.getFraction(
                     R.styleable.Keyboard_keyboardTopPadding, height, height, 0);
@@ -259,7 +268,7 @@ public class KeyboardBuilder<KP extends KeyboardParams> {
             // paddings.
             params.mVerticalGap = (int)keyboardAttr.getFraction(
                     R.styleable.Keyboard_verticalGap, height, height, 0);
-            final int baseHeight = params.mOccupiedHeight - params.mTopPadding
+            final int baseHeight = height - params.mTopPadding
                     - params.mBottomPadding + params.mVerticalGap;
             params.mBaseHeight = baseHeight;
             params.mDefaultRowHeight = (int)ResourceUtils.getDimensionOrFraction(keyboardAttr,
@@ -281,6 +290,24 @@ public class KeyboardBuilder<KP extends KeyboardParams> {
         }
     }
 
+    private boolean hasOwnRowHeight(final AttributeSet attr) {
+        final TypedArray keyboardAttr = mResources.obtainAttributes(attr, R.styleable.Keyboard);
+        try {
+            return keyboardAttr.hasValue(R.styleable.Keyboard_rowHeight);
+        } finally {
+            keyboardAttr.recycle();
+        }
+    }
+
+    private void parseNumberRow() throws XmlPullParserException, IOException {
+        final XmlResourceParser parser = mResources.getXml(R.xml.row_numbers);
+        try {
+            parseMerge(parser, null /* row */, false /* skip */);
+        } finally {
+            parser.close();
+        }
+    }
+
     private void parseKeyboardContent(final XmlPullParser parser, final boolean skip)
             throws XmlPullParserException, IOException {
         while (parser.getEventType() != XmlPullParser.END_DOCUMENT) {
@@ -288,6 +315,10 @@ public class KeyboardBuilder<KP extends KeyboardParams> {
             if (event == XmlPullParser.START_TAG) {
                 final String tag = parser.getName();
                 if (TAG_ROW.equals(tag)) {
+                    if (!skip && mParams.mHasNumberRow && !mNumberRowAdded) {
+                        mNumberRowAdded = true;
+                        parseNumberRow();
+                    }
                     final KeyboardRow row = parseRowAttributes(parser);
                     if (DEBUG) startTag("<%s>%s", TAG_ROW, skip ? " skipped" : "");
                     if (!skip) {
