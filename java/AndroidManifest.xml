@@ -38,17 +38,17 @@
                  To use this, add the following line into calling application's AndroidManifest.xml
          <pre>
                       {@code
-         <uses-permission android:name="com.android.inputmethod.latin.HIDE_SOFT_INPUT"/>
+         <uses-permission android:name="dk.rpix.keyb.HIDE_SOFT_INPUT"/>
                       }
          </pre>
                       then call {@link android.content.Context#sendBroadcast(Intent)} as follows:
          <pre>
                       {@code
-                      sendBroadcast(new Intent("com.android.inputmethod.latin.HIDE_SOFT_INPUT")
-                              .setPackage("com.android.inputmethod.latin"));
+                      sendBroadcast(new Intent("dk.rpix.keyb.HIDE_SOFT_INPUT")
+                              .setPackage("dk.rpix.keyb"));
                       }
          </pre> -->
-    <permission android:name="com.android.inputmethod.latin.HIDE_SOFT_INPUT"
+    <permission android:name="dk.rpix.keyb.HIDE_SOFT_INPUT"
          android:protectionLevel="signature"/>
 
     <!-- To query enabled input methods. -->
@@ -178,7 +178,7 @@
         <receiver android:name="DictionaryPackInstallBroadcastReceiver"
              android:exported="false">
             <intent-filter>
-                <action android:name="com.android.inputmethod.dictionarypack.aosp.UNKNOWN_CLIENT"/>
+                <action android:name="dk.rpix.keyb.dictionarypack.UNKNOWN_CLIENT"/>
             </intent-filter>
         </receiver>
 
@@ -187,8 +187,8 @@
             <intent-filter>
                 <action android:name="android.intent.action.DOWNLOAD_COMPLETE"/>
                 <action android:name="android.intent.action.DATE_CHANGED"/>
-                <action android:name="com.android.inputmethod.dictionarypack.aosp.UPDATE_NOW"/>
-                <action android:name="com.android.inputmethod.dictionarypack.aosp.INIT_AND_UPDATE_NOW"/>
+                <action android:name="dk.rpix.keyb.dictionarypack.UPDATE_NOW"/>
+                <action android:name="dk.rpix.keyb.dictionarypack.INIT_AND_UPDATE_NOW"/>
             </intent-filter>
         </receiver>
 

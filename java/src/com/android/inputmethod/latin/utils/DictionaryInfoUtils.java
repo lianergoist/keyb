@@ -54,7 +54,6 @@ import javax.annotation.Nullable;
  */
 public class DictionaryInfoUtils {
     private static final String TAG = DictionaryInfoUtils.class.getSimpleName();
-    public static final String RESOURCE_PACKAGE_NAME = R.class.getPackage().getName();
     private static final String DEFAULT_MAIN_DICT = "main";
     private static final String MAIN_DICT_PREFIX = "main_";
     private static final String DECODER_DICT_SUFFIX = DecoderSpecificConstants.DECODER_DICT_SUFFIX;
@@ -344,6 +343,14 @@ public class DictionaryInfoUtils {
     }
 
     /**
+     * Returns the package name to look up resources by name with. This is the application id,
+     * which differs from the Java package of the R class.
+     */
+    public static String getResourcePackageName(final Resources res) {
+        return res.getResourcePackageName(R.string.english_ime_name);
+    }
+
+    /**
      * Helper method to return a dictionary res id for a locale, or 0 if none.
      * @param res resources for the app
      * @param locale dictionary locale
@@ -357,14 +364,14 @@ public class DictionaryInfoUtils {
             final String dictLanguageCountry = MAIN_DICT_PREFIX
                     + locale.toString().toLowerCase(Locale.ROOT) + DECODER_DICT_SUFFIX;
             if ((resId = res.getIdentifier(
-                    dictLanguageCountry, "raw", RESOURCE_PACKAGE_NAME)) != 0) {
+                    dictLanguageCountry, "raw", getResourcePackageName(res))) != 0) {
                 return resId;
             }
         }
 
         // Try to find main_language dictionary.
         final String dictLanguage = MAIN_DICT_PREFIX + locale.getLanguage() + DECODER_DICT_SUFFIX;
-        if ((resId = res.getIdentifier(dictLanguage, "raw", RESOURCE_PACKAGE_NAME)) != 0) {
+        if ((resId = res.getIdentifier(dictLanguage, "raw", getResourcePackageName(res))) != 0) {
             return resId;
         }
 
@@ -384,7 +391,7 @@ public class DictionaryInfoUtils {
             return resourceId;
         }
         return res.getIdentifier(DEFAULT_MAIN_DICT + DecoderSpecificConstants.DECODER_DICT_SUFFIX,
-                "raw", RESOURCE_PACKAGE_NAME);
+                "raw", getResourcePackageName(res));
     }
 
     /**

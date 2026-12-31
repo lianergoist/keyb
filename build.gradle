@@ -18,14 +18,14 @@ android {
     useLibrary 'android.test.mock'
 
     defaultConfig {
-        applicationId = 'com.android.inputmethod.latin'
+        applicationId = 'dk.rpix.keyb'
         // Keep in sync with java/AndroidManifest.xml and java/Android.bp
         minSdk = 21
         targetSdk = 30
         versionCode = 30
         versionName = '1.0'
 
-        testApplicationId = 'com.android.inputmethod.latin.tests'
+        testApplicationId = 'dk.rpix.keyb.tests'
         testInstrumentationRunner = 'androidx.test.runner.AndroidJUnitRunner'
         vectorDrawables.useSupportLibrary = false
     }
