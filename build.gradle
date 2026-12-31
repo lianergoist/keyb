@@ -30,12 +30,8 @@ android {
         vectorDrawables.useSupportLibrary = false
     }
 
-    signingConfigs {
-        debug {
-            storeFile = file('java/shared.keystore')
-        }
-    }
-
+    // Signed with the developer's own debug key: Play Protect rejects APKs signed with
+    // the publicly known AOSP key in java/shared.keystore.
     buildTypes {
         debug {
             minifyEnabled = false
