@@ -30,10 +30,6 @@
     <string name="settings_screen_appearance" msgid="5433429477750100471">"Videz in postavitve"</string>
     <string name="settings_screen_correction" msgid="5457740749558200546">"Popravki besedila"</string>
     <string name="settings_screen_theme" msgid="6744206826660778092">"Tema"</string>
-    <string name="include_other_imes_in_language_switch_list" msgid="2523063290372613355">"Prekl. na drug nač. vnosa"</string>
-    <string name="include_other_imes_in_language_switch_list_summary" msgid="478140358131075690">"Tipka za preklop jezika, ki vključuje tudi druge načine vnosa"</string>
-    <string name="show_language_switch_key" msgid="8756330695904259459">"Tipka za preklop med jeziki"</string>
-    <string name="show_language_switch_key_summary" msgid="8384511980090372506">"Pokaži, ko je omogočenih več jezikov vnosa"</string>
     <string name="use_personalized_dicts" msgid="7400413665774169711">"Prilagojeni predlogi"</string>
     <string name="use_double_space_period" msgid="7172135098923900609">"Dva presl. za vnos pike"</string>
     <string name="use_double_space_period_summary" msgid="7812112507596640969">"Z dvojnim dotikom preslednice vstavite piko in za njo presledek"</string>

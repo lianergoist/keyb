@@ -30,10 +30,6 @@
     <string name="settings_screen_appearance" msgid="5433429477750100471">"Darstellung &amp; Layouts"</string>
     <string name="settings_screen_correction" msgid="5457740749558200546">"Textkorrektur"</string>
     <string name="settings_screen_theme" msgid="6744206826660778092">"Design"</string>
-    <string name="include_other_imes_in_language_switch_list" msgid="2523063290372613355">"Eingabemethoden wechseln"</string>
-    <string name="include_other_imes_in_language_switch_list_summary" msgid="478140358131075690">"Sprachwechseltaste umfasst auch andere Eingabemethoden."</string>
-    <string name="show_language_switch_key" msgid="8756330695904259459">"Sprachwechsel"</string>
-    <string name="show_language_switch_key_summary" msgid="8384511980090372506">"Anzeigen, wenn mehrere Eingabesprachen aktiviert sind"</string>
     <string name="use_personalized_dicts" msgid="7400413665774169711">"Personalisierte Vorschläge"</string>
     <string name="use_double_space_period" msgid="7172135098923900609">"Punkt plus Leerzeichen"</string>
     <string name="use_double_space_period_summary" msgid="7812112507596640969">"Doppeltippen auf Leertaste fügt Punkt und Leerzeichen ein"</string>

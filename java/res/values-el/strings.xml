@@ -30,10 +30,6 @@
     <string name="settings_screen_appearance" msgid="5433429477750100471">"Εμφάνιση και διάταξη"</string>
     <string name="settings_screen_correction" msgid="5457740749558200546">"Διόρθωση κειμένου"</string>
     <string name="settings_screen_theme" msgid="6744206826660778092">"Θέμα"</string>
-    <string name="include_other_imes_in_language_switch_list" msgid="2523063290372613355">"Άλλη μέθοδος εισόδου"</string>
-    <string name="include_other_imes_in_language_switch_list_summary" msgid="478140358131075690">"Το κλειδί αλλαγής γλώσσας καλύπτει και άλλες μεθόδους εισόδου"</string>
-    <string name="show_language_switch_key" msgid="8756330695904259459">"Πλήκτρο εναλλαγής γλώσσας"</string>
-    <string name="show_language_switch_key_summary" msgid="8384511980090372506">"Εμφάνιση κατά την ενεργοποίηση πολλών γλωσσών εισόδου"</string>
     <string name="use_personalized_dicts" msgid="7400413665774169711">"Εξατομικευμένες προτάσεις"</string>
     <string name="use_double_space_period" msgid="7172135098923900609">"Τελεία με διπλό διάστημα"</string>
     <string name="use_double_space_period_summary" msgid="7812112507596640969">"Το διπλό πάτημα του πλήκτρ.διαστ. εισάγει μια τελεία και ένα κενό"</string>

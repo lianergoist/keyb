@@ -30,10 +30,6 @@
     <string name="settings_screen_appearance" msgid="5433429477750100471">"شکل ظاهری و چیدمان"</string>
     <string name="settings_screen_correction" msgid="5457740749558200546">"اصلاح نوشتار"</string>
     <string name="settings_screen_theme" msgid="6744206826660778092">"طرح‌زمینه"</string>
-    <string name="include_other_imes_in_language_switch_list" msgid="2523063290372613355">"تغییر به دیگر روش‌های ورودی"</string>
-    <string name="include_other_imes_in_language_switch_list_summary" msgid="478140358131075690">"کلید تغییر زبان، سایر ورودی‌های زبان را نیز پوشش می‌دهد"</string>
-    <string name="show_language_switch_key" msgid="8756330695904259459">"کلید تغییر زبان"</string>
-    <string name="show_language_switch_key_summary" msgid="8384511980090372506">"وقتی چند زبان ورودی فعال است نشان داده شود"</string>
     <string name="use_personalized_dicts" msgid="7400413665774169711">"پیشنهادات شخصی شده"</string>
     <string name="use_double_space_period" msgid="7172135098923900609">"نقطه با دو فاصله"</string>
     <string name="use_double_space_period_summary" msgid="7812112507596640969">"با دو بار ضربه روی دکمه فاصله، نقطه بعلاوه فاصله‌ای بعد آن درج می‌شود"</string>

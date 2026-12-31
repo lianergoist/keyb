@@ -30,10 +30,6 @@
     <string name="settings_screen_appearance" msgid="5433429477750100471">"தோற்றம் &amp; தளவமைப்புகள்"</string>
     <string name="settings_screen_correction" msgid="5457740749558200546">"உரை திருத்தம்"</string>
     <string name="settings_screen_theme" msgid="6744206826660778092">"தீம்"</string>
-    <string name="include_other_imes_in_language_switch_list" msgid="2523063290372613355">"பிற உள்ளீட்டு முறைகளுக்கு மாறு"</string>
-    <string name="include_other_imes_in_language_switch_list_summary" msgid="478140358131075690">"மொழி மாற்றல் விசை பிற உள்ளீட்டு முறைகளையும் கட்டுப்படுத்துகிறது"</string>
-    <string name="show_language_switch_key" msgid="8756330695904259459">"மொழி மாற்ற விசை"</string>
-    <string name="show_language_switch_key_summary" msgid="8384511980090372506">"பல உள்ளீட்டு மொழிகள் இயக்கப்பட்டிருக்கும்போது காட்டு"</string>
     <string name="use_personalized_dicts" msgid="7400413665774169711">"தனிப்பட்ட பரிந்துரைகள்"</string>
     <string name="use_double_space_period" msgid="7172135098923900609">"புள்ளியைத் தொடர்ந்து இடைவெளியை உள்ளிடு"</string>
     <string name="use_double_space_period_summary" msgid="7812112507596640969">"ஸ்பேஸ் பட்டியை இருமுறை தட்டுவது, புள்ளியை தொடர்ந்து இடைவெளியை உள்ளிடும்"</string>

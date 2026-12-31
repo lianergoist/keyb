@@ -30,10 +30,6 @@
     <string name="settings_screen_appearance" msgid="5433429477750100471">"Aspetto e layout"</string>
     <string name="settings_screen_correction" msgid="5457740749558200546">"Correzione testo"</string>
     <string name="settings_screen_theme" msgid="6744206826660778092">"Tema"</string>
-    <string name="include_other_imes_in_language_switch_list" msgid="2523063290372613355">"Altri metodi immissione"</string>
-    <string name="include_other_imes_in_language_switch_list_summary" msgid="478140358131075690">"Il tasto per cambiare lingua offre altri metodi di immissione"</string>
-    <string name="show_language_switch_key" msgid="8756330695904259459">"Tasto cambio lingua"</string>
-    <string name="show_language_switch_key_summary" msgid="8384511980090372506">"Mostra quando sono attive più lingue di immissione"</string>
     <string name="use_personalized_dicts" msgid="7400413665774169711">"Suggerimenti personalizzati"</string>
     <string name="use_double_space_period" msgid="7172135098923900609">"Doppio spazio per punto"</string>
     <string name="use_double_space_period_summary" msgid="7812112507596640969">"Tocca due volte barra spaziatr. per inserire punto seguito da spazio"</string>

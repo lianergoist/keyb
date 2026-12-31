@@ -30,10 +30,6 @@
     <string name="settings_screen_appearance" msgid="5433429477750100471">"Aparência e layouts"</string>
     <string name="settings_screen_correction" msgid="5457740749558200546">"Correção de texto"</string>
     <string name="settings_screen_theme" msgid="6744206826660778092">"Tema"</string>
-    <string name="include_other_imes_in_language_switch_list" msgid="2523063290372613355">"Outros métodos de entrada"</string>
-    <string name="include_other_imes_in_language_switch_list_summary" msgid="478140358131075690">"A tecla p/ mudar o idioma também cobre outros métodos de entrada"</string>
-    <string name="show_language_switch_key" msgid="8756330695904259459">"Tecla de seleção de idioma"</string>
-    <string name="show_language_switch_key_summary" msgid="8384511980090372506">"Mostrar quando vários idiomas de entrada estiverem ativados"</string>
     <string name="use_personalized_dicts" msgid="7400413665774169711">"Sugestões personalizadas"</string>
     <string name="use_double_space_period" msgid="7172135098923900609">"Duplo espaço para ponto"</string>
     <string name="use_double_space_period_summary" msgid="7812112507596640969">"Tocar duas vezes na barra de espaço insere um ponto seguido de espaço"</string>

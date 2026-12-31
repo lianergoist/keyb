@@ -30,10 +30,6 @@
     <string name="settings_screen_appearance" msgid="5433429477750100471">"Aparença i disposició"</string>
     <string name="settings_screen_correction" msgid="5457740749558200546">"Correcció de textos"</string>
     <string name="settings_screen_theme" msgid="6744206826660778092">"Tema"</string>
-    <string name="include_other_imes_in_language_switch_list" msgid="2523063290372613355">"Altres mètodes d\'introducció"</string>
-    <string name="include_other_imes_in_language_switch_list_summary" msgid="478140358131075690">"La tecla de canvi d\'idioma serveix també per a altres mètodes"</string>
-    <string name="show_language_switch_key" msgid="8756330695904259459">"Tecla de canvi d\'idioma"</string>
-    <string name="show_language_switch_key_summary" msgid="8384511980090372506">"Mostra-la quan hi hagi diversos idiomes d\'introducció activats"</string>
     <string name="use_personalized_dicts" msgid="7400413665774169711">"Suggeriments personalitzats"</string>
     <string name="use_double_space_period" msgid="7172135098923900609">"Doble espai per punt"</string>
     <string name="use_double_space_period_summary" msgid="7812112507596640969">"Fer dos tocs a la barra d\'espai insereix punt seguit d\'un espai"</string>

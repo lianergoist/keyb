@@ -30,10 +30,6 @@
     <string name="settings_screen_appearance" msgid="5433429477750100471">"Giao diện và bố cục"</string>
     <string name="settings_screen_correction" msgid="5457740749558200546">"Sửa văn bản"</string>
     <string name="settings_screen_theme" msgid="6744206826660778092">"Chủ đề"</string>
-    <string name="include_other_imes_in_language_switch_list" msgid="2523063290372613355">"Phương thức nhập khác"</string>
-    <string name="include_other_imes_in_language_switch_list_summary" msgid="478140358131075690">"Khóa chuyển ngôn ngữ bao gồm cả các phương thức nhập liệu khác"</string>
-    <string name="show_language_switch_key" msgid="8756330695904259459">"Phím chuyển đổi ngôn ngữ"</string>
-    <string name="show_language_switch_key_summary" msgid="8384511980090372506">"Hiển thị khi nhiều ngôn ngữ đầu vào được bật"</string>
     <string name="use_personalized_dicts" msgid="7400413665774169711">"Đề xuất được cá nhân hóa"</string>
     <string name="use_double_space_period" msgid="7172135098923900609">"Thêm dấu chấm khi nhấn hai phím cách"</string>
     <string name="use_double_space_period_summary" msgid="7812112507596640969">"Nhấn đúp phím cách sẽ chèn một dấu chấm, theo sau là dấu cách"</string>

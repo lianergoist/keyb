@@ -30,10 +30,6 @@
     <string name="settings_screen_appearance" msgid="5433429477750100471">"መልክ እና አቀማመጦች"</string>
     <string name="settings_screen_correction" msgid="5457740749558200546">"ፅሁፍ ማስተካከያ"</string>
     <string name="settings_screen_theme" msgid="6744206826660778092">"ገፅታ"</string>
-    <string name="include_other_imes_in_language_switch_list" msgid="2523063290372613355">"ወደ ሌሎች የግቤት ስልቶች ቀይር"</string>
-    <string name="include_other_imes_in_language_switch_list_summary" msgid="478140358131075690">"የቋንቋ መቀየሪያ ቁልፍ ሌሎች የግቤት ስልቶችንም ይሸፍናል"</string>
-    <string name="show_language_switch_key" msgid="8756330695904259459">"የቋንቋ መቀየሪያ ቁልፍ"</string>
-    <string name="show_language_switch_key_summary" msgid="8384511980090372506">"በርካታ የግቤት ቋንቋዎች ሲነቁ አሳይ"</string>
     <string name="use_personalized_dicts" msgid="7400413665774169711">"ግላዊ የጥቆማ አስተያየቶች"</string>
     <string name="use_double_space_period" msgid="7172135098923900609">"የድርብ-ክፍተት ነጥብ"</string>
     <string name="use_double_space_period_summary" msgid="7812112507596640969">"የክፍተት አሞሌው ላይ ሁለቴ መታ ማድረግ አንድ ነጥብ እና ክፍተት አስከትሎ ያስገባል"</string>

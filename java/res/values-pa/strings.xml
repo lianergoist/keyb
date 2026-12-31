@@ -30,10 +30,6 @@
     <string name="settings_screen_appearance" msgid="5433429477750100471">"ਪ੍ਰਗਟਾਅ &amp; ਲੇਆਉਟਸ"</string>
     <string name="settings_screen_correction" msgid="5457740749558200546">"ਟੈਕਸਟ ਸੁਧਾਈ"</string>
     <string name="settings_screen_theme" msgid="6744206826660778092">"ਥੀਮ"</string>
-    <string name="include_other_imes_in_language_switch_list" msgid="2523063290372613355">"ਹੋਰਾਂ ਇਨਪੁੱਟ ਵਿਧੀਆਂ ਤੇ ਸਵਿੱਚ ਕਰੋ"</string>
-    <string name="include_other_imes_in_language_switch_list_summary" msgid="478140358131075690">"ਭਾਸ਼ਾ ਸਵਿੱਚ ਕੁੰਜੀ ਹੋਰਾਂ ਇਨਪੁੱਟ ਵਿਧੀਆਂ ਨੂੰ ਵੀ ਸ਼ਾਮਲ ਕਰਦੀ ਹੈ"</string>
-    <string name="show_language_switch_key" msgid="8756330695904259459">"ਭਾਸ਼ਾ ਸਵਿੱਚ ਕੁੰਜੀ"</string>
-    <string name="show_language_switch_key_summary" msgid="8384511980090372506">"ਜਦੋਂ ਮਲਟੀਪਲ ਭਾਸਾਵਾਂ ਸਮਰਥਿਤ ਹੋਣ ਤਾਂ ਦਿਖਾਓ"</string>
     <string name="use_personalized_dicts" msgid="7400413665774169711">"ਨਿੱਜੀ ਬਣਾਏ ਸੁਝਾਅ"</string>
     <string name="use_double_space_period" msgid="7172135098923900609">"ਡਬਲ-ਸਪੇਸ ਡੰਡੀ"</string>
     <string name="use_double_space_period_summary" msgid="7812112507596640969">"ਸਪੇਸਬਾਰ ’ਤੇ ਡਬਲ ਟੈਪ ਕਰਨਾ ਇੱਕ ਡੰਡੀ ਤੋਂ ਬਾਅਦ ਇੱਕ ਸਪੇਸ ਦਾਖਲ ਕਰਦਾ ਹੈ"</string>

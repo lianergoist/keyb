@@ -30,10 +30,6 @@
     <string name="settings_screen_appearance" msgid="5433429477750100471">"Hitsura at Mga Layout"</string>
     <string name="settings_screen_correction" msgid="5457740749558200546">"Pagwawasto ng text"</string>
     <string name="settings_screen_theme" msgid="6744206826660778092">"Tema"</string>
-    <string name="include_other_imes_in_language_switch_list" msgid="2523063290372613355">"Lipat iba paraan ng input"</string>
-    <string name="include_other_imes_in_language_switch_list_summary" msgid="478140358131075690">"Saklaw din ng key ng pagpalit ng wika ang ibang paraan ng input"</string>
-    <string name="show_language_switch_key" msgid="8756330695904259459">"Key ng panlipat ng wika"</string>
-    <string name="show_language_switch_key_summary" msgid="8384511980090372506">"Ipakita kapag maraming wika ng input na pinagana"</string>
     <string name="use_personalized_dicts" msgid="7400413665774169711">"Personalized na mungkahi"</string>
     <string name="use_double_space_period" msgid="7172135098923900609">"Double-space period"</string>
     <string name="use_double_space_period_summary" msgid="7812112507596640969">"Naglalagay ng tuldok na may puwang ang pag-double tap sa spacebar"</string>

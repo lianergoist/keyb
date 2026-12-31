@@ -30,10 +30,6 @@
     <string name="settings_screen_appearance" msgid="5433429477750100471">"Вид и раскладки"</string>
     <string name="settings_screen_correction" msgid="5457740749558200546">"Исправление текста"</string>
     <string name="settings_screen_theme" msgid="6744206826660778092">"Тема"</string>
-    <string name="include_other_imes_in_language_switch_list" msgid="2523063290372613355">"Смена способов ввода"</string>
-    <string name="include_other_imes_in_language_switch_list_summary" msgid="478140358131075690">"Клавиша переключения языков также служит для смены способа ввода"</string>
-    <string name="show_language_switch_key" msgid="8756330695904259459">"Клавиша смены языка"</string>
-    <string name="show_language_switch_key_summary" msgid="8384511980090372506">"Показывать, когда включено несколько раскладок"</string>
     <string name="use_personalized_dicts" msgid="7400413665774169711">"Пользовательские словари"</string>
     <string name="use_double_space_period" msgid="7172135098923900609">"Точки автоматически"</string>
     <string name="use_double_space_period_summary" msgid="7812112507596640969">"Вводить точку с пробелом двойным нажатием пробела."</string>

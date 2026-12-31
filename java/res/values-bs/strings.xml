@@ -30,10 +30,6 @@
     <string name="settings_screen_appearance" msgid="5433429477750100471">"Izgled i rasporedi tipki"</string>
     <string name="settings_screen_correction" msgid="5457740749558200546">"Ispravka teksta"</string>
     <string name="settings_screen_theme" msgid="6744206826660778092">"Tema"</string>
-    <string name="include_other_imes_in_language_switch_list" msgid="2523063290372613355">"Prebacite na druge načine unosa"</string>
-    <string name="include_other_imes_in_language_switch_list_summary" msgid="478140358131075690">"Tipka za prebacivanje između jezika obuhvata i druge načine unosa"</string>
-    <string name="show_language_switch_key" msgid="8756330695904259459">"Tipka za zamjenu jezika"</string>
-    <string name="show_language_switch_key_summary" msgid="8384511980090372506">"Prikaži kada su omogućeni jezici za višestruki unos"</string>
     <string name="use_personalized_dicts" msgid="7400413665774169711">"Prilagođeni prijedlozi"</string>
     <string name="use_double_space_period" msgid="7172135098923900609">"Dvostruki razmak daje tačku"</string>
     <string name="use_double_space_period_summary" msgid="7812112507596640969">"Dvostruki dodir na razmaknicu stavlja tačku i razmak"</string>

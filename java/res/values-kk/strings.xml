@@ -30,10 +30,6 @@
     <string name="settings_screen_appearance" msgid="5433429477750100471">"Сыртқы түр және орналасулар"</string>
     <string name="settings_screen_correction" msgid="5457740749558200546">"Мәтінді түзету"</string>
     <string name="settings_screen_theme" msgid="6744206826660778092">"Тақырып"</string>
-    <string name="include_other_imes_in_language_switch_list" msgid="2523063290372613355">"Басқа енгізу әдістеріне ауыстырыңыз"</string>
-    <string name="include_other_imes_in_language_switch_list_summary" msgid="478140358131075690">"Тілді ауыстыру пернесі басқа енгізу әдістерін де қамтиды"</string>
-    <string name="show_language_switch_key" msgid="8756330695904259459">"Тілді ауыстыру пернесі"</string>
-    <string name="show_language_switch_key_summary" msgid="8384511980090372506">"Бірнеше енгізу тілдері қосылған кезде көрсету"</string>
     <string name="use_personalized_dicts" msgid="7400413665774169711">"Жекелендірілген ұсыныстар"</string>
     <string name="use_double_space_period" msgid="7172135098923900609">"Нүкте мен бос орын қою"</string>
     <string name="use_double_space_period_summary" msgid="7812112507596640969">"Бос орын пернесін екі рет түртсе, нүкте мен бос орын қойылады"</string>

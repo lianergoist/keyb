@@ -30,10 +30,6 @@
     <string name="settings_screen_appearance" msgid="5433429477750100471">"ಗೋಚರತೆ ಮತ್ತು ಲೇಔಟ್‌ಗಳು"</string>
     <string name="settings_screen_correction" msgid="5457740749558200546">"ಪಠ್ಯ ತಿದ್ದುಪಡಿ"</string>
     <string name="settings_screen_theme" msgid="6744206826660778092">"ಥೀಮ್"</string>
-    <string name="include_other_imes_in_language_switch_list" msgid="2523063290372613355">"ಇತರೆ ಇನ್‌ಪುಟ್ ವಿಧಾನಗಳಿಗೆ ಬದಲಾಯಿಸು"</string>
-    <string name="include_other_imes_in_language_switch_list_summary" msgid="478140358131075690">"ಭಾಷಾ ಬದಲಾವಣೆ ಕೀಯು ಇತರೆ ಇನ್‌ಪುಟ್ ವಿಧಾನಗಳನ್ನು ಕೂಡ ಒಳಗೊಂಡಿರುತ್ತದೆ"</string>
-    <string name="show_language_switch_key" msgid="8756330695904259459">"ಭಾಷೆ ಬದಲಾವಣೆ ಕೀ"</string>
-    <string name="show_language_switch_key_summary" msgid="8384511980090372506">"ಬಹು ಇನ್‌ಪುಟ್ ಭಾಷೆಗಳು ಸಕ್ರಿಯಗೊಂಡಾಗ ತೋರಿಸು"</string>
     <string name="use_personalized_dicts" msgid="7400413665774169711">"ವೈಯುಕ್ತೀಕರಿಸಿದ ಸಲಹೆಗಳು"</string>
     <string name="use_double_space_period" msgid="7172135098923900609">"ಡಬಲ್-ಸ್ಪೇಸ್ ವಿರಾಮ"</string>
     <string name="use_double_space_period_summary" msgid="7812112507596640969">"ಸ್ಪೇಸ್‌ಬಾರ್ ಮೇಲೆ ಡಬಲ್ ಟ್ಯಾಪ್ ಮಾಡುವುದರಿಂದ ಸ್ಪೇಸ್ ನಂತರ ವಿರಾಮವನ್ನು ಸೇರಿಸುತ್ತದೆ"</string>

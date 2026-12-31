@@ -30,10 +30,6 @@
     <string name="settings_screen_appearance" msgid="5433429477750100471">"ظہور اور لے آؤٹس"</string>
     <string name="settings_screen_correction" msgid="5457740749558200546">"متن کی اصلاح"</string>
     <string name="settings_screen_theme" msgid="6744206826660778092">"تھیم"</string>
-    <string name="include_other_imes_in_language_switch_list" msgid="2523063290372613355">"دیگر اندراج طریقوں پر سوئچ کریں"</string>
-    <string name="include_other_imes_in_language_switch_list_summary" msgid="478140358131075690">"زبان سوئچ کرنے کی کلید اندراج کے دیگر طریقوں کا بھی احاطہ کرتی ہے"</string>
-    <string name="show_language_switch_key" msgid="8756330695904259459">"زبان سوئچ کرنے کی کلید"</string>
-    <string name="show_language_switch_key_summary" msgid="8384511980090372506">"متعدد ان پٹ زبانیں فعال ہونے پر دکھائیں"</string>
     <string name="use_personalized_dicts" msgid="7400413665774169711">"ذاتی نوعیت کی تجاویز"</string>
     <string name="use_double_space_period" msgid="7172135098923900609">"ڈبل اسپیس پیریڈ"</string>
     <string name="use_double_space_period_summary" msgid="7812112507596640969">"سپیس بار دو بار تھپتھپانے سے سپیس کے بعد پیریڈ داخل ہوجاتا ہے۔"</string>

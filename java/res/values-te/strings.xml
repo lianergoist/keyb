@@ -30,10 +30,6 @@
     <string name="settings_screen_appearance" msgid="5433429477750100471">"కనిపించే తీరు &amp; లేఅవుట్‌లు"</string>
     <string name="settings_screen_correction" msgid="5457740749558200546">"వచన సవరణ"</string>
     <string name="settings_screen_theme" msgid="6744206826660778092">"థీమ్"</string>
-    <string name="include_other_imes_in_language_switch_list" msgid="2523063290372613355">"ఇతర ఇన్‌పుట్ పద్ధతులకు మారండి"</string>
-    <string name="include_other_imes_in_language_switch_list_summary" msgid="478140358131075690">"భాష మార్పు కీ ఇతర ఇన్‌పుట్ పద్ధతులను కూడా కవర్ చేస్తుంది"</string>
-    <string name="show_language_switch_key" msgid="8756330695904259459">"భాష మార్పు కీ"</string>
-    <string name="show_language_switch_key_summary" msgid="8384511980090372506">"బహుళ ఇన్‌పుట్ భాషలు ప్రారంభించబడినప్పుడు చూపు"</string>
     <string name="use_personalized_dicts" msgid="7400413665774169711">"వ్యక్తిగతీకరించబడిన సూచనలు"</string>
     <string name="use_double_space_period" msgid="7172135098923900609">"రెండు-అంతరాల చుక్క గుర్తు"</string>
     <string name="use_double_space_period_summary" msgid="7812112507596640969">"స్పేస్ బార్‌పై రెండుసార్లు నొక్కడం వలన చుక్క, దాని ప్రక్కన అంతరం చొప్పించబడుతుంది"</string>

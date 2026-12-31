@@ -30,10 +30,6 @@
     <string name="settings_screen_appearance" msgid="5433429477750100471">"आवरण तथा लेआउटहरू"</string>
     <string name="settings_screen_correction" msgid="5457740749558200546">"पाठ सुधार"</string>
     <string name="settings_screen_theme" msgid="6744206826660778092">"विषयवस्तु"</string>
-    <string name="include_other_imes_in_language_switch_list" msgid="2523063290372613355">"अन्य इनपुट विधिमा स्विच गर्नुहोस्"</string>
-    <string name="include_other_imes_in_language_switch_list_summary" msgid="478140358131075690">"भाषा स्विच किले अन्य इनपुट विधि पनि समेट्छ"</string>
-    <string name="show_language_switch_key" msgid="8756330695904259459">"भाषा स्विच कुञ्जी"</string>
-    <string name="show_language_switch_key_summary" msgid="8384511980090372506">"जब बहुसङ्ख्यक इनपुट भाषाहरू सक्षम भएपछि देखाउनुहोस्"</string>
     <string name="use_personalized_dicts" msgid="7400413665774169711">"निजीकृत सुझावहरू"</string>
     <string name="use_double_space_period" msgid="7172135098923900609">"डबल-स्पेस पूर्णविराम"</string>
     <string name="use_double_space_period_summary" msgid="7812112507596640969">"स्पेसबारमा डबल ट्याप गर्नाले पूर्णविरामपछि स्पेस राख्दछ"</string>

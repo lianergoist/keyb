@@ -30,10 +30,6 @@
     <string name="settings_screen_appearance" msgid="5433429477750100471">"Voorkoms en uitlegte"</string>
     <string name="settings_screen_correction" msgid="5457740749558200546">"Tekskorrigering"</string>
     <string name="settings_screen_theme" msgid="6744206826660778092">"Tema"</string>
-    <string name="include_other_imes_in_language_switch_list" msgid="2523063290372613355">"Skakel oor na die ander invoermetodes"</string>
-    <string name="include_other_imes_in_language_switch_list_summary" msgid="478140358131075690">"Taal-wisselsleutel dek ook ander invoermetodes"</string>
-    <string name="show_language_switch_key" msgid="8756330695904259459">"Taal-wisselsleutel"</string>
-    <string name="show_language_switch_key_summary" msgid="8384511980090372506">"Wys wanneer meervoudige invoertale geaktiveer is"</string>
     <string name="use_personalized_dicts" msgid="7400413665774169711">"Gepersonaliseerde voorstelle"</string>
     <string name="use_double_space_period" msgid="7172135098923900609">"Dubbelspasie-punt"</string>
     <string name="use_double_space_period_summary" msgid="7812112507596640969">"Dubbeltik op spasiebalk voeg \'n punt in, gevolg deur \'n spasie"</string>

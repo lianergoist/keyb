@@ -30,10 +30,6 @@
     <string name="settings_screen_appearance" msgid="5433429477750100471">"ပုံပန်းသွင်ပြင် &amp; အပြင်အဆင်များ"</string>
     <string name="settings_screen_correction" msgid="5457740749558200546">"စာအမှားပြပြင်ခြင်း"</string>
     <string name="settings_screen_theme" msgid="6744206826660778092">"အပြင်အဆင်"</string>
-    <string name="include_other_imes_in_language_switch_list" msgid="2523063290372613355">"အခြားထည့်သွင်းမည့် နည်းလမ်းများသို့ ပြောင်းရန်"</string>
-    <string name="include_other_imes_in_language_switch_list_summary" msgid="478140358131075690">"ဘာသာပြောင်းသည့် ကီးသည် အခြားထည့်သွင်းရန် နည်းလမ်းများလည်း ပါဝင်သည်"</string>
-    <string name="show_language_switch_key" msgid="8756330695904259459">"ဘာသာစကား ပြောင်းခလုတ်"</string>
-    <string name="show_language_switch_key_summary" msgid="8384511980090372506">"များပြားသည့် ထည့်သွင်းရန်နည်းလမ်းများဖွင့်ထားလျှင် ပြပါ"</string>
     <string name="use_personalized_dicts" msgid="7400413665774169711">"ကိုယ်ရေးကိုယ်တာ အကြံပြုချက်များ"</string>
     <string name="use_double_space_period" msgid="7172135098923900609">"နှစ်နေရာခြား အဆုံးသတ်"</string>
     <string name="use_double_space_period_summary" msgid="7812112507596640969">"အချိန်ကာလ"</string>

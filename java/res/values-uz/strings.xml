@@ -30,10 +30,6 @@
     <string name="settings_screen_appearance" msgid="5433429477750100471">"Ko‘rinish va sxema"</string>
     <string name="settings_screen_correction" msgid="5457740749558200546">"Matnni tuzatish"</string>
     <string name="settings_screen_theme" msgid="6744206826660778092">"Mavzu"</string>
-    <string name="include_other_imes_in_language_switch_list" msgid="2523063290372613355">"Boshqa usullarga o‘tish"</string>
-    <string name="include_other_imes_in_language_switch_list_summary" msgid="478140358131075690">"Tilni almashtirish tugmasi matn kiritish usulini ham o‘zgartiradi"</string>
-    <string name="show_language_switch_key" msgid="8756330695904259459">"Tilni almashtirish tugmasi"</string>
-    <string name="show_language_switch_key_summary" msgid="8384511980090372506">"Bir nechta matn kiritish tili mavjud bo‘lganda ko‘rsatilsin"</string>
     <string name="use_personalized_dicts" msgid="7400413665774169711">"Takliflarni moslashtirish"</string>
     <string name="use_double_space_period" msgid="7172135098923900609">"Nuqtani avtomatik qo‘yish"</string>
     <string name="use_double_space_period_summary" msgid="7812112507596640969">"Bo‘sh joy tugmasi ikki marta bosilsa, nuqta qo‘yiladi va bo‘sh joy tashlanadi"</string>
