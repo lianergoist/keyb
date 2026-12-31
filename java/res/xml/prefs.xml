@@ -72,11 +72,17 @@
             android:title="@string/prefs_show_suggestions"
             android:summary="@string/prefs_show_suggestions_summary"
             android:defaultValue="true" />
-        <SwitchPreference
-            android:key="pref_key_auto_correction"
-            android:title="@string/auto_correction"
-            android:summary="@string/auto_correction_summary"
-            android:defaultValue="true" />
+        <Preference
+            android:key="download_wordlists"
+            android:title="@string/download_wordlists">
+            <intent
+                android:action="android.intent.action.VIEW"
+                android:data="@string/wordlists_url" />
+        </Preference>
+        <Preference
+            android:key="wordlist"
+            android:title="@string/wordlist"
+            android:summary="@string/wordlist_none" />
         <SwitchPreference
             android:key="pref_key_use_personalized_dicts"
             android:title="@string/use_personalized_dicts"
@@ -87,5 +93,8 @@
             android:title="@string/edit_personal_dictionary">
             <intent android:action="android.settings.USER_DICTIONARY_SETTINGS" />
         </PreferenceScreen>
+        <Preference
+            android:key="clear_learned_words"
+            android:title="@string/clear_learned_words" />
     </PreferenceCategory>
 </PreferenceScreen>

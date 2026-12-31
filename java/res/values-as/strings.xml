@@ -40,8 +40,6 @@
     <string name="edit_personal_dictionary" msgid="7587143150525708396">"ব্যক্তিগত অভিধান"</string>
     <string name="prefs_show_suggestions" msgid="1283142612397683159">"শুধৰণিৰ পৰামৰ্শবোৰ দেখুৱাওক"</string>
     <string name="prefs_show_suggestions_summary" msgid="9066941288258400606">"টাইপ কৰি থাকোঁতে পৰামৰ্শৰ শব্দবোৰ দেখুৱাওক"</string>
-    <string name="auto_correction" msgid="4585482324756913868">"স্বয়ং-সংশোধন"</string>
-    <string name="auto_correction_summary" msgid="2460455056470633907">"স্পেচবাৰ আৰু যতিচিহ্নই ভুলকৈ টাইপ কৰা শব্দবোৰ স্বয়ংক্ৰিয়ভাৱে শুদ্ধ কৰে"</string>
     <string name="auto_correction_threshold_mode_off" msgid="3439365513347374953">"অফ কৰক"</string>
     <string name="auto_correction_threshold_mode_modest" msgid="2760377181788020652">"পৰিমিত"</string>
     <string name="auto_correction_threshold_mode_aggressive" msgid="1318808016356749967">"আগ্ৰাসী"</string>

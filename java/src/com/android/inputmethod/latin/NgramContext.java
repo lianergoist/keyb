@@ -19,19 +19,20 @@ package com.android.inputmethod.latin;
 import android.text.TextUtils;
 
 import com.android.inputmethod.annotations.UsedForTesting;
-import com.android.inputmethod.latin.common.StringUtils;
-import com.android.inputmethod.latin.define.DecoderSpecificConstants;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 
 import javax.annotation.Nonnull;
+import javax.annotation.Nullable;
 
 /**
  * Class to represent information of previous words. This class is used to add n-gram entries
  * into binary dictionaries, to get predictions, and to get suggestions.
  */
 public class NgramContext {
+    public static final int MAX_PREV_WORD_COUNT = 3;
+
     @Nonnull
     public static final NgramContext EMPTY_PREV_WORDS_INFO =
             new NgramContext(WordInfo.EMPTY_WORD_INFO);
@@ -110,7 +111,7 @@ public class NgramContext {
 
     // Construct from the previous word information.
     public NgramContext(final WordInfo... prevWordsInfo) {
-        this(DecoderSpecificConstants.MAX_PREV_WORD_COUNT_FOR_N_GRAM, prevWordsInfo);
+        this(MAX_PREV_WORD_COUNT, prevWordsInfo);
     }
 
     public NgramContext(final int maxPrevWordCount, final WordInfo... prevWordsInfo) {
@@ -196,6 +197,15 @@ public class NgramContext {
         return mPrevWordsInfo[n - 1].mWord;
     }
 
+    /**
+     * @return the word before the current one, or null if it isn't in the same sentence.
+     */
+    @Nullable
+    public String getPreviousWord() {
+        final CharSequence word = getNthPrevWord(1);
+        return TextUtils.isEmpty(word) ? null : word.toString();
+    }
+
     // n is 1-indexed.
     @UsedForTesting
     public boolean isNthPrevWordBeginningOfSentence(final int n) {
@@ -203,20 +213,6 @@ public class NgramContext {
             return false;
         }
         return mPrevWordsInfo[n - 1].mIsBeginningOfSentence;
-    }
-
-    public void outputToArray(final int[][] codePointArrays,
-            final boolean[] isBeginningOfSentenceArray) {
-        for (int i = 0; i < mPrevWordsCount; i++) {
-            final WordInfo wordInfo = mPrevWordsInfo[i];
-            if (wordInfo == null || !wordInfo.isValid()) {
-                codePointArrays[i] = new int[0];
-                isBeginningOfSentenceArray[i] = false;
-                continue;
-            }
-            codePointArrays[i] = StringUtils.toCodePointArray(wordInfo.mWord);
-            isBeginningOfSentenceArray[i] = wordInfo.mIsBeginningOfSentence;
-        }
     }
 
     public int getPrevWordCount() {

@@ -23,8 +23,6 @@
     <string name="spoken_use_headphones" msgid="2455138206280962514">"پاس ورڈ کلیدوں کی آواز اونچی آواز میں سننے کیلئے ایک ہیڈ سیٹ پلگ ان کریں۔"</string>
     <string name="spoken_current_text_is" msgid="1642386857389316456">"‏موجودہ  متن %s ہے"</string>
     <string name="spoken_no_text_entered" msgid="3439628354874662101">"کوئی متن درج نہیں کیا گیا"</string>
-    <string name="spoken_auto_correct" msgid="965889269068888859">"<xliff:g id="KEY_NAME">%1$s</xliff:g> <xliff:g id="ORIGINAL_WORD">%2$s</xliff:g> کو ٹھیک کر کے <xliff:g id="CORRECTED_WORD">%3$s</xliff:g> کر دیتی ہے"</string>
-    <string name="spoken_auto_correct_obscured" msgid="7511607899335382699">"<xliff:g id="KEY_NAME">%1$s</xliff:g> خود کار اصلاح کو انجام دیتی ہے"</string>
     <string name="spoken_empty_suggestion" msgid="2286069969311700210">"کوئی تجویز نہیں"</string>
     <string name="spoken_description_unknown" msgid="1535681682176891657">"نامعلوم حرف"</string>
     <string name="spoken_description_shift" msgid="5601265304232040160">"Shift"</string>
@@ -91,6 +89,4 @@
     <string name="spoken_emoticon_3A_2D_5B_20" msgid="2724383073855048927">"تیوری چڑھایا ہوا چہرہ"</string>
     <string name="spoken_open_more_keys_keyboard" msgid="6360228862663398420">"متبادل حروف دستیاب ہیں"</string>
     <string name="spoken_close_more_keys_keyboard" msgid="3480477836938343527">"متبادل حروف کو مسترد کر دیا گیا ہے"</string>
-    <string name="spoken_open_more_suggestions" msgid="3086481888103568638">"متبادل تجاویز دستیاب ہیں"</string>
-    <string name="spoken_close_more_suggestions" msgid="5065127953274283640">"متبادل تجاویز کو مسترد کر دیا گیا ہے"</string>
 </resources>

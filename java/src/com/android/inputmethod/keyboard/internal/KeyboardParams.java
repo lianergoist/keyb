@@ -86,9 +86,6 @@ public class KeyboardParams {
 
     public boolean mProximityCharsCorrectionEnabled;
 
-    @Nonnull
-    public final TouchPositionCorrection mTouchPositionCorrection =
-            new TouchPositionCorrection();
 
     // Comparator to sort {@link Key}s from top-left to bottom-right order.
     private static final Comparator<Key> ROW_COLUMN_COMPARATOR = new Comparator<Key>() {

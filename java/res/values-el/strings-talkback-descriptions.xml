@@ -23,8 +23,6 @@
     <string name="spoken_use_headphones" msgid="2455138206280962514">"Συνδέστε ένα σετ ακουστικών για να ακούσετε τα πλήκτρα του κωδικού πρόσβασης να εκφωνούνται δυνατά."</string>
     <string name="spoken_current_text_is" msgid="1642386857389316456">"Το τρέχον κείμενο είναι %s"</string>
     <string name="spoken_no_text_entered" msgid="3439628354874662101">"Δεν υπάρχει κείμενο"</string>
-    <string name="spoken_auto_correct" msgid="965889269068888859">"<xliff:g id="KEY_NAME">%1$s</xliff:g> διορθώνει το <xliff:g id="ORIGINAL_WORD">%2$s</xliff:g> σε <xliff:g id="CORRECTED_WORD">%3$s</xliff:g>"</string>
-    <string name="spoken_auto_correct_obscured" msgid="7511607899335382699">"<xliff:g id="KEY_NAME">%1$s</xliff:g> εκτελεί αυτόματη διόρθωση"</string>
     <string name="spoken_empty_suggestion" msgid="2286069969311700210">"Καμία πρόταση"</string>
     <string name="spoken_description_unknown" msgid="1535681682176891657">"Άγνωστος χαρακτήρας"</string>
     <string name="spoken_description_shift" msgid="5601265304232040160">"Shift"</string>
@@ -91,6 +89,4 @@
     <string name="spoken_emoticon_3A_2D_5B_20" msgid="2724383073855048927">"Συνοφρυωμένο πρόσωπο"</string>
     <string name="spoken_open_more_keys_keyboard" msgid="6360228862663398420">"Διατίθενται εναλλακτικοί χαρακτήρες"</string>
     <string name="spoken_close_more_keys_keyboard" msgid="3480477836938343527">"Παράβλεψη εναλλακτικών χαρακτήρων"</string>
-    <string name="spoken_open_more_suggestions" msgid="3086481888103568638">"Διατίθενται εναλλακτικές προτάσεις"</string>
-    <string name="spoken_close_more_suggestions" msgid="5065127953274283640">"Παράβλεψη εναλλακτικών προτάσεων"</string>
 </resources>

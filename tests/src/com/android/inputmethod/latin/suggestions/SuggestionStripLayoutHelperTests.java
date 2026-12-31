@@ -59,108 +59,22 @@ public class SuggestionStripLayoutHelperTests {
     private static final int POSITION_CENTER = 1;
     private static final int POSITION_RIGHT = 2;
 
+    private static void confirmPosition(final int expectedPosition, final int indexInSuggestedWords,
+            final boolean omitTypedWord) {
+        assertEquals("word " + indexInSuggestedWords + ", omitTypedWord=" + omitTypedWord,
+                expectedPosition, SuggestionStripLayoutHelper.getPositionInSuggestionStrip(
+                        indexInSuggestedWords, omitTypedWord, POSITION_CENTER));
+    }
+
     @Test
     public void testGetPositionInSuggestionStrip() {
-        assertEquals("1st word without auto correction", POSITION_CENTER,
-                SuggestionStripLayoutHelper.getPositionInSuggestionStrip(
-                        SuggestedWords.INDEX_OF_TYPED_WORD /* indexInSuggestedWords */,
-                        false /* willAutoCorrect */,
-                        false /* omitTypedWord */,
-                        POSITION_CENTER /* centerPositionInStrip */,
-                        POSITION_LEFT /* typedWordPositionWhenAutoCorrect */));
-        assertEquals("2nd word without auto correction", POSITION_LEFT,
-                SuggestionStripLayoutHelper.getPositionInSuggestionStrip(
-                        SuggestedWords.INDEX_OF_AUTO_CORRECTION /* indexInSuggestedWords */,
-                        false /* willAutoCorrect */,
-                        false /* omitTypedWord */,
-                        POSITION_CENTER /* centerPositionInStrip */,
-                        POSITION_LEFT /* typedWordPositionWhenAutoCorrect */));
-        assertEquals("3rd word without auto correction", POSITION_RIGHT,
-                SuggestionStripLayoutHelper.getPositionInSuggestionStrip(
-                        2 /* indexInSuggestedWords */,
-                        false /* willAutoCorrect */,
-                        false /* omitTypedWord */,
-                        POSITION_CENTER /* centerPositionInStrip */,
-                        POSITION_LEFT /* typedWordPositionWhenAutoCorrect */));
+        confirmPosition(POSITION_CENTER, SuggestedWords.INDEX_OF_TYPED_WORD, false);
+        confirmPosition(POSITION_LEFT, 1, false);
+        confirmPosition(POSITION_RIGHT, 2, false);
 
-        assertEquals("typed word with auto correction", POSITION_LEFT,
-                SuggestionStripLayoutHelper.getPositionInSuggestionStrip(
-                        SuggestedWords.INDEX_OF_TYPED_WORD /* indexInSuggestedWords */,
-                        true /* willAutoCorrect */,
-                        false /* omitTypedWord */,
-                        POSITION_CENTER /* centerPositionInStrip */,
-                        POSITION_LEFT /* typedWordPositionWhenAutoCorrect */));
-        assertEquals("2nd word with auto correction", POSITION_CENTER,
-                SuggestionStripLayoutHelper.getPositionInSuggestionStrip(
-                        SuggestedWords.INDEX_OF_AUTO_CORRECTION /* indexInSuggestedWords */,
-                        true /* willAutoCorrect */,
-                        false /* omitTypedWord */,
-                        POSITION_CENTER /* centerPositionInStrip */,
-                        POSITION_LEFT /* typedWordPositionWhenAutoCorrect */));
-        assertEquals("3rd word with auto correction", POSITION_RIGHT,
-                SuggestionStripLayoutHelper.getPositionInSuggestionStrip(
-                        2 /* indexInSuggestedWords */,
-                        true /* willAutoCorrect */,
-                        false /* omitTypedWord */,
-                        POSITION_CENTER /* centerPositionInStrip */,
-                        POSITION_LEFT /* typedWordPositionWhenAutoCorrect */));
-
-        assertEquals("1st word without auto correction", POSITION_OMIT,
-                SuggestionStripLayoutHelper.getPositionInSuggestionStrip(
-                        SuggestedWords.INDEX_OF_TYPED_WORD /* indexInSuggestedWords */,
-                        false /* willAutoCorrect */,
-                        true /* omitTypedWord */,
-                        POSITION_CENTER /* centerPositionInStrip */,
-                        POSITION_LEFT /* typedWordPositionWhenAutoCorrect */));
-        assertEquals("2nd word without auto correction", POSITION_CENTER,
-                SuggestionStripLayoutHelper.getPositionInSuggestionStrip(
-                        SuggestedWords.INDEX_OF_AUTO_CORRECTION /* indexInSuggestedWords */,
-                        false /* willAutoCorrect */,
-                        true /* omitTypedWord */,
-                        POSITION_CENTER /* centerPositionInStrip */,
-                        POSITION_LEFT /* typedWordPositionWhenAutoCorrect */));
-        assertEquals("3rd word without auto correction", POSITION_LEFT,
-                SuggestionStripLayoutHelper.getPositionInSuggestionStrip(
-                        2 /* indexInSuggestedWords */,
-                        false /* willAutoCorrect */,
-                        true /* omitTypedWord */,
-                        POSITION_CENTER /* centerPositionInStrip */,
-                        POSITION_LEFT /* typedWordPositionWhenAutoCorrect */));
-        assertEquals("4th word without auto correction", POSITION_RIGHT,
-                SuggestionStripLayoutHelper.getPositionInSuggestionStrip(
-                        3 /* indexInSuggestedWords */,
-                        false /* willAutoCorrect */,
-                        true /* omitTypedWord */,
-                        POSITION_CENTER /* centerPositionInStrip */,
-                        POSITION_LEFT /* typedWordPositionWhenAutoCorrect */));
-
-        assertEquals("typed word with auto correction", POSITION_OMIT,
-                SuggestionStripLayoutHelper.getPositionInSuggestionStrip(
-                        SuggestedWords.INDEX_OF_TYPED_WORD /* indexInSuggestedWords */,
-                        true /* willAutoCorrect */,
-                        true /* omitTypedWord */,
-                        POSITION_CENTER /* centerPositionInStrip */,
-                        POSITION_LEFT /* typedWordPositionWhenAutoCorrect */));
-        assertEquals("2nd word with auto correction", POSITION_CENTER,
-                SuggestionStripLayoutHelper.getPositionInSuggestionStrip(
-                        SuggestedWords.INDEX_OF_AUTO_CORRECTION /* indexInSuggestedWords */,
-                        true /* willAutoCorrect */,
-                        true /* omitTypedWord */,
-                        POSITION_CENTER /* centerPositionInStrip */,
-                        POSITION_LEFT /* typedWordPositionWhenAutoCorrect */));
-        assertEquals("3rd word with auto correction", POSITION_LEFT,
-                SuggestionStripLayoutHelper.getPositionInSuggestionStrip(
-                        2 /* indexInSuggestedWords */,
-                        true /* willAutoCorrect */,
-                        true /* omitTypedWord */,
-                        POSITION_CENTER /* centerPositionInStrip */,
-                        POSITION_LEFT /* typedWordPositionWhenAutoCorrect */));
-        assertEquals("4th word with auto correction", POSITION_RIGHT,
-                SuggestionStripLayoutHelper.getPositionInSuggestionStrip(
-                        3 /* indexInSuggestedWords */,
-                        true /* willAutoCorrect */,
-                        true /* omitTypedWord */,
-                        POSITION_CENTER /* centerPositionInStrip */,
-                        POSITION_LEFT /* typedWordPositionWhenAutoCorrect */));
+        confirmPosition(POSITION_OMIT, SuggestedWords.INDEX_OF_TYPED_WORD, true);
+        confirmPosition(POSITION_CENTER, 1, true);
+        confirmPosition(POSITION_LEFT, 2, true);
+        confirmPosition(POSITION_RIGHT, 3, true);
     }
 }

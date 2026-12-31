@@ -40,8 +40,6 @@
     <string name="edit_personal_dictionary" msgid="7587143150525708396">"ವೈಯಕ್ತಿಕ ನಿಘಂಟು"</string>
     <string name="prefs_show_suggestions" msgid="1283142612397683159">"ತಿದ್ದುಪಡಿ ಸಲಹೆಗಳನ್ನು ತೋರಿಸು"</string>
     <string name="prefs_show_suggestions_summary" msgid="9066941288258400606">"ಟೈಪ್ ಮಾಡುವಾಗ ಸಲಹೆ ನೀಡಿದ ಪದಗಳನ್ನು ಪ್ರದರ್ಶಿಸು"</string>
-    <string name="auto_correction" msgid="4585482324756913868">"ಸ್ವಯಂ-ತಿದ್ದುಪಡಿ"</string>
-    <string name="auto_correction_summary" msgid="2460455056470633907">"ತಪ್ಪಾಗಿ ಟೈಪ್ ಮಾಡಿದ ಪದಗಳನ್ನು ಸ್ಪೇಸ್‌ಬಾರ್ ಮತ್ತು ವಿರಾಮಚಿಹ್ನೆಗಳು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಸರಿಪಡಿಸುತ್ತವೆ"</string>
     <string name="auto_correction_threshold_mode_off" msgid="3439365513347374953">"ಆಫ್ ಆಗಿದೆ"</string>
     <string name="auto_correction_threshold_mode_modest" msgid="2760377181788020652">"ಸಾಧಾರಣ"</string>
     <string name="auto_correction_threshold_mode_aggressive" msgid="1318808016356749967">"ಆಕ್ರಮಣಶೀಲ"</string>

@@ -40,8 +40,6 @@
     <string name="edit_personal_dictionary" msgid="7587143150525708396">"Persoonlijk woordenboek"</string>
     <string name="prefs_show_suggestions" msgid="1283142612397683159">"Correctievoorstellen weergeven"</string>
     <string name="prefs_show_suggestions_summary" msgid="9066941288258400606">"Voorgestelde woorden weergeven tijdens typen"</string>
-    <string name="auto_correction" msgid="4585482324756913868">"Autocorrectie"</string>
-    <string name="auto_correction_summary" msgid="2460455056470633907">"Met spatiebalk en interpunctie worden verkeerd gespelde woorden automatisch gecorrigeerd"</string>
     <string name="auto_correction_threshold_mode_off" msgid="3439365513347374953">"Uitgeschakeld"</string>
     <string name="auto_correction_threshold_mode_modest" msgid="2760377181788020652">"Normaal"</string>
     <string name="auto_correction_threshold_mode_aggressive" msgid="1318808016356749967">"Agressief"</string>

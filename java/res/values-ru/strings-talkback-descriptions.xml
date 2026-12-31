@@ -23,8 +23,6 @@
     <string name="spoken_use_headphones" msgid="2455138206280962514">"Подключите гарнитуру, чтобы услышать пароль."</string>
     <string name="spoken_current_text_is" msgid="1642386857389316456">"Введенный текст: %s."</string>
     <string name="spoken_no_text_entered" msgid="3439628354874662101">"Текст не введен."</string>
-    <string name="spoken_auto_correct" msgid="965889269068888859">"При нажатии клавиши <xliff:g id="KEY_NAME">%1$s</xliff:g> слово <xliff:g id="ORIGINAL_WORD">%2$s</xliff:g> будет исправлено на <xliff:g id="CORRECTED_WORD">%3$s</xliff:g>."</string>
-    <string name="spoken_auto_correct_obscured" msgid="7511607899335382699">"Клавиша <xliff:g id="KEY_NAME">%1$s</xliff:g> выполняет автоисправление."</string>
     <string name="spoken_empty_suggestion" msgid="2286069969311700210">"Подсказки не найдены"</string>
     <string name="spoken_description_unknown" msgid="1535681682176891657">"Неизвестный символ."</string>
     <string name="spoken_description_shift" msgid="5601265304232040160">"Клавиша верхнего регистра."</string>
@@ -91,6 +89,4 @@
     <string name="spoken_emoticon_3A_2D_5B_20" msgid="2724383073855048927">"Хмурый взгляд."</string>
     <string name="spoken_open_more_keys_keyboard" msgid="6360228862663398420">"Доступны дополнительные символы."</string>
     <string name="spoken_close_more_keys_keyboard" msgid="3480477836938343527">"Дополнительные символы скрыты."</string>
-    <string name="spoken_open_more_suggestions" msgid="3086481888103568638">"Доступны дополнительные подсказки."</string>
-    <string name="spoken_close_more_suggestions" msgid="5065127953274283640">"Дополнительные подсказки скрыты."</string>
 </resources>

@@ -23,8 +23,6 @@
     <string name="spoken_use_headphones" msgid="2455138206280962514">"비밀번호 키를 음성으로 들으려면 헤드셋을 연결하세요."</string>
     <string name="spoken_current_text_is" msgid="1642386857389316456">"입력한 텍스트: %s"</string>
     <string name="spoken_no_text_entered" msgid="3439628354874662101">"입력한 텍스트 없음"</string>
-    <string name="spoken_auto_correct" msgid="965889269068888859">"<xliff:g id="KEY_NAME">%1$s</xliff:g>을(를) 누르면 <xliff:g id="ORIGINAL_WORD">%2$s</xliff:g>을(를) <xliff:g id="CORRECTED_WORD">%3$s</xliff:g>(으)로 수정합니다."</string>
-    <string name="spoken_auto_correct_obscured" msgid="7511607899335382699">"<xliff:g id="KEY_NAME">%1$s</xliff:g>을(를) 누르면 자동 수정됩니다."</string>
     <string name="spoken_empty_suggestion" msgid="2286069969311700210">"추천 항목 없음"</string>
     <string name="spoken_description_unknown" msgid="1535681682176891657">"알 수 없는 문자"</string>
     <string name="spoken_description_shift" msgid="5601265304232040160">"Shift 키"</string>
@@ -91,6 +89,4 @@
     <string name="spoken_emoticon_3A_2D_5B_20" msgid="2724383073855048927">"찌푸린 얼굴"</string>
     <string name="spoken_open_more_keys_keyboard" msgid="6360228862663398420">"대체 문자를 사용할 수 있습니다"</string>
     <string name="spoken_close_more_keys_keyboard" msgid="3480477836938343527">"대체 문자를 닫았습니다."</string>
-    <string name="spoken_open_more_suggestions" msgid="3086481888103568638">"대체 추천 단어를 사용할 수 있습니다"</string>
-    <string name="spoken_close_more_suggestions" msgid="5065127953274283640">"대체 추천 단어를 닫았습니다."</string>
 </resources>

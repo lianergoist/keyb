@@ -19,15 +19,7 @@ package com.android.inputmethod.latin.suggestions;
 import android.content.Context;
 import android.content.res.Resources;
 import android.content.res.TypedArray;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Paint;
-import android.graphics.Paint.Align;
-import android.graphics.Rect;
 import android.graphics.Typeface;
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.Drawable;
 import android.text.Spannable;
 import android.text.SpannableString;
 import android.text.Spanned;
@@ -35,7 +27,6 @@ import android.text.TextPaint;
 import android.text.TextUtils;
 import android.text.style.CharacterStyle;
 import android.text.style.StyleSpan;
-import android.text.style.UnderlineSpan;
 import android.util.AttributeSet;
 import android.view.Gravity;
 import android.view.View;
@@ -50,7 +41,6 @@ import com.android.inputmethod.latin.R;
 import com.android.inputmethod.latin.SuggestedWords;
 import com.android.inputmethod.latin.SuggestedWords.SuggestedWordInfo;
 import com.android.inputmethod.latin.utils.ResourceUtils;
-import com.android.inputmethod.latin.utils.ViewLayoutUtils;
 
 import java.util.ArrayList;
 
@@ -60,7 +50,6 @@ import javax.annotation.Nullable;
 final class SuggestionStripLayoutHelper {
     private static final int DEFAULT_SUGGESTIONS_COUNT_IN_STRIP = 3;
     private static final float DEFAULT_CENTER_SUGGESTION_PERCENTILE = 0.40f;
-    private static final int DEFAULT_MAX_MORE_SUGGESTIONS_ROW = 2;
     private static final int PUNCTUATIONS_IN_STRIP = 5;
     private static final float MIN_TEXT_XSCALE = 0.70f;
 
@@ -68,46 +57,32 @@ final class SuggestionStripLayoutHelper {
     public final int mDividerWidth;
     public final int mSuggestionsStripHeight;
     private final int mSuggestionsCountInStrip;
-    public final int mMoreSuggestionsRowHeight;
-    private int mMaxMoreSuggestionsRow;
-    public final float mMinMoreSuggestionsWidth;
-    public final int mMoreSuggestionsBottomGap;
-    private boolean mMoreSuggestionsAvailable;
 
     // The index of these {@link ArrayList} is the position in the suggestion strip. The indices
     // increase towards the right for LTR scripts and the left for RTL scripts, starting with 0.
     // The position of the most important suggestion is in {@link #mCenterPositionInStrip}
     private final ArrayList<TextView> mWordViews;
     private final ArrayList<View> mDividerViews;
-    private final ArrayList<TextView> mDebugInfoViews;
 
     private final int mColorValidTypedWord;
     private final int mColorTypedWord;
     private final int mColorAutoCorrect;
     private final int mColorSuggested;
-    private final float mAlphaObsoleted;
     private final float mCenterSuggestionWeight;
     private final int mCenterPositionInStrip;
-    private final int mTypedWordPositionWhenAutocorrect;
-    private final Drawable mMoreSuggestionsHint;
-    private static final String MORE_SUGGESTIONS_HINT = "\u2026";
 
     private static final CharacterStyle BOLD_SPAN = new StyleSpan(Typeface.BOLD);
-    private static final CharacterStyle UNDERLINE_SPAN = new UnderlineSpan();
 
     private final int mSuggestionStripOptions;
     // These constants are the flag values of
     // {@link R.styleable#SuggestionStripView_suggestionStripOptions} attribute.
-    private static final int AUTO_CORRECT_BOLD = 0x01;
-    private static final int AUTO_CORRECT_UNDERLINE = 0x02;
     private static final int VALID_TYPED_WORD_BOLD = 0x04;
 
     public SuggestionStripLayoutHelper(final Context context, final AttributeSet attrs,
             final int defStyle, final ArrayList<TextView> wordViews,
-            final ArrayList<View> dividerViews, final ArrayList<TextView> debugInfoViews) {
+            final ArrayList<View> dividerViews) {
         mWordViews = wordViews;
         mDividerViews = dividerViews;
-        mDebugInfoViews = debugInfoViews;
 
         final TextView wordView = wordViews.get(0);
         final View dividerView = dividerViews.get(0);
@@ -124,8 +99,6 @@ final class SuggestionStripLayoutHelper {
                 R.styleable.SuggestionStripView, defStyle, R.style.SuggestionStripView);
         mSuggestionStripOptions = a.getInt(
                 R.styleable.SuggestionStripView_suggestionStripOptions, 0);
-        mAlphaObsoleted = ResourceUtils.getFraction(a,
-                R.styleable.SuggestionStripView_alphaObsoleted, 1.0f);
         mColorValidTypedWord = a.getColor(R.styleable.SuggestionStripView_colorValidTypedWord, 0);
         mColorTypedWord = a.getColor(R.styleable.SuggestionStripView_colorTypedWord, 0);
         mColorAutoCorrect = a.getColor(R.styleable.SuggestionStripView_colorAutoCorrect, 0);
@@ -136,62 +109,9 @@ final class SuggestionStripLayoutHelper {
         mCenterSuggestionWeight = ResourceUtils.getFraction(a,
                 R.styleable.SuggestionStripView_centerSuggestionPercentile,
                 DEFAULT_CENTER_SUGGESTION_PERCENTILE);
-        mMaxMoreSuggestionsRow = a.getInt(
-                R.styleable.SuggestionStripView_maxMoreSuggestionsRow,
-                DEFAULT_MAX_MORE_SUGGESTIONS_ROW);
-        mMinMoreSuggestionsWidth = ResourceUtils.getFraction(a,
-                R.styleable.SuggestionStripView_minMoreSuggestionsWidth, 1.0f);
         a.recycle();
 
-        mMoreSuggestionsHint = getMoreSuggestionsHint(res,
-                res.getDimension(R.dimen.config_more_suggestions_hint_text_size),
-                mColorAutoCorrect);
         mCenterPositionInStrip = mSuggestionsCountInStrip / 2;
-        // Assuming there are at least three suggestions. Also, note that the suggestions are
-        // laid out according to script direction, so this is left of the center for LTR scripts
-        // and right of the center for RTL scripts.
-        mTypedWordPositionWhenAutocorrect = mCenterPositionInStrip - 1;
-        mMoreSuggestionsBottomGap = res.getDimensionPixelOffset(
-                R.dimen.config_more_suggestions_bottom_gap);
-        mMoreSuggestionsRowHeight = res.getDimensionPixelSize(
-                R.dimen.config_more_suggestions_row_height);
-    }
-
-    public int getMaxMoreSuggestionsRow() {
-        return mMaxMoreSuggestionsRow;
-    }
-
-    private int getMoreSuggestionsHeight() {
-        return mMaxMoreSuggestionsRow * mMoreSuggestionsRowHeight + mMoreSuggestionsBottomGap;
-    }
-
-    public void setMoreSuggestionsHeight(final int remainingHeight) {
-        final int currentHeight = getMoreSuggestionsHeight();
-        if (currentHeight <= remainingHeight) {
-            return;
-        }
-
-        mMaxMoreSuggestionsRow = (remainingHeight - mMoreSuggestionsBottomGap)
-                / mMoreSuggestionsRowHeight;
-    }
-
-    private static Drawable getMoreSuggestionsHint(final Resources res, final float textSize,
-            final int color) {
-        final Paint paint = new Paint();
-        paint.setAntiAlias(true);
-        paint.setTextAlign(Align.CENTER);
-        paint.setTextSize(textSize);
-        paint.setColor(color);
-        final Rect bounds = new Rect();
-        paint.getTextBounds(MORE_SUGGESTIONS_HINT, 0, MORE_SUGGESTIONS_HINT.length(), bounds);
-        final int width = Math.round(bounds.width() + 0.5f);
-        final int height = Math.round(bounds.height() + 0.5f);
-        final Bitmap buffer = Bitmap.createBitmap(width, (height * 3 / 2), Bitmap.Config.ARGB_8888);
-        final Canvas canvas = new Canvas(buffer);
-        canvas.drawText(MORE_SUGGESTIONS_HINT, width / 2, height, paint);
-        BitmapDrawable bitmapDrawable = new BitmapDrawable(res, buffer);
-        bitmapDrawable.setTargetDensity(canvas);
-        return bitmapDrawable;
     }
 
     private CharSequence getStyledSuggestedWord(final SuggestedWords suggestedWords,
@@ -200,25 +120,14 @@ final class SuggestionStripLayoutHelper {
             return null;
         }
         final String word = suggestedWords.getLabel(indexInSuggestedWords);
-        // TODO: don't use the index to decide whether this is the auto-correction/typed word, as
-        // this is brittle
-        final boolean isAutoCorrection = suggestedWords.mWillAutoCorrect
-                && indexInSuggestedWords == SuggestedWords.INDEX_OF_AUTO_CORRECTION;
         final boolean isTypedWordValid = suggestedWords.mTypedWordValid
                 && indexInSuggestedWords == SuggestedWords.INDEX_OF_TYPED_WORD;
-        if (!isAutoCorrection && !isTypedWordValid) {
+        if (!isTypedWordValid || (mSuggestionStripOptions & VALID_TYPED_WORD_BOLD) == 0) {
             return word;
         }
 
         final Spannable spannedWord = new SpannableString(word);
-        final int options = mSuggestionStripOptions;
-        if ((isAutoCorrection && (options & AUTO_CORRECT_BOLD) != 0)
-                || (isTypedWordValid && (options & VALID_TYPED_WORD_BOLD) != 0)) {
-            addStyleSpan(spannedWord, BOLD_SPAN);
-        }
-        if (isAutoCorrection && (options & AUTO_CORRECT_UNDERLINE) != 0) {
-            addStyleSpan(spannedWord, UNDERLINE_SPAN);
-        }
+        addStyleSpan(spannedWord, BOLD_SPAN);
         return spannedWord;
     }
 
@@ -231,9 +140,8 @@ final class SuggestionStripLayoutHelper {
      */
     private int getPositionInSuggestionStrip(final int indexInSuggestedWords,
             final SuggestedWords suggestedWords) {
-        return getPositionInSuggestionStrip(indexInSuggestedWords, suggestedWords.mWillAutoCorrect,
-                shouldOmitTypedWord(suggestedWords.mInputStyle),
-                mCenterPositionInStrip, mTypedWordPositionWhenAutocorrect);
+        return getPositionInSuggestionStrip(indexInSuggestedWords,
+                shouldOmitTypedWord(suggestedWords.mInputStyle), mCenterPositionInStrip);
     }
 
     @UsedForTesting
@@ -243,49 +151,17 @@ final class SuggestionStripLayoutHelper {
 
     @UsedForTesting
     static int getPositionInSuggestionStrip(final int indexInSuggestedWords,
-            final boolean willAutoCorrect, final boolean omitTypedWord,
-            final int centerPositionInStrip, final int typedWordPositionWhenAutoCorrect) {
-        if (omitTypedWord) {
-            if (indexInSuggestedWords == SuggestedWords.INDEX_OF_TYPED_WORD) {
-                // Ignore.
-                return -1;
-            }
-            if (indexInSuggestedWords == SuggestedWords.INDEX_OF_AUTO_CORRECTION) {
-                // Center in the suggestion strip.
-                return centerPositionInStrip;
-            }
-            // If neither of those, the order in the suggestion strip is left of the center first
-            // then right of the center, to both edges of the suggestion strip.
-            // For example, center-1, center+1, center-2, center+2, and so on.
-            final int n = indexInSuggestedWords;
-            final int offsetFromCenter = (n % 2) == 0 ? -(n / 2) : (n / 2);
-            final int positionInSuggestionStrip = centerPositionInStrip + offsetFromCenter;
-            return positionInSuggestionStrip;
+            final boolean omitTypedWord, final int centerPositionInStrip) {
+        final int rank = omitTypedWord ? indexInSuggestedWords - 1 : indexInSuggestedWords;
+        if (rank < 0) {
+            // Ignore the typed word.
+            return -1;
         }
-        final int indexToDisplayMostImportantSuggestion;
-        final int indexToDisplaySecondMostImportantSuggestion;
-        if (willAutoCorrect) {
-            indexToDisplayMostImportantSuggestion = SuggestedWords.INDEX_OF_AUTO_CORRECTION;
-            indexToDisplaySecondMostImportantSuggestion = SuggestedWords.INDEX_OF_TYPED_WORD;
-        } else {
-            indexToDisplayMostImportantSuggestion = SuggestedWords.INDEX_OF_TYPED_WORD;
-            indexToDisplaySecondMostImportantSuggestion = SuggestedWords.INDEX_OF_AUTO_CORRECTION;
-        }
-        if (indexInSuggestedWords == indexToDisplayMostImportantSuggestion) {
-            // Center in the suggestion strip.
-            return centerPositionInStrip;
-        }
-        if (indexInSuggestedWords == indexToDisplaySecondMostImportantSuggestion) {
-            // Center-1.
-            return typedWordPositionWhenAutoCorrect;
-        }
-        // If neither of those, the order in the suggestion strip is right of the center first
-        // then left of the center, to both edges of the suggestion strip.
-        // For example, Center+1, center-2, center+2, center-3, and so on.
-        final int n = indexInSuggestedWords + 1;
-        final int offsetFromCenter = (n % 2) == 0 ? -(n / 2) : (n / 2);
-        final int positionInSuggestionStrip = centerPositionInStrip + offsetFromCenter;
-        return positionInSuggestionStrip;
+        // The most important word is in the center of the suggestion strip. The following ones are
+        // left of the center first then right of the center, to both edges of the strip.
+        // For example, center-1, center+1, center-2, center+2, and so on.
+        final int offsetFromCenter = (rank % 2) == 0 ? rank / 2 : -((rank + 1) / 2);
+        return centerPositionInStrip + offsetFromCenter;
     }
 
     private int getSuggestionTextColor(final SuggestedWords suggestedWords,
@@ -295,25 +171,14 @@ final class SuggestionStripLayoutHelper {
                 SuggestedWordInfo.KIND_TYPED);
 
         final int color;
-        if (indexInSuggestedWords == SuggestedWords.INDEX_OF_AUTO_CORRECTION
-                && suggestedWords.mWillAutoCorrect) {
-            color = mColorAutoCorrect;
-        } else if (isTypedWord && suggestedWords.mTypedWordValid) {
+        if (isTypedWord && suggestedWords.mTypedWordValid) {
             color = mColorValidTypedWord;
         } else if (isTypedWord) {
             color = mColorTypedWord;
         } else {
             color = mColorSuggested;
         }
-        if (suggestedWords.mIsObsoleteSuggestions && !isTypedWord) {
-            return applyAlpha(color, mAlphaObsoleted);
-        }
         return color;
-    }
-
-    private static int applyAlpha(final int color, final float alpha) {
-        final int newAlpha = (int)(Color.alpha(color) * alpha);
-        return Color.argb(newAlpha, Color.red(color), Color.green(color), Color.blue(color));
     }
 
     private static void addDivider(final ViewGroup stripView, final View dividerView) {
@@ -324,27 +189,20 @@ final class SuggestionStripLayoutHelper {
     }
 
     /**
-     * Layout suggestions to the suggestions strip. And returns the start index of more
-     * suggestions.
+     * Layout suggestions to the suggestions strip.
      *
      * @param suggestedWords suggestions to be shown in the suggestions strip.
      * @param stripView the suggestions strip view.
-     * @param placerView the view where the debug info will be placed.
-     * @return the start index of more suggestions.
      */
-    public int layoutAndReturnStartIndexOfMoreSuggestions(
-            final Context context,
-            final SuggestedWords suggestedWords,
-            final ViewGroup stripView,
-            final ViewGroup placerView) {
+    public void layout(final Context context, final SuggestedWords suggestedWords,
+            final ViewGroup stripView) {
         if (suggestedWords.isPunctuationSuggestions()) {
-            return layoutPunctuationsAndReturnStartIndexOfMoreSuggestions(
-                    (PunctuationSuggestions)suggestedWords, stripView);
+            layoutPunctuations((PunctuationSuggestions)suggestedWords, stripView);
+            return;
         }
 
         final int wordCountToShow = suggestedWords.getWordCountToShow();
-        final int startIndexOfMoreSuggestions = setupWordViewsAndReturnStartIndexOfMoreSuggestions(
-                suggestedWords, mSuggestionsCountInStrip);
+        setupWordViews(suggestedWords, mSuggestionsCountInStrip);
         final TextView centerWordView = mWordViews.get(mCenterPositionInStrip);
         final int stripWidth = stripView.getWidth();
         final int centerWidth = getSuggestionWidth(mCenterPositionInStrip, stripWidth);
@@ -352,28 +210,18 @@ final class SuggestionStripLayoutHelper {
                 centerWordView.getPaint()) < MIN_TEXT_XSCALE) {
             // Layout only the most relevant suggested word at the center of the suggestion strip
             // by consolidating all slots in the strip.
-            final int countInStrip = 1;
-            mMoreSuggestionsAvailable = (wordCountToShow > countInStrip);
             layoutWord(context, mCenterPositionInStrip, stripWidth - mPadding);
             stripView.addView(centerWordView);
             setLayoutWeight(centerWordView, 1.0f, ViewGroup.LayoutParams.MATCH_PARENT);
-            if (SuggestionStripView.DBG) {
-                layoutDebugInfo(mCenterPositionInStrip, placerView, stripWidth);
-            }
-            final Integer lastIndex = (Integer)centerWordView.getTag();
-            return (lastIndex == null ? 0 : lastIndex) + 1;
+            return;
         }
 
         final int countInStrip = mSuggestionsCountInStrip;
-        mMoreSuggestionsAvailable = (wordCountToShow > countInStrip);
-        @SuppressWarnings("unused")
-        int x = 0;
         for (int positionInStrip = 0; positionInStrip < countInStrip; positionInStrip++) {
             if (positionInStrip != 0) {
                 final View divider = mDividerViews.get(positionInStrip);
                 // Add divider if this isn't the left most suggestion in suggestions strip.
                 addDivider(stripView, divider);
-                x += divider.getMeasuredWidth();
             }
 
             final int width = getSuggestionWidth(positionInStrip, stripWidth);
@@ -381,13 +229,7 @@ final class SuggestionStripLayoutHelper {
             stripView.addView(wordView);
             setLayoutWeight(wordView, getSuggestionWeight(positionInStrip),
                     ViewGroup.LayoutParams.MATCH_PARENT);
-            x += wordView.getMeasuredWidth();
-
-            if (SuggestionStripView.DBG) {
-                layoutDebugInfo(positionInStrip, placerView, x);
-            }
         }
-        return startIndexOfMoreSuggestions;
     }
 
     /**
@@ -409,15 +251,6 @@ final class SuggestionStripLayoutHelper {
     private TextView layoutWord(final Context context, final int positionInStrip, final int width) {
         final TextView wordView = mWordViews.get(positionInStrip);
         final CharSequence word = wordView.getText();
-        if (positionInStrip == mCenterPositionInStrip && mMoreSuggestionsAvailable) {
-            // TODO: This "more suggestions hint" should have a nicely designed icon.
-            wordView.setCompoundDrawablesWithIntrinsicBounds(
-                    null, null, null, mMoreSuggestionsHint);
-            // HACK: Align with other TextViews that have no compound drawables.
-            wordView.setCompoundDrawablePadding(-mMoreSuggestionsHint.getIntrinsicHeight());
-        } else {
-            wordView.setCompoundDrawablesWithIntrinsicBounds(null, null, null, null);
-        }
         // {@link StyleSpan} in a content description may cause an issue of TTS/TalkBack.
         // Use a simple {@link String} to avoid the issue.
         wordView.setContentDescription(
@@ -438,22 +271,6 @@ final class SuggestionStripLayoutHelper {
         return wordView;
     }
 
-    private void layoutDebugInfo(final int positionInStrip, final ViewGroup placerView,
-            final int x) {
-        final TextView debugInfoView = mDebugInfoViews.get(positionInStrip);
-        final CharSequence debugInfo = debugInfoView.getText();
-        if (debugInfo == null) {
-            return;
-        }
-        placerView.addView(debugInfoView);
-        debugInfoView.measure(
-                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        final int infoWidth = debugInfoView.getMeasuredWidth();
-        final int y = debugInfoView.getMeasuredHeight();
-        ViewLayoutUtils.placeViewAt(
-                debugInfoView, x - infoWidth, y, infoWidth, debugInfoView.getMeasuredHeight());
-    }
-
     private int getSuggestionWidth(final int positionInStrip, final int maxWidth) {
         final int paddings = mPadding * mSuggestionsCountInStrip;
         final int dividers = mDividerWidth * (mSuggestionsCountInStrip - 1);
@@ -469,7 +286,7 @@ final class SuggestionStripLayoutHelper {
         return (1.0f - mCenterSuggestionWeight) / (mSuggestionsCountInStrip - 1);
     }
 
-    private int setupWordViewsAndReturnStartIndexOfMoreSuggestions(
+    private void setupWordViews(
             final SuggestedWords suggestedWords, final int maxSuggestionInStrip) {
         // Clear all suggestions first
         for (int positionInStrip = 0; positionInStrip < maxSuggestionInStrip; ++positionInStrip) {
@@ -477,9 +294,6 @@ final class SuggestionStripLayoutHelper {
             wordView.setText(null);
             wordView.setTag(null);
             // Make this inactive for touches in {@link #layoutWord(int,int)}.
-            if (SuggestionStripView.DBG) {
-                mDebugInfoViews.get(positionInStrip).setText(null);
-            }
         }
         int count = 0;
         int indexInSuggestedWords;
@@ -496,16 +310,11 @@ final class SuggestionStripLayoutHelper {
             wordView.setTag(indexInSuggestedWords);
             wordView.setText(getStyledSuggestedWord(suggestedWords, indexInSuggestedWords));
             wordView.setTextColor(getSuggestionTextColor(suggestedWords, indexInSuggestedWords));
-            if (SuggestionStripView.DBG) {
-                mDebugInfoViews.get(positionInStrip).setText(
-                        suggestedWords.getDebugString(indexInSuggestedWords));
-            }
             count++;
         }
-        return indexInSuggestedWords;
     }
 
-    private int layoutPunctuationsAndReturnStartIndexOfMoreSuggestions(
+    private void layoutPunctuations(
             final PunctuationSuggestions punctuationSuggestions, final ViewGroup stripView) {
         final int countInStrip = Math.min(punctuationSuggestions.size(), PUNCTUATIONS_IN_STRIP);
         for (int positionInStrip = 0; positionInStrip < countInStrip; positionInStrip++) {
@@ -527,8 +336,6 @@ final class SuggestionStripLayoutHelper {
             stripView.addView(wordView);
             setLayoutWeight(wordView, 1.0f, mSuggestionsStripHeight);
         }
-        mMoreSuggestionsAvailable = (punctuationSuggestions.size() > countInStrip);
-        return countInStrip;
     }
 
     static void setLayoutWeight(final View v, final float weight, final int height) {
@@ -566,22 +373,16 @@ final class SuggestionStripLayoutHelper {
         // <code>text</code> must be ellipsized with minimum text scale x.
         paint.setTextScaleX(MIN_TEXT_XSCALE);
         final boolean hasBoldStyle = hasStyleSpan(text, BOLD_SPAN);
-        final boolean hasUnderlineStyle = hasStyleSpan(text, UNDERLINE_SPAN);
         // TextUtils.ellipsize erases any span object existed after ellipsized point.
-        // We have to restore these spans afterward.
+        // We have to restore this span afterward.
         final CharSequence ellipsizedText = TextUtils.ellipsize(
                 text, paint, maxWidth, TextUtils.TruncateAt.MIDDLE);
-        if (!hasBoldStyle && !hasUnderlineStyle) {
+        if (!hasBoldStyle) {
             return ellipsizedText;
         }
         final Spannable spannableText = (ellipsizedText instanceof Spannable)
                 ? (Spannable)ellipsizedText : new SpannableString(ellipsizedText);
-        if (hasBoldStyle) {
-            addStyleSpan(spannableText, BOLD_SPAN);
-        }
-        if (hasUnderlineStyle) {
-            addStyleSpan(spannableText, UNDERLINE_SPAN);
-        }
+        addStyleSpan(spannableText, BOLD_SPAN);
         return spannableText;
     }
 

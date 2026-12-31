@@ -40,8 +40,6 @@
     <string name="edit_personal_dictionary" msgid="7587143150525708396">"વ્યક્તિગત શબ્દકોશ"</string>
     <string name="prefs_show_suggestions" msgid="1283142612397683159">"સુધારણા સૂચનો બતાવો"</string>
     <string name="prefs_show_suggestions_summary" msgid="9066941288258400606">"લખતી વખતે સૂચિત શબ્દો પ્રદર્શિત કરો"</string>
-    <string name="auto_correction" msgid="4585482324756913868">"સ્વતઃ-સુધારો"</string>
-    <string name="auto_correction_summary" msgid="2460455056470633907">"સ્પેસબાર અને વિરામચિહ્ન ખોટી રીતે લખાયેલ શબ્દોને આપમેળે સુધારે છે"</string>
     <string name="auto_correction_threshold_mode_off" msgid="3439365513347374953">"બંધ"</string>
     <string name="auto_correction_threshold_mode_modest" msgid="2760377181788020652">"વિનમ્ર"</string>
     <string name="auto_correction_threshold_mode_aggressive" msgid="1318808016356749967">"જોરદાર"</string>

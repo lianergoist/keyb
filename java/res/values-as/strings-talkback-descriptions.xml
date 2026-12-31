@@ -23,8 +23,6 @@
     <string name="spoken_use_headphones" msgid="2455138206280962514">"পাছৱৰ্ড কীবোৰ উচ্চাৰণ কৰা শুনিবলৈ হেডছেট এটা লগাওক৷"</string>
     <string name="spoken_current_text_is" msgid="1642386857389316456">"বৰ্তমানৰ পাঠ হৈছে %s"</string>
     <string name="spoken_no_text_entered" msgid="3439628354874662101">"কোনো পাঠ লিখা হোৱা নাই"</string>
-    <string name="spoken_auto_correct" msgid="965889269068888859">"<xliff:g id="KEY_NAME">%1$s</xliff:g>এ <xliff:g id="ORIGINAL_WORD">%2$s</xliff:g>ৰ পৰা <xliff:g id="CORRECTED_WORD">%3$s</xliff:g>লৈ শুদ্ধ কৰে"</string>
-    <string name="spoken_auto_correct_obscured" msgid="7511607899335382699">"<xliff:g id="KEY_NAME">%1$s</xliff:g>এ স্বয়ংক্ৰিয়ভাৱে শুদ্ধ কৰে"</string>
     <string name="spoken_empty_suggestion" msgid="2286069969311700210">"কোনো পৰামর্শ নাই"</string>
     <string name="spoken_description_unknown" msgid="1535681682176891657">"অজ্ঞাত বর্ণ"</string>
     <string name="spoken_description_shift" msgid="5601265304232040160">"শ্বিফ্ট"</string>
@@ -97,6 +95,4 @@
     <string name="spoken_emoticon_3A_2D_5B_20" msgid="2724383073855048927">"দুখী মুখমণ্ডল"</string>
     <string name="spoken_open_more_keys_keyboard" msgid="6360228862663398420">"বিকল্প বৰ্ণ আছে"</string>
     <string name="spoken_close_more_keys_keyboard" msgid="3480477836938343527">"বিকল্প বৰ্ণবোৰ অগ্ৰাহ্য কৰা হৈছে"</string>
-    <string name="spoken_open_more_suggestions" msgid="3086481888103568638">"বিকল্প পৰামর্শ আছে"</string>
-    <string name="spoken_close_more_suggestions" msgid="5065127953274283640">"বিকল্প পৰামর্শবোৰ অগ্ৰাহ্য কৰা হৈছে"</string>
 </resources>

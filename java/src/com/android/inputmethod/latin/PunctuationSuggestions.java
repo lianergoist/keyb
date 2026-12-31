@@ -34,13 +34,9 @@ import javax.annotation.Nullable;
 public final class PunctuationSuggestions extends SuggestedWords {
     private PunctuationSuggestions(final ArrayList<SuggestedWordInfo> punctuationsList) {
         super(punctuationsList,
-                null /* rawSuggestions */,
                 null /* typedWord */,
                 false /* typedWordValid */,
-                false /* hasAutoCorrectionCandidate */,
-                false /* isObsoleteSuggestions */,
-                INPUT_STYLE_NONE /* inputStyle */,
-                SuggestedWords.NOT_A_SEQUENCE_NUMBER);
+                INPUT_STYLE_NONE /* inputStyle */);
     }
 
     /**
@@ -114,11 +110,6 @@ public final class PunctuationSuggestions extends SuggestedWords {
     }
 
     private static SuggestedWordInfo newHardCodedWordInfo(final String keySpec) {
-        return new SuggestedWordInfo(keySpec, "" /* prevWordsContext */,
-                SuggestedWordInfo.MAX_SCORE,
-                SuggestedWordInfo.KIND_HARDCODED,
-                Dictionary.DICTIONARY_HARDCODED,
-                SuggestedWordInfo.NOT_AN_INDEX /* indexOfTouchPointOfSecondWord */,
-                SuggestedWordInfo.NOT_A_CONFIDENCE /* autoCommitFirstWordConfidence */);
+        return new SuggestedWordInfo(keySpec, SuggestedWordInfo.KIND_HARDCODED);
     }
 }

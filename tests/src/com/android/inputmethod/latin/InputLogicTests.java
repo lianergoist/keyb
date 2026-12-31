@@ -23,6 +23,7 @@ import androidx.test.filters.LargeTest;
 
 import com.android.inputmethod.latin.common.Constants;
 import com.android.inputmethod.latin.settings.Settings;
+import com.android.inputmethod.latin.words.TestWordlists;
 
 @LargeTest
 public class InputLogicTests extends InputTestsBase {
@@ -44,32 +45,31 @@ public class InputLogicTests extends InputTestsBase {
                 mEditText.getText().toString());
     }
 
-    public void testPickAutoCorrectionThenBackspace() {
+    public void testPickSuggestedWordThenBackspace() {
         final String WORD_TO_TYPE = "tgis";
         final String WORD_TO_PICK = "this";
         final String EXPECTED_RESULT = "thi";
         type(WORD_TO_TYPE);
-        // Choose the auto-correction. For "tgis", the auto-correction should be "this".
         pickSuggestionManually(WORD_TO_PICK);
         sendUpdateForCursorMoveTo(WORD_TO_TYPE.length());
-        assertEquals("pick typed word over auto-correction then backspace", WORD_TO_PICK,
+        assertEquals("pick suggested word then backspace", WORD_TO_PICK,
                 mEditText.getText().toString());
         type(Constants.CODE_DELETE);
-        assertEquals("pick typed word over auto-correction then backspace", EXPECTED_RESULT,
+        assertEquals("pick word then backspace", EXPECTED_RESULT,
                 mEditText.getText().toString());
     }
 
-    public void testPickTypedWordOverAutoCorrectionThenBackspace() {
+    public void testPickTypedWordThenBackspace() {
         final String WORD_TO_TYPE = "tgis";
         final String EXPECTED_RESULT = "tgi";
         type(WORD_TO_TYPE);
         // Choose the typed word.
         pickSuggestionManually(WORD_TO_TYPE);
         sendUpdateForCursorMoveTo(WORD_TO_TYPE.length());
-        assertEquals("pick typed word over auto-correction then backspace", WORD_TO_TYPE,
+        assertEquals("pick word then backspace", WORD_TO_TYPE,
                 mEditText.getText().toString());
         type(Constants.CODE_DELETE);
-        assertEquals("pick typed word over auto-correction then backspace", EXPECTED_RESULT,
+        assertEquals("pick word then backspace", EXPECTED_RESULT,
                 mEditText.getText().toString());
     }
 
@@ -131,72 +131,30 @@ public class InputLogicTests extends InputTestsBase {
         assertEquals("delete selection twice", EXPECTED_RESULT, mEditText.getText().toString());
     }
 
-    public void testAutoCorrect() {
-        final String STRING_TO_TYPE = "tgis ";
-        final String EXPECTED_RESULT = "this ";
+    public void testTypedWordIsNotChanged() {
+        final String STRING_TO_TYPE = "tgis. i didn' ";
         type(STRING_TO_TYPE);
-        assertEquals("simple auto-correct", EXPECTED_RESULT, mEditText.getText().toString());
-    }
-
-    public void testAutoCorrectWithQuote() {
-        final String STRING_TO_TYPE = "didn' ";
-        final String EXPECTED_RESULT = "didn't ";
-        type(STRING_TO_TYPE);
-        assertEquals("auto-correct with quote", EXPECTED_RESULT, mEditText.getText().toString());
-    }
-
-    public void testAutoCorrectWithPeriod() {
-        final String STRING_TO_TYPE = "tgis.";
-        final String EXPECTED_RESULT = "this.";
-        type(STRING_TO_TYPE);
-        assertEquals("auto-correct with period", EXPECTED_RESULT, mEditText.getText().toString());
-    }
-
-    public void testAutoCorrectWithPeriodThenRevert() {
-        final String STRING_TO_TYPE = "tgis.";
-        final String EXPECTED_RESULT = "tgis.";
-        type(STRING_TO_TYPE);
-        sendUpdateForCursorMoveTo(STRING_TO_TYPE.length());
-        type(Constants.CODE_DELETE);
-        assertEquals("auto-correct with period then revert", EXPECTED_RESULT,
+        assertEquals("typed words are not corrected", STRING_TO_TYPE,
                 mEditText.getText().toString());
     }
 
-    public void testAutoCorrectWithSpaceThenRevert() {
-        // Backspacing to cancel the "tgis"->"this" autocorrection should result in
-        // a "phantom space": if the user presses space immediately after,
-        // only one space will be inserted in total.
-        final String STRING_TO_TYPE = "tgis ";
-        final String EXPECTED_RESULT = "tgis";
-        type(STRING_TO_TYPE);
-        sendUpdateForCursorMoveTo(STRING_TO_TYPE.length());
-        type(Constants.CODE_DELETE);
-        assertEquals("auto-correct with space then revert", EXPECTED_RESULT,
-                mEditText.getText().toString());
+    public void testSuggestionsWhileTyping() {
+        type("Oba");
+        sleep(DELAY_TO_WAIT_FOR_PREDICTIONS_MILLIS);
+        runMessages();
+        final SuggestedWords suggestedWords = mLatinIME.getSuggestedWordsForTest();
+        assertEquals("typed word", "Oba", suggestedWords.getWord(0));
+        assertEquals("completion", "Obama", suggestedWords.getWord(1));
+        assertFalse("typed word is known", suggestedWords.mTypedWordValid);
     }
 
-    public void testAutoCorrectWithSpaceThenRevertThenTypeMore() {
-        final String STRING_TO_TYPE_FIRST = "tgis ";
-        final String STRING_TO_TYPE_SECOND = "a";
-        final String EXPECTED_RESULT = "tgis a";
-        type(STRING_TO_TYPE_FIRST);
-        sendUpdateForCursorMoveTo(STRING_TO_TYPE_FIRST.length());
-        type(Constants.CODE_DELETE);
-
-        type(STRING_TO_TYPE_SECOND);
-        sendUpdateForCursorMoveTo(STRING_TO_TYPE_FIRST.length() - 1
-                + STRING_TO_TYPE_SECOND.length());
-        assertEquals("auto-correct with space then revert then type more", EXPECTED_RESULT,
-                mEditText.getText().toString());
-    }
-
-    public void testAutoCorrectToSelfDoesNotRevert() {
+    public void testBackspaceAfterSpace() {
         final String STRING_TO_TYPE = "this ";
         final String EXPECTED_RESULT = "this";
         type(STRING_TO_TYPE);
         sendUpdateForCursorMoveTo(STRING_TO_TYPE.length());
         type(Constants.CODE_DELETE);
-        assertEquals("auto-correct with space does not revert", EXPECTED_RESULT,
+        assertEquals("backspace after space", EXPECTED_RESULT,
                 mEditText.getText().toString());
     }
 
@@ -288,7 +246,6 @@ public class InputLogicTests extends InputTestsBase {
     public void testDoubleSpacePeriod() {
         // Reset settings to default, else these tests will go flaky.
         setBooleanPreference(Settings.PREF_SHOW_SUGGESTIONS, true, true);
-        setBooleanPreference(Settings.PREF_AUTO_CORRECTION, true, true);
         setBooleanPreference(Settings.PREF_KEY_USE_DOUBLE_SPACE_PERIOD, true, true);
         testDoubleSpacePeriodWithSettings(true);
         // "Suggestion visibility" to off
@@ -299,22 +256,13 @@ public class InputLogicTests extends InputTestsBase {
         // "Double-space period" to "off"
         testDoubleSpacePeriodWithSettings(false, Settings.PREF_KEY_USE_DOUBLE_SPACE_PERIOD, false);
 
-        // "Auto-correction" to "off"
-        testDoubleSpacePeriodWithSettings(true, Settings.PREF_AUTO_CORRECTION, false);
-        // "Auto-correction" to "on"
-        testDoubleSpacePeriodWithSettings(true, Settings.PREF_AUTO_CORRECTION, true);
-
-        // "Suggestion visibility" to "always hide" and "Auto-correction" to "off"
-        testDoubleSpacePeriodWithSettings(true, Settings.PREF_SHOW_SUGGESTIONS, false,
-                Settings.PREF_AUTO_CORRECTION, false);
-        // "Suggestion visibility" to "always hide" and "Auto-correction" to "off"
+        // "Suggestion visibility" and "Double-space period" to "off"
         testDoubleSpacePeriodWithSettings(false, Settings.PREF_SHOW_SUGGESTIONS, false,
-                Settings.PREF_AUTO_CORRECTION, false,
                 Settings.PREF_KEY_USE_DOUBLE_SPACE_PERIOD, false);
     }
 
-    public void testBackspaceAtStartAfterAutocorrect() {
-        final String STRING_TO_TYPE = "tgis ";
+    public void testBackspaceAtStart() {
+        final String STRING_TO_TYPE = "this ";
         final int typedLength = STRING_TO_TYPE.length();
         final String EXPECTED_RESULT = "this ";
         final int NEW_CURSOR_POSITION = 0;
@@ -323,12 +271,12 @@ public class InputLogicTests extends InputTestsBase {
         mInputConnection.setSelection(NEW_CURSOR_POSITION, NEW_CURSOR_POSITION);
         sendUpdateForCursorMoveTo(NEW_CURSOR_POSITION);
         type(Constants.CODE_DELETE);
-        assertEquals("auto correct then move cursor to start of line then backspace",
+        assertEquals("move cursor to start of line then backspace",
                 EXPECTED_RESULT, mEditText.getText().toString());
     }
 
-    public void testAutoCorrectThenMoveCursorThenBackspace() {
-        final String STRING_TO_TYPE = "and tgis ";
+    public void testMoveCursorThenBackspace() {
+        final String STRING_TO_TYPE = "and this ";
         final int typedLength = STRING_TO_TYPE.length();
         final String EXPECTED_RESULT = "andthis ";
         final int NEW_CURSOR_POSITION = STRING_TO_TYPE.indexOf('t');
@@ -337,7 +285,7 @@ public class InputLogicTests extends InputTestsBase {
         mInputConnection.setSelection(NEW_CURSOR_POSITION, NEW_CURSOR_POSITION);
         sendUpdateForCursorMoveTo(NEW_CURSOR_POSITION);
         type(Constants.CODE_DELETE);
-        assertEquals("auto correct then move cursor then backspace",
+        assertEquals("move cursor then backspace",
                 EXPECTED_RESULT, mEditText.getText().toString());
     }
 
@@ -473,16 +421,33 @@ public class InputLogicTests extends InputTestsBase {
 
     // TODO: Add some tests for non-BMP characters
 
-    public void testAutoCorrectByUserHistory() {
-        type("qpmz");
-        type(Constants.CODE_SPACE);
+    private void typeAndWaitForLearning(final String text) {
+        type(text);
+        TestWordlists.waitForBackgroundTasks();
+        sleep(DELAY_TO_WAIT_FOR_PREDICTIONS_MILLIS);
+        runMessages();
+    }
 
-        int startIndex = mEditText.getText().length();
-        type("qpmx");
-        type(Constants.CODE_SPACE);
-        int endIndex = mEditText.getText().length();
-        assertEquals("auto-corrected by user history",
-                "qpmz ", mEditText.getText().subSequence(startIndex, endIndex).toString());
+    public void testLearnedWordIsSuggested() {
+        typeAndWaitForLearning("qpmz qpmz qpm");
+        assertEquals("suggested after typing it twice", "qpmz",
+                mLatinIME.getSuggestedWordsForTest().getWord(1));
+    }
+
+    public void testDeletedWordIsNotLearned() {
+        for (int i = 0; i < 2; i++) {
+            mEditText.setText("");
+            sendUpdateForCursorMoveTo(0);
+            type("qpmz ");
+            sendUpdateForCursorMoveTo("qpmz ".length());
+            for (int j = 0; j < "qpmz ".length(); j++) {
+                type(Constants.CODE_DELETE);
+                sendUpdateForCursorMoveToEndOfLine();
+            }
+        }
+        assertEquals("deleted", "", mEditText.getText().toString());
+        typeAndWaitForLearning("qpm");
+        assertEquals("not suggested", 1, mLatinIME.getSuggestedWordsForTest().size());
     }
 
     public void testPredictionsAfterSpace() {
@@ -497,7 +462,6 @@ public class InputLogicTests extends InputTestsBase {
     }
 
     public void testPredictionsWithDoubleSpaceToPeriod() {
-        mLatinIME.clearPersonalizedDictionariesForTest();
         final String WORD_TO_TYPE = "Barack  ";
         type(WORD_TO_TYPE);
         sleep(DELAY_TO_WAIT_FOR_PREDICTIONS_MILLIS);
@@ -507,8 +471,6 @@ public class InputLogicTests extends InputTestsBase {
         sleep(DELAY_TO_WAIT_FOR_PREDICTIONS_MILLIS);
         runMessages();
 
-        SuggestedWords suggestedWords = mLatinIME.getSuggestedWordsForTest();
-        suggestedWords = mLatinIME.getSuggestedWordsForTest();
         assertEquals("predictions after cancel double-space-to-period", "Obama",
                 mLatinIME.getSuggestedWordsForTest().getWord(0));
     }
@@ -516,7 +478,6 @@ public class InputLogicTests extends InputTestsBase {
     public void testPredictionsAfterManualPick() {
         final String WORD_TO_TYPE = "Barack";
         type(WORD_TO_TYPE);
-        // Choose the auto-correction. For "Barack", the auto-correction should be "Barack".
         pickSuggestionManually(WORD_TO_TYPE);
         sleep(DELAY_TO_WAIT_FOR_PREDICTIONS_MILLIS);
         runMessages();
@@ -527,14 +488,13 @@ public class InputLogicTests extends InputTestsBase {
     }
 
     public void testPredictionsAfterPeriod() {
-        mLatinIME.clearPersonalizedDictionariesForTest();
         final String WORD_TO_TYPE = "Barack. ";
         type(WORD_TO_TYPE);
         sleep(DELAY_TO_WAIT_FOR_PREDICTIONS_MILLIS);
         runMessages();
 
-        SuggestedWords suggestedWords = mLatinIME.getSuggestedWordsForTest();
-        assertFalse(mLatinIME.getSuggestedWordsForTest().isEmpty());
+        assertTrue("a new sentence has nothing to do with the last word",
+                mLatinIME.getSuggestedWordsForTest().isEmpty());
     }
 
     public void testPredictionsAfterRecorrection() {
@@ -591,22 +551,20 @@ public class InputLogicTests extends InputTestsBase {
     }
 
     public void testManySingleQuotes() {
-        final String WORD_TO_AUTOCORRECT = "i";
-        final String WORD_AUTOCORRECTED = "I";
+        final String WORD = "i";
         final String QUOTES = "''''''''''''''''''''";
-        final String WORD_TO_TYPE = WORD_TO_AUTOCORRECT + QUOTES + " ";
-        final String EXPECTED_RESULT = WORD_AUTOCORRECTED + QUOTES + " ";
+        final String WORD_TO_TYPE = WORD + QUOTES + " ";
+        final String EXPECTED_RESULT = WORD_TO_TYPE;
         type(WORD_TO_TYPE);
-        assertEquals("auto-correct with many trailing single quotes", EXPECTED_RESULT,
+        assertEquals("type many trailing single quotes", EXPECTED_RESULT,
                 mEditText.getText().toString());
     }
 
     public void testManySingleQuotesOneByOne() {
-        final String WORD_TO_AUTOCORRECT = "i";
-        final String WORD_AUTOCORRECTED = "I";
+        final String WORD = "i";
         final String QUOTES = "''''''''''''''''''''";
-        final String WORD_TO_TYPE = WORD_TO_AUTOCORRECT + QUOTES + " ";
-        final String EXPECTED_RESULT = WORD_AUTOCORRECTED + QUOTES + " ";
+        final String WORD_TO_TYPE = WORD + QUOTES + " ";
+        final String EXPECTED_RESULT = WORD_TO_TYPE;
 
         for (int i = 0; i < WORD_TO_TYPE.length(); ++i) {
             type(WORD_TO_TYPE.substring(i, i+1));

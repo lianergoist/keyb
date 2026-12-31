@@ -19,17 +19,12 @@ package com.android.inputmethod.latin;
 import com.android.inputmethod.annotations.UsedForTesting;
 import com.android.inputmethod.event.CombinerChain;
 import com.android.inputmethod.event.Event;
-import com.android.inputmethod.latin.SuggestedWords.SuggestedWordInfo;
-import com.android.inputmethod.latin.common.ComposedData;
 import com.android.inputmethod.latin.common.Constants;
 import com.android.inputmethod.latin.common.CoordinateUtils;
-import com.android.inputmethod.latin.common.InputPointers;
 import com.android.inputmethod.latin.common.StringUtils;
 import com.android.inputmethod.latin.define.DebugFlags;
-import com.android.inputmethod.latin.define.DecoderSpecificConstants;
 
 import java.util.ArrayList;
-import java.util.Collections;
 
 import javax.annotation.Nonnull;
 
@@ -37,7 +32,6 @@ import javax.annotation.Nonnull;
  * A place to store the currently composing word with information such as adjacent key codes as well
  */
 public final class WordComposer {
-    private static final int MAX_WORD_LENGTH = DecoderSpecificConstants.DICTIONARY_MAX_WORD_LENGTH;
     private static final boolean DBG = DebugFlags.DEBUG_ENABLED;
 
     public static final int CAPS_MODE_OFF = 0;
@@ -53,19 +47,13 @@ public final class WordComposer {
 
     // The list of events that served to compose this string.
     private final ArrayList<Event> mEvents;
-    private final InputPointers mInputPointers = new InputPointers(MAX_WORD_LENGTH);
-    private SuggestedWordInfo mAutoCorrection;
     private boolean mIsResumed;
 
     // Cache these values for performance
     private CharSequence mTypedWordCache;
     private int mCapsCount;
-    private int mDigitsCount;
     private int mCapitalizedMode;
-    // This is the number of code points entered so far. This is not limited to MAX_WORD_LENGTH.
-    // In general, this contains the size of mPrimaryKeyCodes, except when this is greater than
-    // MAX_WORD_LENGTH in which case mPrimaryKeyCodes only contain the first MAX_WORD_LENGTH
-    // code points.
+    // This is the number of code points entered so far.
     private int mCodePointSize;
     private int mCursorPositionWithinWord;
 
@@ -77,14 +65,9 @@ public final class WordComposer {
     public WordComposer() {
         mCombinerChain = new CombinerChain("");
         mEvents = new ArrayList<>();
-        mAutoCorrection = null;
         mIsResumed = false;
         mCursorPositionWithinWord = 0;
         refreshTypedWordCache();
-    }
-
-    public ComposedData getComposedDataSnapshot() {
-        return new ComposedData(getInputPointers(), mTypedWordCache.toString());
     }
 
     /**
@@ -106,9 +89,7 @@ public final class WordComposer {
     public void reset() {
         mCombinerChain.reset();
         mEvents.clear();
-        mAutoCorrection = null;
         mCapsCount = 0;
-        mDigitsCount = 0;
         mIsOnlyFirstCharCapitalized = false;
         mIsResumed = false;
         mCursorPositionWithinWord = 0;
@@ -134,10 +115,6 @@ public final class WordComposer {
 
     public final boolean isComposingWord() {
         return size() > 0;
-    }
-
-    public InputPointers getInputPointers() {
-        return mInputPointers;
     }
 
     /**
@@ -166,8 +143,6 @@ public final class WordComposer {
     public void applyProcessedEvent(final Event event) {
         mCombinerChain.applyProcessedEvent(event);
         final int primaryCode = event.mCodePoint;
-        final int keyX = event.mX;
-        final int keyY = event.mY;
         final int newIndex = size();
         refreshTypedWordCache();
         mCursorPositionWithinWord = mCodePointSize;
@@ -176,10 +151,6 @@ public final class WordComposer {
             mIsOnlyFirstCharCapitalized = false;
         }
         if (Constants.CODE_DELETE != event.mKeyCode) {
-            if (newIndex < MAX_WORD_LENGTH) {
-                // TODO: Set correct pointer id and time
-                mInputPointers.addPointerAt(newIndex, keyX, keyY, 0, 0);
-            }
             if (0 == newIndex) {
                 mIsOnlyFirstCharCapitalized = Character.isUpperCase(primaryCode);
             } else {
@@ -187,9 +158,7 @@ public final class WordComposer {
                         && !Character.isUpperCase(primaryCode);
             }
             if (Character.isUpperCase(primaryCode)) mCapsCount++;
-            if (Character.isDigit(primaryCode)) mDigitsCount++;
         }
-        mAutoCorrection = null;
     }
 
     public void setCursorPositionWithinWord(final int posWithinWord) {
@@ -307,13 +276,6 @@ public final class WordComposer {
     }
 
     /**
-     * Returns true if we have digits in the composing word.
-     */
-    public boolean hasDigits() {
-        return mDigitsCount > 0;
-    }
-
-    /**
      * Saves the caps mode at the start of composing.
      *
      * WordComposer needs to know about the caps mode for several reasons. The first is, we need
@@ -350,70 +312,25 @@ public final class WordComposer {
     }
 
     /**
-     * Sets the auto-correction for this word.
-     */
-    public void setAutoCorrection(final SuggestedWordInfo autoCorrection) {
-        mAutoCorrection = autoCorrection;
-    }
-
-    /**
-     * @return the auto-correction for this word, or null if none.
-     */
-    public SuggestedWordInfo getAutoCorrectionOrNull() {
-        return mAutoCorrection;
-    }
-
-    /**
      * @return whether we started composing this word by resuming suggestion on an existing string
      */
     public boolean isResumed() {
         return mIsResumed;
     }
 
-    // `type' should be one of the LastComposedWord.COMMIT_TYPE_* constants above.
-    // committedWord should contain suggestion spans if applicable.
-    public LastComposedWord commitWord(final int type, final CharSequence committedWord,
-            final String separatorString, final NgramContext ngramContext) {
-        // Note: currently, we come here whenever we commit a word. If it's a MANUAL_PICK
-        // or a DECIDED_WORD we may cancel the commit later; otherwise, we should deactivate
-        // the last composed word to ensure this does not happen.
-        final LastComposedWord lastComposedWord = new LastComposedWord(mEvents,
-                mInputPointers, mTypedWordCache.toString(), committedWord, separatorString,
-                ngramContext, mCapitalizedMode);
-        mInputPointers.reset();
-        if (type != LastComposedWord.COMMIT_TYPE_DECIDED_WORD
-                && type != LastComposedWord.COMMIT_TYPE_MANUAL_PICK) {
-            lastComposedWord.deactivate();
-        }
+    /**
+     * Forgets the composing word because it has been committed.
+     */
+    public void onWordCommitted() {
         mCapsCount = 0;
-        mDigitsCount = 0;
         mCombinerChain.reset();
         mEvents.clear();
         mCodePointSize = 0;
         mIsOnlyFirstCharCapitalized = false;
         mCapitalizedMode = CAPS_MODE_OFF;
         refreshTypedWordCache();
-        mAutoCorrection = null;
         mCursorPositionWithinWord = 0;
         mIsResumed = false;
-        return lastComposedWord;
-    }
-
-    public void resumeSuggestionOnLastComposedWord(final LastComposedWord lastComposedWord) {
-        mEvents.clear();
-        Collections.copy(mEvents, lastComposedWord.mEvents);
-        mInputPointers.set(lastComposedWord.mInputPointers);
-        mCombinerChain.reset();
-        refreshTypedWordCache();
-        mCapitalizedMode = lastComposedWord.mCapitalizedMode;
-        mAutoCorrection = null; // This will be filled by the next call to updateSuggestion.
-        mCursorPositionWithinWord = mCodePointSize;
-        mIsResumed = true;
-    }
-
-    @UsedForTesting
-    void addInputPointerForTest(int index, int keyX, int keyY) {
-        mInputPointers.addPointerAt(index, keyX, keyY, 0, 0);
     }
 
     @UsedForTesting

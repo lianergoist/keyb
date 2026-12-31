@@ -40,8 +40,6 @@
     <string name="edit_personal_dictionary" msgid="7587143150525708396">"単語リスト"</string>
     <string name="prefs_show_suggestions" msgid="1283142612397683159">"修正候補を表示する"</string>
     <string name="prefs_show_suggestions_summary" msgid="9066941288258400606">"入力中に入力候補を表示する"</string>
-    <string name="auto_correction" msgid="4585482324756913868">"自動修正"</string>
-    <string name="auto_correction_summary" msgid="2460455056470633907">"誤入力をスペースまたは句読点キーで修正する"</string>
     <string name="auto_correction_threshold_mode_off" msgid="3439365513347374953">"OFF"</string>
     <string name="auto_correction_threshold_mode_modest" msgid="2760377181788020652">"中"</string>
     <string name="auto_correction_threshold_mode_aggressive" msgid="1318808016356749967">"強"</string>

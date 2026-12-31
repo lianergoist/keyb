@@ -20,20 +20,15 @@ import android.text.TextUtils;
 import android.view.inputmethod.CompletionInfo;
 
 import com.android.inputmethod.annotations.UsedForTesting;
-import com.android.inputmethod.latin.common.StringUtils;
-import com.android.inputmethod.latin.define.DebugFlags;
 
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.HashSet;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 public class SuggestedWords {
     public static final int INDEX_OF_TYPED_WORD = 0;
-    public static final int INDEX_OF_AUTO_CORRECTION = 1;
-    public static final int NOT_A_SEQUENCE_NUMBER = -1;
 
     public static final int INPUT_STYLE_NONE = 0;
     public static final int INPUT_STYLE_TYPING = 1;
@@ -42,48 +37,31 @@ public class SuggestedWords {
     public static final int INPUT_STYLE_PREDICTION = 4;
     public static final int INPUT_STYLE_BEGINNING_OF_SENTENCE_PREDICTION = 5;
 
-    // The maximum number of suggestions available.
-    public static final int MAX_SUGGESTIONS = 18;
+    // The maximum number of suggestions to look up.
+    public static final int MAX_SUGGESTIONS = 5;
 
     private static final ArrayList<SuggestedWordInfo> EMPTY_WORD_INFO_LIST = new ArrayList<>(0);
     @Nonnull
     private static final SuggestedWords EMPTY = new SuggestedWords(
-            EMPTY_WORD_INFO_LIST, null /* rawSuggestions */, null /* typedWord */,
-            false /* typedWordValid */, false /* willAutoCorrect */,
-            false /* isObsoleteSuggestions */, INPUT_STYLE_NONE, NOT_A_SEQUENCE_NUMBER);
+            EMPTY_WORD_INFO_LIST, null /* typedWord */, false /* typedWordValid */,
+            INPUT_STYLE_NONE);
 
     @Nullable
     public final SuggestedWordInfo mTypedWordInfo;
     public final boolean mTypedWordValid;
-    // Note: this INCLUDES cases where the word will auto-correct to itself. A good definition
-    // of what this flag means would be "the top suggestion is strong enough to auto-correct",
-    // whether this exactly matches the user entry or not.
-    public final boolean mWillAutoCorrect;
-    public final boolean mIsObsoleteSuggestions;
     // How the input for these suggested words was done by the user. Must be one of the
     // INPUT_STYLE_* constants above.
     public final int mInputStyle;
-    public final int mSequenceNumber; // Sequence number for auto-commit.
     @Nonnull
     protected final ArrayList<SuggestedWordInfo> mSuggestedWordInfoList;
-    @Nullable
-    public final ArrayList<SuggestedWordInfo> mRawSuggestions;
 
     public SuggestedWords(@Nonnull final ArrayList<SuggestedWordInfo> suggestedWordInfoList,
-            @Nullable final ArrayList<SuggestedWordInfo> rawSuggestions,
             @Nullable final SuggestedWordInfo typedWordInfo,
             final boolean typedWordValid,
-            final boolean willAutoCorrect,
-            final boolean isObsoleteSuggestions,
-            final int inputStyle,
-            final int sequenceNumber) {
+            final int inputStyle) {
         mSuggestedWordInfoList = suggestedWordInfoList;
-        mRawSuggestions = rawSuggestions;
         mTypedWordValid = typedWordValid;
-        mWillAutoCorrect = willAutoCorrect;
-        mIsObsoleteSuggestions = isObsoleteSuggestions;
         mInputStyle = inputStyle;
-        mSequenceNumber = sequenceNumber;
         mTypedWordInfo = typedWordInfo;
     }
 
@@ -105,14 +83,6 @@ public class SuggestedWords {
             return size();
         }
         return size() - /* typed word */ 1;
-    }
-
-    /**
-     * Get {@link SuggestedWordInfo} object for the typed word.
-     * @return The {@link SuggestedWordInfo} object for the typed word.
-     */
-    public SuggestedWordInfo getTypedWordInfo() {
-        return mTypedWordInfo;
     }
 
     /**
@@ -146,30 +116,6 @@ public class SuggestedWords {
     }
 
     /**
-     * Gets the suggestion index from the suggestions list.
-     * @param suggestedWordInfo The {@link SuggestedWordInfo} to find the index.
-     * @return The position of the suggestion in the suggestion list.
-     */
-    public int indexOf(SuggestedWordInfo suggestedWordInfo) {
-        return mSuggestedWordInfoList.indexOf(suggestedWordInfo);
-    }
-
-    public String getDebugString(final int pos) {
-        if (!DebugFlags.DEBUG_ENABLED) {
-            return null;
-        }
-        final SuggestedWordInfo wordInfo = getInfo(pos);
-        if (wordInfo == null) {
-            return null;
-        }
-        final String debugString = wordInfo.getDebugString();
-        if (TextUtils.isEmpty(debugString)) {
-            return null;
-        }
-        return debugString;
-    }
-
-    /**
      * The predicator to tell whether this object represents punctuation suggestions.
      * @return false if this object desn't represent punctuation suggestions.
      */
@@ -182,7 +128,6 @@ public class SuggestedWords {
         // Pretty-print method to help debug
         return "SuggestedWords:"
                 + " mTypedWordValid=" + mTypedWordValid
-                + " mWillAutoCorrect=" + mWillAutoCorrect
                 + " mInputStyle=" + mInputStyle
                 + " words=" + Arrays.toString(mSuggestedWordInfoList.toArray());
     }
@@ -204,96 +149,31 @@ public class SuggestedWords {
         return SuggestedWords.EMPTY;
     }
 
-    // Should get rid of the first one (what the user typed previously) from suggestions
-    // and replace it with what the user currently typed.
-    public static ArrayList<SuggestedWordInfo> getTypedWordAndPreviousSuggestions(
-            @Nonnull final SuggestedWordInfo typedWordInfo,
-            @Nonnull final SuggestedWords previousSuggestions) {
-        final ArrayList<SuggestedWordInfo> suggestionsList = new ArrayList<>();
-        final HashSet<String> alreadySeen = new HashSet<>();
-        suggestionsList.add(typedWordInfo);
-        alreadySeen.add(typedWordInfo.mWord);
-        final int previousSize = previousSuggestions.size();
-        for (int index = 1; index < previousSize; index++) {
-            final SuggestedWordInfo prevWordInfo = previousSuggestions.getInfo(index);
-            final String prevWord = prevWordInfo.mWord;
-            // Filter out duplicate suggestions.
-            if (!alreadySeen.contains(prevWord)) {
-                suggestionsList.add(prevWordInfo);
-                alreadySeen.add(prevWord);
-            }
-        }
-        return suggestionsList;
-    }
-
     // non-final for testability.
     public static class SuggestedWordInfo {
-        public static final int NOT_AN_INDEX = -1;
-        public static final int NOT_A_CONFIDENCE = -1;
-        public static final int MAX_SCORE = Integer.MAX_VALUE;
-
-        private static final int KIND_MASK_KIND = 0xFF; // Mask to get only the kind
         public static final int KIND_TYPED = 0; // What user typed
-        public static final int KIND_CORRECTION = 1; // Simple correction/suggestion
-        public static final int KIND_COMPLETION = 2; // Completion (suggestion with appended chars)
-        public static final int KIND_WHITELIST = 3; // Whitelisted word
-        public static final int KIND_BLACKLIST = 4; // Blacklisted word
-        public static final int KIND_HARDCODED = 5; // Hardcoded suggestion, e.g. punctuation
-        public static final int KIND_APP_DEFINED = 6; // Suggested by the application
-        public static final int KIND_SHORTCUT = 7; // A shortcut
-        public static final int KIND_PREDICTION = 8; // A prediction (== a suggestion with no input)
-        // KIND_RESUMED: A resumed suggestion (comes from a span, currently this type is used only
-        // in java for re-correction)
-        public static final int KIND_RESUMED = 9;
-        public static final int KIND_OOV_CORRECTION = 10; // Most probable string correction
-
-        public static final int KIND_FLAG_POSSIBLY_OFFENSIVE = 0x80000000;
-        public static final int KIND_FLAG_EXACT_MATCH = 0x40000000;
-        public static final int KIND_FLAG_EXACT_MATCH_WITH_INTENTIONAL_OMISSION = 0x20000000;
-        public static final int KIND_FLAG_APPROPRIATE_FOR_AUTO_CORRECTION = 0x10000000;
+        public static final int KIND_COMPLETION = 1; // Completion (suggestion with appended chars)
+        public static final int KIND_HARDCODED = 2; // Hardcoded suggestion, e.g. punctuation
+        public static final int KIND_APP_DEFINED = 3; // Suggested by the application
+        public static final int KIND_PREDICTION = 4; // A prediction (== a suggestion with no input)
+        // KIND_RESUMED: A resumed suggestion (comes from a span, for example from a spell checker)
+        public static final int KIND_RESUMED = 5;
 
         public final String mWord;
-        public final String mPrevWordsContext;
         // The completion info from the application. Null for suggestions that don't come from
         // the application (including keyboard-computed ones, so this is almost always null)
         public final CompletionInfo mApplicationSpecifiedCompletionInfo;
-        public final int mScore;
-        public final int mKindAndFlags;
-        public final int mCodePointCount;
-        @Deprecated
-        public final Dictionary mSourceDict;
-        // The index inside the touch coordinates array passed to native code that corresponds to
-        // the first letter of the second word.
-        public final int mIndexOfTouchPointOfSecondWord;
-        // For auto-commit. This is a measure of how confident we are that we can commit the
-        // first word of this suggestion.
-        public final int mAutoCommitFirstWordConfidence;
-        private String mDebugString = "";
+        private final int mKind;
 
         /**
          * Create a new suggested word info.
          * @param word The string to suggest.
-         * @param prevWordsContext previous words context.
-         * @param score A measure of how likely this suggestion is.
-         * @param kindAndFlags The kind of suggestion, as one of the above KIND_* constants with
-         * flags.
-         * @param sourceDict What instance of Dictionary produced this suggestion.
-         * @param indexOfTouchPointOfSecondWord See mIndexOfTouchPointOfSecondWord.
-         * @param autoCommitFirstWordConfidence See mAutoCommitFirstWordConfidence.
+         * @param kind The kind of suggestion, as one of the above KIND_* constants.
          */
-        public SuggestedWordInfo(final String word, final String prevWordsContext,
-                final int score, final int kindAndFlags,
-                final Dictionary sourceDict, final int indexOfTouchPointOfSecondWord,
-                final int autoCommitFirstWordConfidence) {
+        public SuggestedWordInfo(final String word, final int kind) {
             mWord = word;
-            mPrevWordsContext = prevWordsContext;
             mApplicationSpecifiedCompletionInfo = null;
-            mScore = score;
-            mKindAndFlags = kindAndFlags;
-            mSourceDict = sourceDict;
-            mCodePointCount = StringUtils.codePointCount(mWord);
-            mIndexOfTouchPointOfSecondWord = indexOfTouchPointOfSecondWord;
-            mAutoCommitFirstWordConfidence = autoCommitFirstWordConfidence;
+            mKind = kind;
         }
 
         /**
@@ -303,68 +183,21 @@ public class SuggestedWords {
          */
         public SuggestedWordInfo(final CompletionInfo applicationSpecifiedCompletion) {
             mWord = applicationSpecifiedCompletion.getText().toString();
-            mPrevWordsContext = "";
             mApplicationSpecifiedCompletionInfo = applicationSpecifiedCompletion;
-            mScore = SuggestedWordInfo.MAX_SCORE;
-            mKindAndFlags = SuggestedWordInfo.KIND_APP_DEFINED;
-            mSourceDict = Dictionary.DICTIONARY_APPLICATION_DEFINED;
-            mCodePointCount = StringUtils.codePointCount(mWord);
-            mIndexOfTouchPointOfSecondWord = SuggestedWordInfo.NOT_AN_INDEX;
-            mAutoCommitFirstWordConfidence = SuggestedWordInfo.NOT_A_CONFIDENCE;
-        }
-
-        public int getKind() {
-            return (mKindAndFlags & KIND_MASK_KIND);
+            mKind = KIND_APP_DEFINED;
         }
 
         public boolean isKindOf(final int kind) {
-            return getKind() == kind;
-        }
-
-        public boolean isPossiblyOffensive() {
-            return (mKindAndFlags & KIND_FLAG_POSSIBLY_OFFENSIVE) != 0;
-        }
-
-        public boolean isExactMatch() {
-            return (mKindAndFlags & KIND_FLAG_EXACT_MATCH) != 0;
-        }
-
-        public boolean isExactMatchWithIntentionalOmission() {
-            return (mKindAndFlags & KIND_FLAG_EXACT_MATCH_WITH_INTENTIONAL_OMISSION) != 0;
-        }
-
-        public boolean isAprapreateForAutoCorrection() {
-            return (mKindAndFlags & KIND_FLAG_APPROPRIATE_FOR_AUTO_CORRECTION) != 0;
-        }
-
-        public void setDebugString(final String str) {
-            if (null == str) throw new NullPointerException("Debug info is null");
-            mDebugString = str;
-        }
-
-        public String getDebugString() {
-            return mDebugString;
+            return mKind == kind;
         }
 
         public String getWord() {
             return mWord;
         }
 
-        @Deprecated
-        public Dictionary getSourceDictionary() {
-            return mSourceDict;
-        }
-
-        public int codePointAt(int i) {
-            return mWord.codePointAt(i);
-        }
-
         @Override
         public String toString() {
-            if (TextUtils.isEmpty(mDebugString)) {
-                return mWord;
-            }
-            return mWord + " (" + mDebugString + ")";
+            return mWord;
         }
 
         /**
@@ -428,6 +261,6 @@ public class SuggestedWords {
             return null;
         }
         final SuggestedWordInfo info = getInfo(SuggestedWords.INDEX_OF_TYPED_WORD);
-        return (info.getKind() == SuggestedWordInfo.KIND_TYPED) ? info : null;
+        return info.isKindOf(SuggestedWordInfo.KIND_TYPED) ? info : null;
     }
 }

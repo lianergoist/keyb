@@ -40,8 +40,6 @@
     <string name="edit_personal_dictionary" msgid="7587143150525708396">"개인 사전"</string>
     <string name="prefs_show_suggestions" msgid="1283142612397683159">"수정 제안 표시"</string>
     <string name="prefs_show_suggestions_summary" msgid="9066941288258400606">"글자를 입력하는 동안 추천 단어 표시"</string>
-    <string name="auto_correction" msgid="4585482324756913868">"자동 수정"</string>
-    <string name="auto_correction_summary" msgid="2460455056470633907">"스페이스바와 문장부호 키를 사용하면 오타가 자동으로 교정됩니다."</string>
     <string name="auto_correction_threshold_mode_off" msgid="3439365513347374953">"사용 안함"</string>
     <string name="auto_correction_threshold_mode_modest" msgid="2760377181788020652">"약"</string>
     <string name="auto_correction_threshold_mode_aggressive" msgid="1318808016356749967">"강력"</string>

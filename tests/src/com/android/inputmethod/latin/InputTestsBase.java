@@ -26,7 +26,6 @@ import android.text.InputType;
 import android.text.SpannableStringBuilder;
 import android.text.style.CharacterStyle;
 import android.text.style.SuggestionSpan;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -39,40 +38,30 @@ import android.widget.FrameLayout;
 import com.android.inputmethod.event.Event;
 import com.android.inputmethod.keyboard.Key;
 import com.android.inputmethod.keyboard.Keyboard;
-import com.android.inputmethod.latin.Dictionary.PhonyDictionary;
 import com.android.inputmethod.latin.SuggestedWords.SuggestedWordInfo;
 import com.android.inputmethod.latin.common.Constants;
 import com.android.inputmethod.latin.common.LocaleUtils;
-import com.android.inputmethod.latin.settings.Settings;
 import com.android.inputmethod.latin.utils.SubtypeLocaleUtils;
+import com.android.inputmethod.latin.words.TestWordlists;
 
 import java.util.Locale;
-import java.util.concurrent.TimeUnit;
 
 public class InputTestsBase extends ServiceTestCase<LatinIMEForTests> {
     private static final String TAG = InputTestsBase.class.getSimpleName();
 
     // Default value for auto-correction threshold. This is the string representation of the
     // index in the resources array of auto-correction threshold settings.
-    private static final boolean DEFAULT_AUTO_CORRECTION = true;
 
     // The message that sets the underline is posted with a 500 ms delay
     protected static final int DELAY_TO_WAIT_FOR_UNDERLINE_MILLIS = 500;
     // The message that sets predictions is posted with a 200 ms delay
     protected static final int DELAY_TO_WAIT_FOR_PREDICTIONS_MILLIS = 200;
-    // If a dictionary takes longer to load, we could have serious problems.
-    private final int TIMEOUT_TO_WAIT_FOR_LOADING_MAIN_DICTIONARY_IN_SECONDS = 5;
-
-    // Type for a test phony dictionary
-    private static final String TYPE_TEST = "test";
-    private static final PhonyDictionary DICTIONARY_TEST = new PhonyDictionary(TYPE_TEST);
 
     protected LatinIME mLatinIME;
     protected Keyboard mKeyboard;
     protected MyEditText mEditText;
     protected View mInputView;
     protected InputConnection mInputConnection;
-    private boolean mPreviousAutoCorrectSetting;
 
     // A helper class to ease span tests
     public static class SpanGetter {
@@ -195,8 +184,7 @@ public class InputTestsBase extends ServiceTestCase<LatinIMEForTests> {
         }
         setupService();
         mLatinIME = getService();
-        mPreviousAutoCorrectSetting = setBooleanPreference(Settings.PREF_AUTO_CORRECTION,
-                DEFAULT_AUTO_CORRECTION, DEFAULT_AUTO_CORRECTION);
+        TestWordlists.loadOnce(mLatinIME);
         mLatinIME.onCreate();
         EditorInfo ei = new EditorInfo();
         final InputConnection ic = mEditText.onCreateInputConnection(ei);
@@ -225,8 +213,6 @@ public class InputTestsBase extends ServiceTestCase<LatinIMEForTests> {
         mLatinIME.onFinishInput();
         runMessages();
         mLatinIME.mHandler.removeAllMessages();
-        setBooleanPreference(Settings.PREF_AUTO_CORRECTION, mPreviousAutoCorrectSetting,
-                DEFAULT_AUTO_CORRECTION);
         mLatinIME.recycle();
         super.tearDown();
         mLatinIME = null;
@@ -304,22 +290,13 @@ public class InputTestsBase extends ServiceTestCase<LatinIMEForTests> {
         return new Point(key.getX() + key.getWidth() / 2, key.getY() + key.getHeight() / 2);
     }
 
-    protected void waitForDictionariesToBeLoaded() {
-        try {
-            mLatinIME.waitForLoadingDictionaries(
-                    TIMEOUT_TO_WAIT_FOR_LOADING_MAIN_DICTIONARY_IN_SECONDS, TimeUnit.SECONDS);
-        } catch (InterruptedException e) {
-            Log.e(TAG, "Interrupted during waiting for loading main dictionary.", e);
-        }
-    }
-
     protected void changeLanguage(final String locale) {
         changeLanguage(locale, null);
     }
 
     protected void changeLanguage(final String locale, final String combiningSpec) {
         changeLanguageWithoutWait(locale, combiningSpec);
-        waitForDictionariesToBeLoaded();
+        TestWordlists.clearLearnedWords(mLatinIME);
     }
 
     protected void changeLanguageWithoutWait(final String locale, final String combiningSpec) {
@@ -348,24 +325,11 @@ public class InputTestsBase extends ServiceTestCase<LatinIMEForTests> {
         mLatinIME.onCurrentInputMethodSubtypeChanged(subtype);
         runMessages();
         mKeyboard = mLatinIME.mKeyboardSwitcher.getKeyboard();
-        mLatinIME.clearPersonalizedDictionariesForTest();
-    }
-
-    protected void changeKeyboardLocaleAndDictLocale(final String keyboardLocale,
-            final String dictLocale) {
-        changeLanguage(keyboardLocale);
-        if (!keyboardLocale.equals(dictLocale)) {
-            mLatinIME.replaceDictionariesForTest(LocaleUtils.constructLocaleFromString(dictLocale));
-        }
-        waitForDictionariesToBeLoaded();
     }
 
     protected void pickSuggestionManually(final String suggestion) {
-        mLatinIME.pickSuggestionManually(new SuggestedWordInfo(suggestion,
-                "" /* prevWordsContext */, 1 /* score */,
-                SuggestedWordInfo.KIND_CORRECTION, DICTIONARY_TEST,
-                SuggestedWordInfo.NOT_AN_INDEX /* indexOfTouchPointOfSecondWord */,
-                SuggestedWordInfo.NOT_A_CONFIDENCE /* autoCommitFirstWordConfidence */));
+        mLatinIME.pickSuggestionManually(new SuggestedWordInfo(
+                suggestion, SuggestedWordInfo.KIND_COMPLETION));
     }
 
     // Helper to avoid writing the try{}catch block each time

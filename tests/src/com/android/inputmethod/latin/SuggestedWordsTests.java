@@ -43,93 +43,70 @@ public class SuggestedWordsTests {
      * @return a new instance of {@link SuggestedWordInfo}.
      */
     private static SuggestedWordInfo createTypedWordInfo(final String word) {
-        // Use 100 as the frequency because the numerical value does not matter as
-        // long as it's > 1 and < INT_MAX.
-        return new SuggestedWordInfo(word, "" /* prevWordsContext */, 100 /* score */,
-                SuggestedWordInfo.KIND_TYPED,
-                null /* sourceDict */,
-                SuggestedWordInfo.NOT_AN_INDEX /* indexOfTouchPointOfSecondWord */,
-                1 /* autoCommitFirstWordConfidence */);
+        return new SuggestedWordInfo(word, SuggestedWordInfo.KIND_TYPED);
     }
 
     /**
      * Helper method to create a placeholder {@link SuggestedWordInfo} with specifying
-     * {@link SuggestedWordInfo#KIND_CORRECTION}.
+     * {@link SuggestedWordInfo#KIND_COMPLETION}.
      *
      * @param word the word to be used to create {@link SuggestedWordInfo}.
      * @return a new instance of {@link SuggestedWordInfo}.
      */
-    private static SuggestedWordInfo createCorrectionWordInfo(final String word) {
-        return new SuggestedWordInfo(word, "" /* prevWordsContext */, 1 /* score */,
-                SuggestedWordInfo.KIND_CORRECTION,
-                null /* sourceDict */,
-                SuggestedWordInfo.NOT_AN_INDEX /* indexOfTouchPointOfSecondWord */,
-                SuggestedWordInfo.NOT_A_CONFIDENCE /* autoCommitFirstWordConfidence */);
+    private static SuggestedWordInfo createCompletionWordInfo(final String word) {
+        return new SuggestedWordInfo(word, SuggestedWordInfo.KIND_COMPLETION);
     }
 
-    private static ArrayList<SuggestedWordInfo> createCorrectionWordInfos(final String... words) {
+    private static ArrayList<SuggestedWordInfo> createCompletionWordInfos(final String... words) {
         final ArrayList<SuggestedWordInfo> infos = new ArrayList<>();
         for (final String word : words) {
-            infos.add(createCorrectionWordInfo(word));
+            infos.add(createCompletionWordInfo(word));
         }
         return infos;
     }
 
-    // Helper for testGetTransformedWordInfo
-    private static SuggestedWordInfo transformWordInfo(final String info,
-            final int trailingSingleQuotesCount) {
-        final SuggestedWordInfo suggestedWordInfo = createTypedWordInfo(info);
-        final SuggestedWordInfo returnedWordInfo =
-                Suggest.getTransformedSuggestedWordInfo(suggestedWordInfo,
-                Locale.ENGLISH, false /* isAllUpperCase */, false /* isFirstCharCapitalized */,
-                trailingSingleQuotesCount);
-        assertEquals(suggestedWordInfo.mAutoCommitFirstWordConfidence,
-                returnedWordInfo.mAutoCommitFirstWordConfidence);
-        return returnedWordInfo;
+    // Helper for testGetTransformedWord
+    private static String transformWord(final String word, final int trailingSingleQuotesCount) {
+        return Suggest.getTransformedWord(word, Locale.ENGLISH, false /* isAllUpperCase */,
+                false /* isOnlyFirstCharCapitalized */, trailingSingleQuotesCount);
     }
 
     @Test
     public void testRemoveDupesNoDupes() {
-        final ArrayList<SuggestedWordInfo> infos = createCorrectionWordInfos("a", "c");
+        final ArrayList<SuggestedWordInfo> infos = createCompletionWordInfos("a", "c");
         assertEquals(-1, SuggestedWordInfo.removeDups("b", infos));
         assertEquals(2, infos.size());
     }
 
     @Test
     public void testRemoveDupesTypedWordNotDupe() {
-        final ArrayList<SuggestedWordInfo> infos = createCorrectionWordInfos("a", "a", "c");
+        final ArrayList<SuggestedWordInfo> infos = createCompletionWordInfos("a", "a", "c");
         assertEquals(-1, SuggestedWordInfo.removeDups("b", infos));
         assertEquals(2, infos.size());
     }
 
     @Test
     public void testRemoveDupesTypedWordOnlyDupe() {
-        final ArrayList<SuggestedWordInfo> infos = createCorrectionWordInfos("a", "b", "c");
+        final ArrayList<SuggestedWordInfo> infos = createCompletionWordInfos("a", "b", "c");
         assertEquals(1, SuggestedWordInfo.removeDups("b", infos));
         assertEquals(2, infos.size());
     }
 
     @Test
     public void testRemoveDupesTypedWordNotOnlyDupe() {
-        final ArrayList<SuggestedWordInfo> infos = createCorrectionWordInfos("a", "b", "b", "c");
+        final ArrayList<SuggestedWordInfo> infos = createCompletionWordInfos("a", "b", "b", "c");
         assertEquals(1, SuggestedWordInfo.removeDups("b", infos));
         assertEquals(2, infos.size());
     }
 
     @Test
-    public void testGetTransformedSuggestedWordInfo() {
-        SuggestedWordInfo result = transformWordInfo("word", 0);
-        assertEquals(result.mWord, "word");
-        result = transformWordInfo("word", 1);
-        assertEquals(result.mWord, "word'");
-        result = transformWordInfo("word", 3);
-        assertEquals(result.mWord, "word'''");
-        result = transformWordInfo("didn't", 0);
-        assertEquals(result.mWord, "didn't");
-        result = transformWordInfo("didn't", 1);
-        assertEquals(result.mWord, "didn't");
-        result = transformWordInfo("didn't", 3);
-        assertEquals(result.mWord, "didn't''");
+    public void testGetTransformedWord() {
+        assertEquals("word", transformWord("word", 0));
+        assertEquals("word'", transformWord("word", 1));
+        assertEquals("word'''", transformWord("word", 3));
+        assertEquals("didn't", transformWord("didn't", 0));
+        assertEquals("didn't", transformWord("didn't", 1));
+        assertEquals("didn't''", transformWord("didn't", 3));
     }
 
     @Test
@@ -140,18 +117,15 @@ public class SuggestedWordsTests {
         final ArrayList<SuggestedWordInfo> list = new ArrayList<>();
         list.add(TYPED_WORD_INFO);
         for (int i = 0; i < NUMBER_OF_ADDED_SUGGESTIONS; ++i) {
-            list.add(createCorrectionWordInfo(Integer.toString(i)));
+            list.add(createCompletionWordInfo(Integer.toString(i)));
         }
 
         // Make sure getTypedWordInfoOrNull() returns non-null object.
         final SuggestedWords wordsWithTypedWord = new SuggestedWords(
-                list, null /* rawSuggestions */,
+                list,
                 TYPED_WORD_INFO,
                 false /* typedWordValid */,
-                false /* willAutoCorrect */,
-                false /* isObsoleteSuggestions */,
-                SuggestedWords.INPUT_STYLE_NONE,
-                SuggestedWords.NOT_A_SEQUENCE_NUMBER);
+                SuggestedWords.INPUT_STYLE_NONE);
         final SuggestedWordInfo typedWord = wordsWithTypedWord.getTypedWordInfoOrNull();
         assertNotNull(typedWord);
         assertEquals(TYPED_WORD, typedWord.mWord);
@@ -159,26 +133,20 @@ public class SuggestedWordsTests {
         // Make sure getTypedWordInfoOrNull() returns null when no typed word.
         list.remove(0);
         final SuggestedWords wordsWithoutTypedWord = new SuggestedWords(
-                list, null /* rawSuggestions */,
+                list,
                 null /* typedWord */,
                 false /* typedWordValid */,
-                false /* willAutoCorrect */,
-                false /* isObsoleteSuggestions */,
-                SuggestedWords.INPUT_STYLE_NONE,
-                SuggestedWords.NOT_A_SEQUENCE_NUMBER);
+                SuggestedWords.INPUT_STYLE_NONE);
         assertNull(wordsWithoutTypedWord.getTypedWordInfoOrNull());
 
         // Make sure getTypedWordInfoOrNull() returns null.
         assertNull(SuggestedWords.getEmptyInstance().getTypedWordInfoOrNull());
 
         final SuggestedWords emptySuggestedWords = new SuggestedWords(
-                new ArrayList<SuggestedWordInfo>(), null /* rawSuggestions */,
+                new ArrayList<SuggestedWordInfo>(),
                 null /* typedWord */,
                 false /* typedWordValid */,
-                false /* willAutoCorrect */,
-                false /* isObsoleteSuggestions */,
-                SuggestedWords.INPUT_STYLE_NONE,
-                SuggestedWords.NOT_A_SEQUENCE_NUMBER);
+                SuggestedWords.INPUT_STYLE_NONE);
         assertNull(emptySuggestedWords.getTypedWordInfoOrNull());
 
         assertNull(SuggestedWords.getEmptyInstance().getTypedWordInfoOrNull());

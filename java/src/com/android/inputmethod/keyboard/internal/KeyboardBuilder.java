@@ -27,7 +27,6 @@ import android.util.Log;
 import android.util.TypedValue;
 import android.util.Xml;
 
-import com.android.inputmethod.annotations.UsedForTesting;
 import com.android.inputmethod.keyboard.Key;
 import com.android.inputmethod.keyboard.Keyboard;
 import com.android.inputmethod.keyboard.KeyboardId;
@@ -181,11 +180,6 @@ public class KeyboardBuilder<KP extends KeyboardParams> {
         return this;
     }
 
-    @UsedForTesting
-    public void disableTouchPositionCorrectionDataForTest() {
-        mParams.mTouchPositionCorrection.setEnabled(false);
-    }
-
     public void setProximityCharsCorrectionEnabled(final boolean enabled) {
         mParams.mProximityCharsCorrectionEnabled = enabled;
     }
@@ -281,13 +275,6 @@ public class KeyboardBuilder<KP extends KeyboardParams> {
             params.mThemeId = keyboardAttr.getInt(R.styleable.Keyboard_themeId, 0);
             params.mIconsSet.loadIcons(keyboardAttr);
             params.mTextsSet.setLocale(params.mId.getLocale(), mContext);
-
-            final int resourceId = keyboardAttr.getResourceId(
-                    R.styleable.Keyboard_touchPositionCorrectionData, 0);
-            if (resourceId != 0) {
-                final String[] data = mResources.getStringArray(resourceId);
-                params.mTouchPositionCorrection.load(data);
-            }
         } finally {
             keyAttr.recycle();
             keyboardAttr.recycle();

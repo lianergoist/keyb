@@ -18,7 +18,6 @@ package com.android.inputmethod.latin.utils;
 
 import com.android.inputmethod.latin.NgramContext;
 import com.android.inputmethod.latin.NgramContext.WordInfo;
-import com.android.inputmethod.latin.define.DecoderSpecificConstants;
 import com.android.inputmethod.latin.settings.SpacingAndPunctuations;
 
 import java.util.Arrays;
@@ -38,7 +37,7 @@ public final class NgramContextUtils {
     // on whitespace only.
     // Also, it won't return words that end in a separator (if the nth word before the cursor
     // ends in a separator, it returns information representing beginning-of-sentence).
-    // Example (when Constants.MAX_PREV_WORD_COUNT_FOR_N_GRAM is 2):
+    // Example (when NgramContext.MAX_PREV_WORD_COUNT is 2):
     // (n = 1) "abc def|" -> abc, def
     // (n = 1) "abc def |" -> abc, def
     // (n = 1) "abc 'def|" -> empty, 'def
@@ -65,7 +64,7 @@ public final class NgramContextUtils {
         }
         final String[] w = SPACE_REGEX.split(lines[lines.length - 1]);
         final WordInfo[] prevWordsInfo =
-                new WordInfo[DecoderSpecificConstants.MAX_PREV_WORD_COUNT_FOR_N_GRAM];
+                new WordInfo[NgramContext.MAX_PREV_WORD_COUNT];
         Arrays.fill(prevWordsInfo, WordInfo.EMPTY_WORD_INFO);
         for (int i = 0; i < prevWordsInfo.length; i++) {
             final int focusedWordIndex = w.length - n - i;

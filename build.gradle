@@ -6,7 +6,6 @@ android {
     namespace = 'com.android.inputmethod.latin'
     testNamespace = 'com.android.inputmethod.latin.tests'
     compileSdk = 36
-    ndkVersion = '28.2.13676358'
 
     // Required if using classes in android.test.runner
     useLibrary 'android.test.runner'
@@ -64,17 +63,6 @@ android {
 
     lint {
         checkReleaseBuilds = false
-    }
-
-    androidResources {
-        // Do not compress dictionary files to mmap dict data runtime
-        noCompress += 'dict'
-    }
-
-    externalNativeBuild {
-        ndkBuild {
-            path = file('native/jni/Android.mk')
-        }
     }
 }
 

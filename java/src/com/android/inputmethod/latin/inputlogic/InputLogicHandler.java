@@ -41,7 +41,7 @@ class InputLogicHandler implements Handler.Callback {
         @Override
         public boolean handleMessage(final Message msg) { return true; }
         @Override
-        public void getSuggestedWords(final int sessionId, final int sequenceNumber,
+        public void getSuggestedWords(final int inputStyle,
                 final OnGetSuggestedWordsCallback callback) {}
     };
 
@@ -78,15 +78,15 @@ class InputLogicHandler implements Handler.Callback {
         switch (msg.what) {
             case MSG_GET_SUGGESTED_WORDS:
                 mLatinIME.getSuggestedWords(msg.arg1 /* inputStyle */,
-                        msg.arg2 /* sequenceNumber */, (OnGetSuggestedWordsCallback) msg.obj);
+                        (OnGetSuggestedWordsCallback) msg.obj);
                 break;
         }
         return true;
     }
 
-    public void getSuggestedWords(final int inputStyle, final int sequenceNumber,
+    public void getSuggestedWords(final int inputStyle,
             final OnGetSuggestedWordsCallback callback) {
-        mNonUIThreadHandler.obtainMessage(
-                MSG_GET_SUGGESTED_WORDS, inputStyle, sequenceNumber, callback).sendToTarget();
+        mNonUIThreadHandler.obtainMessage(MSG_GET_SUGGESTED_WORDS, inputStyle, 0 /* unused */,
+                callback).sendToTarget();
     }
 }

@@ -95,8 +95,6 @@ public class Keyboard {
 
     @Nonnull
     private final ProximityInfo mProximityInfo;
-    @Nonnull
-    private final KeyboardLayout mKeyboardLayout;
 
     private final boolean mProximityCharsCorrectionEnabled;
 
@@ -122,10 +120,8 @@ public class Keyboard {
 
         mProximityInfo = new ProximityInfo(params.GRID_WIDTH, params.GRID_HEIGHT,
                 mOccupiedWidth, mOccupiedHeight, mMostCommonKeyWidth, mMostCommonKeyHeight,
-                mSortedKeys, params.mTouchPositionCorrection);
+                mSortedKeys);
         mProximityCharsCorrectionEnabled = params.mProximityCharsCorrectionEnabled;
-        mKeyboardLayout = KeyboardLayout.newKeyboardLayout(mSortedKeys, mMostCommonKeyWidth,
-                mMostCommonKeyHeight, mOccupiedWidth, mOccupiedHeight);
     }
 
     protected Keyboard(@Nonnull final Keyboard keyboard) {
@@ -150,29 +146,16 @@ public class Keyboard {
 
         mProximityInfo = keyboard.mProximityInfo;
         mProximityCharsCorrectionEnabled = keyboard.mProximityCharsCorrectionEnabled;
-        mKeyboardLayout = keyboard.mKeyboardLayout;
     }
 
     public boolean hasProximityCharsCorrection(final int code) {
         if (!mProximityCharsCorrectionEnabled) {
             return false;
         }
-        // Note: The native code has the main keyboard layout only at this moment.
-        // TODO: Figure out how to handle proximity characters information of all layouts.
-        final boolean canAssumeNativeHasProximityCharsInfoOfAllKeys = (
+        final boolean isMainAlphabetLayout = (
                 mId.mElementId == KeyboardId.ELEMENT_ALPHABET
                 || mId.mElementId == KeyboardId.ELEMENT_ALPHABET_AUTOMATIC_SHIFTED);
-        return canAssumeNativeHasProximityCharsInfoOfAllKeys || Character.isLetter(code);
-    }
-
-    @Nonnull
-    public ProximityInfo getProximityInfo() {
-        return mProximityInfo;
-    }
-
-    @Nonnull
-    public KeyboardLayout getKeyboardLayout() {
-        return mKeyboardLayout;
+        return isMainAlphabetLayout || Character.isLetter(code);
     }
 
     /**

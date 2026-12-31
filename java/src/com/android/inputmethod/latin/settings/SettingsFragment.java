@@ -17,6 +17,7 @@
 package com.android.inputmethod.latin.settings;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.app.backup.BackupManager;
 import android.content.Context;
 import android.content.Intent;
@@ -24,6 +25,7 @@ import android.content.SharedPreferences;
 import android.content.SharedPreferences.OnSharedPreferenceChangeListener;
 import android.content.pm.PackageManager;
 import android.content.res.Resources;
+import android.net.Uri;
 import android.os.Bundle;
 import android.preference.Preference;
 import android.preference.PreferenceScreen;
@@ -31,6 +33,7 @@ import android.provider.Settings.Secure;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
+import android.widget.Toast;
 
 import com.android.inputmethod.latin.AudioAndHapticFeedbackManager;
 import com.android.inputmethod.latin.R;
@@ -39,6 +42,8 @@ import com.android.inputmethod.latin.userdictionary.UserDictionaryList;
 import com.android.inputmethod.latin.userdictionary.UserDictionarySettings;
 import com.android.inputmethod.latin.utils.ApplicationUtils;
 import com.android.inputmethod.latin.utils.FeedbackUtils;
+import com.android.inputmethod.latin.words.WordSuggestions;
+import com.android.inputmethod.latin.words.WordlistImporter;
 import com.android.inputmethodcommon.InputMethodSettingsFragment;
 
 import java.util.Locale;
@@ -55,6 +60,7 @@ public final class SettingsFragment extends InputMethodSettingsFragment
     private static final int MENU_ABOUT = Menu.FIRST;
     // The second menu item id and order.
     private static final int MENU_HELP_AND_FEEDBACK = Menu.FIRST + 1;
+    private static final int REQUEST_PICK_WORDLIST = 1;
 
     @Override
     public void onCreate(final Bundle icicle) {
@@ -86,6 +92,8 @@ public final class SettingsFragment extends InputMethodSettingsFragment
         }
         setupKeyboardHeight();
         setupPersonalDictionary();
+        setupWordlist();
+        setupClearLearnedWords();
         getPreferenceManager().getSharedPreferences()
                 .registerOnSharedPreferenceChangeListener(this);
     }
@@ -108,6 +116,9 @@ public final class SettingsFragment extends InputMethodSettingsFragment
     public void onSharedPreferenceChanged(final SharedPreferences prefs, final String key) {
         final Context context = getActivity();
         if (context != null) {
+            if (Settings.PREF_KEY_USE_PERSONALIZED_DICTS.equals(key) && !prefs.getBoolean(key, true)) {
+                WordSuggestions.clearLearnedWords(context);
+            }
             new BackupManager(context).dataChanged();
         }
     }
@@ -178,6 +189,86 @@ public final class SettingsFragment extends InputMethodSettingsFragment
         } else {
             pref.setFragment(UserDictionaryList.class.getName());
         }
+    }
+
+    private void setupWordlist() {
+        findPreference(Settings.PREF_WORDLIST).setOnPreferenceClickListener(preference -> {
+            // Word lists have no file type of their own.
+            final Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT)
+                    .addCategory(Intent.CATEGORY_OPENABLE).setType("*/*");
+            startActivityForResult(intent, REQUEST_PICK_WORDLIST);
+            return true;
+        });
+        updateWordlistSummary();
+    }
+
+    /** Shows which languages have a word list. */
+    private void updateWordlistSummary() {
+        WordSuggestions.getWordlists(getActivity(), wordlists -> {
+            if (!isAdded()) {
+                return;
+            }
+            final StringBuilder summary = new StringBuilder();
+            wordlists.forEach((language, wordCount) -> {
+                if (summary.length() > 0) {
+                    summary.append('\n');
+                }
+                summary.append(getString(
+                        R.string.wordlist_summary, language.getDisplayLanguage(), wordCount));
+            });
+            findPreference(Settings.PREF_WORDLIST).setSummary(
+                    summary.length() > 0 ? summary : getString(R.string.wordlist_none));
+        });
+    }
+
+    @Override
+    public void onActivityResult(final int requestCode, final int resultCode, final Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == REQUEST_PICK_WORDLIST && resultCode == Activity.RESULT_OK
+                && data != null && data.getData() != null) {
+            loadWordlist(data.getData());
+        }
+    }
+
+    private void loadWordlist(final Uri uri) {
+        final Context context = getActivity().getApplicationContext();
+        final Preference preference = findPreference(Settings.PREF_WORDLIST);
+        preference.setEnabled(false);
+        preference.setSummary(R.string.wordlist_loading);
+        WordSuggestions.loadWordlist(context,
+                () -> context.getContentResolver().openInputStream(uri), (result, e) -> {
+            if (result != null) {
+                showToast(context, context.getString(R.string.wordlist_loaded,
+                        result.mLocale.getDisplayLanguage(), result.mWordCount));
+            } else if (e instanceof WordlistImporter.InvalidWordlistException) {
+                showToast(context, context.getString(R.string.wordlist_invalid));
+            } else {
+                showToast(context, context.getString(R.string.wordlist_failed));
+            }
+            if (isAdded()) {
+                preference.setEnabled(true);
+                updateWordlistSummary();
+            }
+        });
+    }
+
+    private void setupClearLearnedWords() {
+        findPreference(Settings.PREF_CLEAR_LEARNED_WORDS).setOnPreferenceClickListener(pref -> {
+            final Context context = getActivity();
+            new AlertDialog.Builder(context)
+                    .setMessage(R.string.clear_learned_words_question)
+                    .setPositiveButton(R.string.clear_learned_words_confirm, (dialog, which) -> {
+                        WordSuggestions.clearLearnedWords(context);
+                        WordSuggestions.restoreRemovedWords(context);
+                    })
+                    .setNegativeButton(android.R.string.cancel, null)
+                    .show();
+            return true;
+        });
+    }
+
+    private static void showToast(final Context context, final String text) {
+        Toast.makeText(context, text, Toast.LENGTH_LONG).show();
     }
 
     @Override

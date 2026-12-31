@@ -20,14 +20,12 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.content.res.Configuration;
 import android.content.res.Resources;
-import android.util.Log;
 import android.view.inputmethod.EditorInfo;
 
 import com.android.inputmethod.latin.InputAttributes;
 import com.android.inputmethod.latin.R;
 import com.android.inputmethod.latin.RichInputMethodManager;
 
-import java.util.Arrays;
 import java.util.Locale;
 
 import javax.annotation.Nonnull;
@@ -39,10 +37,6 @@ import javax.annotation.Nonnull;
 // Non-final for testing via mock library.
 public class SettingsValues {
     private static final String TAG = SettingsValues.class.getSimpleName();
-    // "floatMaxValue" and "floatNegativeInfinity" are special marker strings for
-    // Float.NEGATIVE_INFINITE and Float.MAX_VALUE. Currently used for auto-correction settings.
-    private static final String FLOAT_MAX_VALUE_MARKER_STRING = "floatMaxValue";
-    private static final String FLOAT_NEGATIVE_INFINITY_MARKER_STRING = "floatNegativeInfinity";
     public static final float DEFAULT_SIZE_SCALE = 1.0f; // 100%
 
     // From resources:
@@ -71,10 +65,7 @@ public class SettingsValues {
     // Deduced settings
     public final int mKeypressVibrationDuration;
     public final float mKeypressSoundVolume;
-    private final boolean mAutoCorrectEnabled;
-    public final float mAutoCorrectionThreshold;
-    public final float mPlausibilityThreshold;
-    public final boolean mAutoCorrectionEnabledPerUserSettings;
+    public final boolean mShouldLearnWords;
     private final boolean mSuggestionsEnabledPerUserSettings;
 
 
@@ -99,10 +90,6 @@ public class SettingsValues {
         mUsePersonalizedDicts = prefs.getBoolean(Settings.PREF_KEY_USE_PERSONALIZED_DICTS, true);
         mUseDoubleSpacePeriod = prefs.getBoolean(Settings.PREF_KEY_USE_DOUBLE_SPACE_PERIOD, true)
                 && inputAttributes.mIsGeneralTextInput;
-        mAutoCorrectEnabled = prefs.getBoolean(Settings.PREF_AUTO_CORRECTION, true);
-        final String autoCorrectionThresholdRawValue = mAutoCorrectEnabled
-                ? res.getString(R.string.auto_correction_threshold_mode_index_modest)
-                : res.getString(R.string.auto_correction_threshold_mode_index_off);
         mDoubleSpacePeriodTimeout = res.getInteger(R.integer.config_double_space_period_timeout);
         mHasHardwareKeyboard = Settings.readHasHardwareKeyboard(res.getConfiguration());
         mKeyboardHeightScale = Settings.readKeyboardHeight(prefs);
@@ -110,12 +97,9 @@ public class SettingsValues {
         mKeyLongpressTimeout = res.getInteger(R.integer.config_default_longpress_key_timeout);
         mKeypressVibrationDuration = Settings.readDefaultKeypressVibrationDuration(res);
         mKeypressSoundVolume = Settings.readDefaultKeypressSoundVolume(res);
-        mAutoCorrectionThreshold = readAutoCorrectionThreshold(res,
-                autoCorrectionThresholdRawValue);
-        mPlausibilityThreshold = Settings.readPlausibilityThreshold(res);
-        mAutoCorrectionEnabledPerUserSettings = mAutoCorrectEnabled
-                && !mInputAttributes.mInputTypeNoAutoCorrect;
         mSuggestionsEnabledPerUserSettings = prefs.getBoolean(Settings.PREF_SHOW_SUGGESTIONS, true);
+        mShouldLearnWords = mUsePersonalizedDicts && needsToLookupSuggestions()
+                && mInputAttributes.mIsLearningAllowed;
         mDisplayOrientation = res.getConfiguration().orientation;
     }
 
@@ -125,15 +109,11 @@ public class SettingsValues {
 
     public boolean needsToLookupSuggestions() {
         return mInputAttributes.mShouldShowSuggestions
-                && (mAutoCorrectionEnabledPerUserSettings || isSuggestionsEnabledPerUserSettings());
+                && isSuggestionsEnabledPerUserSettings();
     }
 
     public boolean isSuggestionsEnabledPerUserSettings() {
         return mSuggestionsEnabledPerUserSettings;
-    }
-
-    public boolean isPersonalizationEnabled() {
-        return mUsePersonalizedDicts;
     }
 
     public boolean isWordSeparator(final int code) {
@@ -174,37 +154,6 @@ public class SettingsValues {
         return mDisplayOrientation == configuration.orientation;
     }
 
-    private static float readAutoCorrectionThreshold(final Resources res,
-            final String currentAutoCorrectionSetting) {
-        final String[] autoCorrectionThresholdValues = res.getStringArray(
-                R.array.auto_correction_threshold_values);
-        // When autoCorrectionThreshold is greater than 1.0, it's like auto correction is off.
-        final float autoCorrectionThreshold;
-        try {
-            final int arrayIndex = Integer.parseInt(currentAutoCorrectionSetting);
-            if (arrayIndex >= 0 && arrayIndex < autoCorrectionThresholdValues.length) {
-                final String val = autoCorrectionThresholdValues[arrayIndex];
-                if (FLOAT_MAX_VALUE_MARKER_STRING.equals(val)) {
-                    autoCorrectionThreshold = Float.MAX_VALUE;
-                } else if (FLOAT_NEGATIVE_INFINITY_MARKER_STRING.equals(val)) {
-                    autoCorrectionThreshold = Float.NEGATIVE_INFINITY;
-                } else {
-                    autoCorrectionThreshold = Float.parseFloat(val);
-                }
-            } else {
-                autoCorrectionThreshold = Float.MAX_VALUE;
-            }
-        } catch (final NumberFormatException e) {
-            // Whenever the threshold settings are correct, never come here.
-            Log.w(TAG, "Cannot load auto correction threshold setting."
-                    + " currentAutoCorrectionSetting: " + currentAutoCorrectionSetting
-                    + ", autoCorrectionThresholdValues: "
-                    + Arrays.toString(autoCorrectionThresholdValues), e);
-            return Float.MAX_VALUE;
-        }
-        return autoCorrectionThreshold;
-    }
-
     public String dump() {
         final StringBuilder sb = new StringBuilder("Current settings :");
         sb.append("\n   mSpacingAndPunctuations = ");
@@ -237,12 +186,8 @@ public class SettingsValues {
         sb.append("" + mKeypressVibrationDuration);
         sb.append("\n   mKeypressSoundVolume = ");
         sb.append("" + mKeypressSoundVolume);
-        sb.append("\n   mAutoCorrectEnabled = ");
-        sb.append("" + mAutoCorrectEnabled);
-        sb.append("\n   mAutoCorrectionThreshold = ");
-        sb.append("" + mAutoCorrectionThreshold);
-        sb.append("\n   mAutoCorrectionEnabledPerUserSettings = ");
-        sb.append("" + mAutoCorrectionEnabledPerUserSettings);
+        sb.append("\n   mShouldLearnWords = ");
+        sb.append("" + mShouldLearnWords);
         sb.append("\n   mSuggestionsEnabledPerUserSettings = ");
         sb.append("" + mSuggestionsEnabledPerUserSettings);
         sb.append("\n   mDisplayOrientation = ");

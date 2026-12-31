@@ -23,8 +23,6 @@
     <string name="spoken_use_headphones" msgid="2455138206280962514">"連接耳機即可聽取系統朗讀密碼按鍵。"</string>
     <string name="spoken_current_text_is" msgid="1642386857389316456">"目前文字為 %s"</string>
     <string name="spoken_no_text_entered" msgid="3439628354874662101">"未輸入文字"</string>
-    <string name="spoken_auto_correct" msgid="965889269068888859">"按下「<xliff:g id="KEY_NAME">%1$s</xliff:g>」可將「<xliff:g id="ORIGINAL_WORD">%2$s</xliff:g>」修正為「<xliff:g id="CORRECTED_WORD">%3$s</xliff:g>」"</string>
-    <string name="spoken_auto_correct_obscured" msgid="7511607899335382699">"按下「<xliff:g id="KEY_NAME">%1$s</xliff:g>」可執行自動修正"</string>
     <string name="spoken_empty_suggestion" msgid="2286069969311700210">"沒有任何建議"</string>
     <string name="spoken_description_unknown" msgid="1535681682176891657">"未知的字元"</string>
     <string name="spoken_description_shift" msgid="5601265304232040160">"Shift 鍵"</string>
@@ -91,6 +89,4 @@
     <string name="spoken_emoticon_3A_2D_5B_20" msgid="2724383073855048927">"皺眉"</string>
     <string name="spoken_open_more_keys_keyboard" msgid="6360228862663398420">"有可用的替代字元"</string>
     <string name="spoken_close_more_keys_keyboard" msgid="3480477836938343527">"已關閉替代字元"</string>
-    <string name="spoken_open_more_suggestions" msgid="3086481888103568638">"有可用的建議字詞"</string>
-    <string name="spoken_close_more_suggestions" msgid="5065127953274283640">"已關閉其他建議字詞"</string>
 </resources>

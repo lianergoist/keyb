@@ -119,4 +119,7 @@
         <item>tr:AsciiCapable,SupportTouchPositionCorrection,EmojiCapable</item>
         <item>qwerty</item>
     </string-array>
+
+    <!-- Where the user can download word lists -->
+    <string name="wordlists_url">https://codeberg.org/Helium314/aosp-dictionaries/src/branch/main/wordlists</string>
 </resources>

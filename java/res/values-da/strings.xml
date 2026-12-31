@@ -26,7 +26,7 @@
     <string name="popup_on_keypress" msgid="8957173605079893697">"Pop op ved tastetryk"</string>
     <string name="settings_screen_preferences" msgid="2651344303433215540">"Præferencer"</string>
     <string name="settings_screen_appearance" msgid="5433429477750100471">"Udseende og layouts"</string>
-    <string name="settings_screen_correction" msgid="5457740749558200546">"Tekstkorrigering"</string>
+    <string name="settings_screen_correction" msgid="5457740749558200546">"Ordforslag"</string>
     <string name="settings_screen_theme" msgid="6744206826660778092">"Tema"</string>
     <string name="include_other_imes_in_language_switch_list" msgid="2523063290372613355">"Skift inputmetode"</string>
     <string name="include_other_imes_in_language_switch_list_summary" msgid="478140358131075690">"Tasten til sprogskift gælder også for andre inputmetoder"</string>
@@ -38,10 +38,8 @@
     <string name="auto_cap" msgid="525628419128036324">"Skriv automatisk med stort"</string>
     <string name="auto_cap_summary" msgid="1688974089712873396">"Skriv det første ord i hver sætning med stort"</string>
     <string name="edit_personal_dictionary" msgid="7587143150525708396">"Personlig ordbog"</string>
-    <string name="prefs_show_suggestions" msgid="1283142612397683159">"Vis rettelsesforslag"</string>
+    <string name="prefs_show_suggestions" msgid="1283142612397683159">"Vis forslag"</string>
     <string name="prefs_show_suggestions_summary" msgid="9066941288258400606">"Vis ordforslag under indtastning"</string>
-    <string name="auto_correction" msgid="4585482324756913868">"Automatisk rettelse"</string>
-    <string name="auto_correction_summary" msgid="2460455056470633907">"Mellemrumstast og tegnsætning retter automatisk forkerte ord"</string>
     <string name="auto_correction_threshold_mode_off" msgid="3439365513347374953">"Fra"</string>
     <string name="auto_correction_threshold_mode_modest" msgid="2760377181788020652">"Moderat"</string>
     <string name="auto_correction_threshold_mode_aggressive" msgid="1318808016356749967">"Middel"</string>
@@ -129,4 +127,17 @@
     <string name="keyboard_theme_system">"Samme som systemet"</string>
     <string name="keyboard_theme_light">"Lyst"</string>
     <string name="keyboard_theme_dark">"Mørkt"</string>
+    <string name="download_wordlists">Hent ordlister</string>
+    <string name="wordlist">Ordliste</string>
+    <string name="wordlist_none">Ingen, tryk for at indlæse en .combined-fil</string>
+    <string name="wordlist_summary">%1$s, %2$,d ord</string>
+    <string name="wordlist_loading">Indlæser ordliste…</string>
+    <string name="wordlist_loaded">%1$s: indlæste %2$,d ord</string>
+    <string name="wordlist_invalid">Dette er ikke en gyldig .combined-ordliste</string>
+    <string name="wordlist_failed">Ordlisten kunne ikke indlæses</string>
+    <string name="clear_learned_words">Glem lærte ord</string>
+    <string name="clear_learned_words_question">Slet alle ord og ordpar, der er lært af det, du har skrevet? Ord, du har fjernet fra forslagene, bliver foreslået igen.</string>
+    <string name="clear_learned_words_confirm">Slet</string>
+    <string name="remove_suggestion_question">Fjern »%s« fra forslag?</string>
+    <string name="remove_suggestion">Fjern</string>
 </resources>

@@ -24,36 +24,9 @@ import com.android.inputmethod.latin.common.Constants;
 
 @LargeTest
 public class InputLogicTestsLanguageWithoutSpaces extends InputTestsBase {
-    public void testAutoCorrectForLanguageWithoutSpaces() {
-        final String STRING_TO_TYPE = "tgis is";
-        final String EXPECTED_RESULT = "thisis";
-        changeKeyboardLocaleAndDictLocale("th", "en_US");
-        type(STRING_TO_TYPE);
-        assertEquals("simple auto-correct for language without spaces", EXPECTED_RESULT,
-                mEditText.getText().toString());
-    }
-
-    public void testRevertAutoCorrectForLanguageWithoutSpaces() {
-        final String STRING_TO_TYPE = "tgis ";
-        final String EXPECTED_INTERMEDIATE_RESULT = "this";
-        final String EXPECTED_FINAL_RESULT = "tgis";
-        changeKeyboardLocaleAndDictLocale("th", "en_US");
-        type(STRING_TO_TYPE);
-        assertEquals("simple auto-correct for language without spaces",
-                EXPECTED_INTERMEDIATE_RESULT, mEditText.getText().toString());
-        type(Constants.CODE_DELETE);
-        assertEquals("simple auto-correct for language without spaces",
-                EXPECTED_FINAL_RESULT, mEditText.getText().toString());
-        // Check we are back to composing the word
-        assertEquals("don't resume suggestion on backspace", 0,
-                BaseInputConnection.getComposingSpanStart(mEditText.getText()));
-        assertEquals("don't resume suggestion on backspace", 4,
-                BaseInputConnection.getComposingSpanEnd(mEditText.getText()));
-    }
-
     public void testDontResumeSuggestionOnBackspace() {
         final String WORD_TO_TYPE = "and this ";
-        changeKeyboardLocaleAndDictLocale("th", "en_US");
+        changeLanguage("th");
         type(WORD_TO_TYPE);
         assertEquals("don't resume suggestion on backspace", -1,
                 BaseInputConnection.getComposingSpanStart(mEditText.getText()));
@@ -71,7 +44,7 @@ public class InputLogicTestsLanguageWithoutSpaces extends InputTestsBase {
         final String WORD_TO_TYPE = "abcdefgh ";
         final int typedLength = WORD_TO_TYPE.length() - 1; // -1 because space gets eaten
         final int CURSOR_POS = 4;
-        changeKeyboardLocaleAndDictLocale("th", "en_US");
+        changeLanguage("th");
         type(WORD_TO_TYPE);
         mLatinIME.onUpdateSelection(0, 0, typedLength, typedLength, -1, -1);
         mInputConnection.setSelection(CURSOR_POS, CURSOR_POS);
@@ -94,7 +67,7 @@ public class InputLogicTestsLanguageWithoutSpaces extends InputTestsBase {
         final String WORD_TO_TYPE = "abcdefgh";
         final int typedLength = WORD_TO_TYPE.length();
         final int CURSOR_POS = 4;
-        changeKeyboardLocaleAndDictLocale("th", "en_US");
+        changeLanguage("th");
         type(WORD_TO_TYPE);
         mLatinIME.onUpdateSelection(0, 0, typedLength, typedLength, 0, typedLength);
         sleep(DELAY_TO_WAIT_FOR_PREDICTIONS_MILLIS);
@@ -120,7 +93,7 @@ public class InputLogicTestsLanguageWithoutSpaces extends InputTestsBase {
 
     public void testPredictions() {
         final String WORD_TO_TYPE = "Barack ";
-        changeKeyboardLocaleAndDictLocale("th", "en_US");
+        changeLanguage("th");
         type(WORD_TO_TYPE);
         sleep(DELAY_TO_WAIT_FOR_PREDICTIONS_MILLIS);
         runMessages();

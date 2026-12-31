@@ -37,7 +37,7 @@
     <!-- Settings screen title for appearance & layouts preferences [CHAR LIMIT=33] -->
     <string name="settings_screen_appearance">Appearance &amp; Layouts</string>
     <!-- Settings screen title for text correction options [CHAR_LIMIT=33] -->
-    <string name="settings_screen_correction">Text correction</string>
+    <string name="settings_screen_correction">Word suggestions</string>
     <!-- Settings screen title for keyboard theme settings [CHAR LIMIT=33] -->
     <string name="settings_screen_theme">Theme</string>
 
@@ -71,16 +71,12 @@
     <string name="edit_personal_dictionary">Personal dictionary</string>
 
     <!-- Option to enable showing suggestions -->
-    <string name="prefs_show_suggestions">Show correction suggestions</string>
+    <string name="prefs_show_suggestions">Show suggestions</string>
     <!-- Description for show suggestions -->
     <string name="prefs_show_suggestions_summary">Display suggested words while typing</string>
 
 
     <!-- Option to decide the auto correction threshold score -->
-    <!-- Option to enable auto correction [CHAR LIMIT=20]-->
-    <string name="auto_correction">Auto-correction</string>
-    <!-- Description for auto correction [CHAR LIMIT=65 (two lines) or 30 (fits on one line, preferable)] -->
-    <string name="auto_correction_summary">Spacebar and punctuation automatically correct mistyped words</string>
     <!-- Option to disable auto correction. [CHAR LIMIT=20] -->
     <string name="auto_correction_threshold_mode_off">Off</string>
     <!-- Option to suggest auto correction suggestions modestly. Auto-corrects only to a word which has small edit distance from typed word. [CHAR LIMIT=20] -->
@@ -382,4 +378,31 @@ mobile devices. [CHAR LIMIT=25] -->
          This resource is copied from packages/apps/Settings/res/values/strings.xml -->
     <!-- This resource is corresponding to msgid="5433275485499039199" -->
     <string name="user_dict_fast_scroll_alphabet">\u0020ABCDEFGHIJKLMNOPQRSTUVWXYZ</string>
+
+    <!-- Preference that opens a web page with word lists -->
+    <string name="download_wordlists">Download word lists</string>
+    <!-- Preference that opens a word list from a file -->
+    <string name="wordlist">Word list</string>
+    <!-- Summary when there is no word list -->
+    <string name="wordlist_none">None, tap to load a .combined file</string>
+    <!-- A loaded word list. Example: "Danish, 123,456 words" -->
+    <string name="wordlist_summary">%1$s, %2$,d words</string>
+    <!-- Shown while a word list is being loaded -->
+    <string name="wordlist_loading">Loading word list…</string>
+    <!-- Shown when a word list has been loaded. Example: "Danish: loaded 123,456 words" -->
+    <string name="wordlist_loaded">%1$s: loaded %2$,d words</string>
+    <!-- Error when the file is something else -->
+    <string name="wordlist_invalid">This is not a valid .combined word list</string>
+    <!-- Error when the file cannot be read -->
+    <string name="wordlist_failed">The word list could not be loaded</string>
+    <!-- Preference that deletes the learned words -->
+    <string name="clear_learned_words">Clear learned words</string>
+    <!-- Asks before deleting the learned words -->
+    <string name="clear_learned_words_question">Delete all words and word pairs learned from your typing? Words you removed from the suggestions will be suggested again.</string>
+    <!-- Button that deletes the learned words -->
+    <string name="clear_learned_words_confirm">Delete</string>
+    <!-- Asks before removing a word from the suggestions -->
+    <string name="remove_suggestion_question">Remove “%s” from suggestions?</string>
+    <!-- Button that removes a word from the suggestions -->
+    <string name="remove_suggestion">Remove</string>
 </resources>

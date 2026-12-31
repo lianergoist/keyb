@@ -96,7 +96,8 @@ public final class SubtypeLocaleUtils {
     private static void initLocked(final Context context) {
         final Resources res = context.getResources();
         sResources = res;
-        final String resourcePackageName = DictionaryInfoUtils.getResourcePackageName(res);
+        // This is the application id, which differs from the Java package of the R class.
+        final String resourcePackageName = res.getResourcePackageName(R.string.english_ime_name);
 
         final String[] predefinedLayoutSet = res.getStringArray(R.array.predefined_layouts);
         final String[] layoutDisplayNames = res.getStringArray(

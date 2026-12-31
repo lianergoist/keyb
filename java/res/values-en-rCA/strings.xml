@@ -40,8 +40,6 @@
     <string name="edit_personal_dictionary" msgid="7587143150525708396">"Personal dictionary"</string>
     <string name="prefs_show_suggestions" msgid="1283142612397683159">"Show correction suggestions"</string>
     <string name="prefs_show_suggestions_summary" msgid="9066941288258400606">"Display suggested words while typing"</string>
-    <string name="auto_correction" msgid="4585482324756913868">"Auto-correction"</string>
-    <string name="auto_correction_summary" msgid="2460455056470633907">"Correct mistyped words automatically with spacebar and punctuation"</string>
     <string name="auto_correction_threshold_mode_off" msgid="3439365513347374953">"Off"</string>
     <string name="auto_correction_threshold_mode_modest" msgid="2760377181788020652">"Modest"</string>
     <string name="auto_correction_threshold_mode_aggressive" msgid="1318808016356749967">"Aggressive"</string>

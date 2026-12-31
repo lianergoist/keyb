@@ -17,67 +17,50 @@
 package com.android.inputmethod.latin.suggestions;
 
 import android.content.Context;
-import android.content.res.Resources;
 import android.content.res.TypedArray;
-import android.graphics.Color;
 import android.graphics.drawable.Drawable;
 import androidx.core.view.ViewCompat;
 import android.util.AttributeSet;
-import android.util.TypedValue;
-import android.view.GestureDetector;
 import android.view.LayoutInflater;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.View.OnClickListener;
 import android.view.View.OnLongClickListener;
 import android.view.ViewGroup;
-import android.view.ViewParent;
 import android.view.accessibility.AccessibilityEvent;
 import android.widget.ImageButton;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
-import com.android.inputmethod.accessibility.AccessibilityUtils;
 import com.android.inputmethod.keyboard.Keyboard;
-import com.android.inputmethod.keyboard.MainKeyboardView;
-import com.android.inputmethod.keyboard.MoreKeysPanel;
 import com.android.inputmethod.latin.AudioAndHapticFeedbackManager;
 import com.android.inputmethod.latin.R;
 import com.android.inputmethod.latin.SuggestedWords;
 import com.android.inputmethod.latin.SuggestedWords.SuggestedWordInfo;
 import com.android.inputmethod.latin.common.Constants;
-import com.android.inputmethod.latin.define.DebugFlags;
 import com.android.inputmethod.latin.settings.Settings;
 import com.android.inputmethod.latin.settings.SettingsValues;
-import com.android.inputmethod.latin.suggestions.MoreSuggestionsView.MoreSuggestionsListener;
 
 import java.util.ArrayList;
+
+import javax.annotation.Nullable;
 
 public final class SuggestionStripView extends RelativeLayout implements OnClickListener,
         OnLongClickListener {
     public interface Listener {
         public void pickSuggestionManually(SuggestedWordInfo word);
+        public void onLongPressSuggestion(SuggestedWordInfo word);
         public void onCodeInput(int primaryCode, int x, int y, boolean isKeyRepeat);
     }
 
-    static final boolean DBG = DebugFlags.DEBUG_ENABLED;
-    private static final float DEBUG_INFO_TEXT_SIZE_IN_DIP = 6.0f;
-
     private final ViewGroup mSuggestionsStrip;
     private final ImageButton mVoiceKey;
-    MainKeyboardView mMainKeyboardView;
-
-    private final View mMoreSuggestionsContainer;
-    private final MoreSuggestionsView mMoreSuggestionsView;
-    private final MoreSuggestions.Builder mMoreSuggestionsBuilder;
 
     private final ArrayList<TextView> mWordViews = new ArrayList<>();
-    private final ArrayList<TextView> mDebugInfoViews = new ArrayList<>();
     private final ArrayList<View> mDividerViews = new ArrayList<>();
 
     Listener mListener;
     private SuggestedWords mSuggestedWords = SuggestedWords.getEmptyInstance();
-    private int mStartIndexOfMoreSuggestions;
 
     private final SuggestionStripLayoutHelper mLayoutHelper;
 
@@ -108,25 +91,10 @@ public final class SuggestionStripView extends RelativeLayout implements OnClick
             mWordViews.add(word);
             final View divider = inflater.inflate(R.layout.suggestion_divider, null);
             mDividerViews.add(divider);
-            final TextView info = new TextView(context, null, R.attr.suggestionWordStyle);
-            info.setTextColor(Color.WHITE);
-            info.setTextSize(TypedValue.COMPLEX_UNIT_DIP, DEBUG_INFO_TEXT_SIZE_IN_DIP);
-            mDebugInfoViews.add(info);
         }
 
         mLayoutHelper = new SuggestionStripLayoutHelper(
-                context, attrs, defStyle, mWordViews, mDividerViews, mDebugInfoViews);
-
-        mMoreSuggestionsContainer = inflater.inflate(R.layout.more_suggestions, null);
-        mMoreSuggestionsView = (MoreSuggestionsView)mMoreSuggestionsContainer
-                .findViewById(R.id.more_suggestions_view);
-        mMoreSuggestionsBuilder = new MoreSuggestions.Builder(context, mMoreSuggestionsView);
-
-        final Resources res = context.getResources();
-        mMoreSuggestionsModalTolerance = res.getDimensionPixelOffset(
-                R.dimen.config_more_suggestions_modal_tolerance);
-        mMoreSuggestionsSlidingDetector = new GestureDetector(
-                context, mMoreSuggestionsSlidingListener);
+                context, attrs, defStyle, mWordViews, mDividerViews);
 
         final TypedArray keyboardAttr = context.obtainStyledAttributes(attrs,
                 R.styleable.Keyboard, defStyle, R.style.SuggestionStripView);
@@ -140,9 +108,8 @@ public final class SuggestionStripView extends RelativeLayout implements OnClick
      * A connection back to the input method.
      * @param listener
      */
-    public void setListener(final Listener listener, final View inputView) {
+    public void setListener(final Listener listener) {
         mListener = listener;
-        mMainKeyboardView = (MainKeyboardView)inputView.findViewById(R.id.keyboard_view);
     }
 
     public void updateVisibility(final boolean shouldBeVisible, final boolean isFullscreenMode) {
@@ -159,165 +126,24 @@ public final class SuggestionStripView extends RelativeLayout implements OnClick
         ViewCompat.setLayoutDirection(this, layoutDirection);
         ViewCompat.setLayoutDirection(mSuggestionsStrip, layoutDirection);
         mSuggestedWords = suggestedWords;
-        mStartIndexOfMoreSuggestions = mLayoutHelper.layoutAndReturnStartIndexOfMoreSuggestions(
-                getContext(), mSuggestedWords, mSuggestionsStrip, this);
-    }
-
-    public void setMoreSuggestionsHeight(final int remainingHeight) {
-        mLayoutHelper.setMoreSuggestionsHeight(remainingHeight);
+        mLayoutHelper.layout(getContext(), mSuggestedWords, mSuggestionsStrip);
     }
 
     public void clear() {
         mSuggestionsStrip.removeAllViews();
-        removeAllDebugInfoViews();
-        dismissMoreSuggestionsPanel();
-    }
-
-    private void removeAllDebugInfoViews() {
-        // The debug info views may be placed as children views of this {@link SuggestionStripView}.
-        for (final View debugInfoView : mDebugInfoViews) {
-            final ViewParent parent = debugInfoView.getParent();
-            if (parent instanceof ViewGroup) {
-                ((ViewGroup)parent).removeView(debugInfoView);
-            }
-        }
-    }
-
-    private final MoreSuggestionsListener mMoreSuggestionsListener = new MoreSuggestionsListener() {
-        @Override
-        public void onSuggestionSelected(final SuggestedWordInfo wordInfo) {
-            mListener.pickSuggestionManually(wordInfo);
-            dismissMoreSuggestionsPanel();
-        }
-
-        @Override
-        public void onCancelInput() {
-            dismissMoreSuggestionsPanel();
-        }
-    };
-
-    private final MoreKeysPanel.Controller mMoreSuggestionsController =
-            new MoreKeysPanel.Controller() {
-        @Override
-        public void onDismissMoreKeysPanel() {
-            mMainKeyboardView.onDismissMoreKeysPanel();
-        }
-
-        @Override
-        public void onShowMoreKeysPanel(final MoreKeysPanel panel) {
-            mMainKeyboardView.onShowMoreKeysPanel(panel);
-        }
-
-        @Override
-        public void onCancelMoreKeysPanel() {
-            dismissMoreSuggestionsPanel();
-        }
-    };
-
-    public boolean isShowingMoreSuggestionPanel() {
-        return mMoreSuggestionsView.isShowingInParent();
-    }
-
-    public void dismissMoreSuggestionsPanel() {
-        mMoreSuggestionsView.dismissMoreKeysPanel();
     }
 
     @Override
     public boolean onLongClick(final View view) {
+        final SuggestedWordInfo wordInfo = getSuggestionShownIn(view);
+        if (wordInfo == null || !(wordInfo.isKindOf(SuggestedWordInfo.KIND_COMPLETION)
+                || wordInfo.isKindOf(SuggestedWordInfo.KIND_PREDICTION))) {
+            return false;
+        }
         AudioAndHapticFeedbackManager.getInstance().performHapticAndAudioFeedback(
                 Constants.NOT_A_CODE, this);
-        return showMoreSuggestions();
-    }
-
-    boolean showMoreSuggestions() {
-        final Keyboard parentKeyboard = mMainKeyboardView.getKeyboard();
-        if (parentKeyboard == null) {
-            return false;
-        }
-        final SuggestionStripLayoutHelper layoutHelper = mLayoutHelper;
-        if (mSuggestedWords.size() <= mStartIndexOfMoreSuggestions) {
-            return false;
-        }
-        final int stripWidth = getWidth();
-        final View container = mMoreSuggestionsContainer;
-        final int maxWidth = stripWidth - container.getPaddingLeft() - container.getPaddingRight();
-        final MoreSuggestions.Builder builder = mMoreSuggestionsBuilder;
-        builder.layout(mSuggestedWords, mStartIndexOfMoreSuggestions, maxWidth,
-                (int)(maxWidth * layoutHelper.mMinMoreSuggestionsWidth),
-                layoutHelper.getMaxMoreSuggestionsRow(), parentKeyboard);
-        mMoreSuggestionsView.setKeyboard(builder.build());
-        container.measure(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-
-        final MoreKeysPanel moreKeysPanel = mMoreSuggestionsView;
-        final int pointX = stripWidth / 2;
-        final int pointY = -layoutHelper.mMoreSuggestionsBottomGap;
-        moreKeysPanel.showMoreKeysPanel(this, mMoreSuggestionsController, pointX, pointY,
-                mMoreSuggestionsListener);
-        mOriginX = mLastX;
-        mOriginY = mLastY;
-        for (int i = 0; i < mStartIndexOfMoreSuggestions; i++) {
-            mWordViews.get(i).setPressed(false);
-        }
+        mListener.onLongPressSuggestion(wordInfo);
         return true;
-    }
-
-    // Working variables for {@link onInterceptTouchEvent(MotionEvent)} and
-    // {@link onTouchEvent(MotionEvent)}.
-    private int mLastX;
-    private int mLastY;
-    private int mOriginX;
-    private int mOriginY;
-    private final int mMoreSuggestionsModalTolerance;
-    private boolean mNeedsToTransformTouchEventToHoverEvent;
-    private boolean mIsDispatchingHoverEventToMoreSuggestions;
-    private final GestureDetector mMoreSuggestionsSlidingDetector;
-    private final GestureDetector.OnGestureListener mMoreSuggestionsSlidingListener =
-            new GestureDetector.SimpleOnGestureListener() {
-        @Override
-        public boolean onScroll(MotionEvent down, MotionEvent me, float deltaX, float deltaY) {
-            if (down == null) {
-                return false;
-            }
-            final float dy = me.getY() - down.getY();
-            if (deltaY > 0 && dy < 0) {
-                return showMoreSuggestions();
-            }
-            return false;
-        }
-    };
-
-    @Override
-    public boolean onInterceptTouchEvent(final MotionEvent me) {
-        // Detecting sliding up finger to show {@link MoreSuggestionsView}.
-        if (!mMoreSuggestionsView.isShowingInParent()) {
-            mLastX = (int)me.getX();
-            mLastY = (int)me.getY();
-            return mMoreSuggestionsSlidingDetector.onTouchEvent(me);
-        }
-        if (mMoreSuggestionsView.isInModalMode()) {
-            return false;
-        }
-
-        final int action = me.getAction();
-        final int index = me.getActionIndex();
-        final int x = (int)me.getX(index);
-        final int y = (int)me.getY(index);
-        if (Math.abs(x - mOriginX) >= mMoreSuggestionsModalTolerance
-                || mOriginY - y >= mMoreSuggestionsModalTolerance) {
-            // Decided to be in the sliding suggestion mode only when the touch point has been moved
-            // upward. Further {@link MotionEvent}s will be delivered to
-            // {@link #onTouchEvent(MotionEvent)}.
-            mNeedsToTransformTouchEventToHoverEvent =
-                    AccessibilityUtils.getInstance().isTouchExplorationEnabled();
-            mIsDispatchingHoverEventToMoreSuggestions = false;
-            return true;
-        }
-
-        if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_POINTER_UP) {
-            // Decided to be in the modal input mode.
-            mMoreSuggestionsView.setModalMode();
-        }
-        return false;
     }
 
     @Override
@@ -328,49 +154,7 @@ public final class SuggestionStripView extends RelativeLayout implements OnClick
 
     @Override
     public boolean onTouchEvent(final MotionEvent me) {
-        if (!mMoreSuggestionsView.isShowingInParent()) {
-            // Ignore any touch event while more suggestions panel hasn't been shown.
-            // Detecting sliding up is done at {@link #onInterceptTouchEvent}.
-            return true;
-        }
-        // In the sliding input mode. {@link MotionEvent} should be forwarded to
-        // {@link MoreSuggestionsView}.
-        final int index = me.getActionIndex();
-        final int x = mMoreSuggestionsView.translateX((int)me.getX(index));
-        final int y = mMoreSuggestionsView.translateY((int)me.getY(index));
-        me.setLocation(x, y);
-        if (!mNeedsToTransformTouchEventToHoverEvent) {
-            mMoreSuggestionsView.onTouchEvent(me);
-            return true;
-        }
-        // In sliding suggestion mode with accessibility mode on, a touch event should be
-        // transformed to a hover event.
-        final int width = mMoreSuggestionsView.getWidth();
-        final int height = mMoreSuggestionsView.getHeight();
-        final boolean onMoreSuggestions = (x >= 0 && x < width && y >= 0 && y < height);
-        if (!onMoreSuggestions && !mIsDispatchingHoverEventToMoreSuggestions) {
-            // Just drop this touch event because dispatching hover event isn't started yet and
-            // the touch event isn't on {@link MoreSuggestionsView}.
-            return true;
-        }
-        final int hoverAction;
-        if (onMoreSuggestions && !mIsDispatchingHoverEventToMoreSuggestions) {
-            // Transform this touch event to a hover enter event and start dispatching a hover
-            // event to {@link MoreSuggestionsView}.
-            mIsDispatchingHoverEventToMoreSuggestions = true;
-            hoverAction = MotionEvent.ACTION_HOVER_ENTER;
-        } else if (me.getActionMasked() == MotionEvent.ACTION_UP) {
-            // Transform this touch event to a hover exit event and stop dispatching a hover event
-            // after this.
-            mIsDispatchingHoverEventToMoreSuggestions = false;
-            mNeedsToTransformTouchEventToHoverEvent = false;
-            hoverAction = MotionEvent.ACTION_HOVER_EXIT;
-        } else {
-            // Transform this touch event to a hover move event.
-            hoverAction = MotionEvent.ACTION_HOVER_MOVE;
-        }
-        me.setAction(hoverAction);
-        mMoreSuggestionsView.onHoverEvent(me);
+        // Touches beside the suggestions must not reach the app behind the keyboard.
         return true;
     }
 
@@ -385,23 +169,21 @@ public final class SuggestionStripView extends RelativeLayout implements OnClick
             return;
         }
 
-        final Object tag = view.getTag();
-        // {@link Integer} tag is set at
-        // {@link SuggestionStripLayoutHelper#setupWordViewsTextAndColor(SuggestedWords,int)} and
-        // {@link SuggestionStripLayoutHelper#layoutPunctuationSuggestions(SuggestedWords,ViewGroup}
-        if (tag instanceof Integer) {
-            final int index = (Integer) tag;
-            if (index >= mSuggestedWords.size()) {
-                return;
-            }
-            final SuggestedWordInfo wordInfo = mSuggestedWords.getInfo(index);
+        final SuggestedWordInfo wordInfo = getSuggestionShownIn(view);
+        if (wordInfo != null) {
             mListener.pickSuggestionManually(wordInfo);
         }
     }
 
-    @Override
-    protected void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        dismissMoreSuggestionsPanel();
+    @Nullable
+    private SuggestedWordInfo getSuggestionShownIn(final View wordView) {
+        // {@link Integer} tag is set at
+        // {@link SuggestionStripLayoutHelper#setupWordViews(SuggestedWords,int)} and
+        // {@link SuggestionStripLayoutHelper#layoutPunctuations(PunctuationSuggestions,ViewGroup)}
+        final Object tag = wordView.getTag();
+        if (!(tag instanceof Integer) || (Integer)tag >= mSuggestedWords.size()) {
+            return null;
+        }
+        return mSuggestedWords.getInfo((Integer)tag);
     }
 }

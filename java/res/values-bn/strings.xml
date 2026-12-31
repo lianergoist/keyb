@@ -40,8 +40,6 @@
     <string name="edit_personal_dictionary" msgid="7587143150525708396">"ব্যক্তিগত অভিধান"</string>
     <string name="prefs_show_suggestions" msgid="1283142612397683159">"সংশোধনের পরামর্শগুলি দেখান"</string>
     <string name="prefs_show_suggestions_summary" msgid="9066941288258400606">"লেখার সময় প্রস্তাবিত শব্দের প্রদর্শন"</string>
-    <string name="auto_correction" msgid="4585482324756913868">"স্বত:সংশোধন"</string>
-    <string name="auto_correction_summary" msgid="2460455056470633907">"স্পেসবার ও যতিচিহ্ন ভুলভাবে টাইপ করা শব্দ অটোমেটিক সংশোধন করে"</string>
     <string name="auto_correction_threshold_mode_off" msgid="3439365513347374953">"বন্ধ করুন"</string>
     <string name="auto_correction_threshold_mode_modest" msgid="2760377181788020652">"মাঝারি"</string>
     <string name="auto_correction_threshold_mode_aggressive" msgid="1318808016356749967">"আক্রমণাত্মক"</string>

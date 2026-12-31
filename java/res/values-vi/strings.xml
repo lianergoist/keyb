@@ -40,8 +40,6 @@
     <string name="edit_personal_dictionary" msgid="7587143150525708396">"Từ điển cá nhân"</string>
     <string name="prefs_show_suggestions" msgid="1283142612397683159">"Hiển thị gợi ý sửa"</string>
     <string name="prefs_show_suggestions_summary" msgid="9066941288258400606">"Hiển thị từ được đề xuất khi nhập"</string>
-    <string name="auto_correction" msgid="4585482324756913868">"Tự động sửa"</string>
-    <string name="auto_correction_summary" msgid="2460455056470633907">"Phím cách và dấu câu tự động sửa từ nhập sai"</string>
     <string name="auto_correction_threshold_mode_off" msgid="3439365513347374953">"Tắt"</string>
     <string name="auto_correction_threshold_mode_modest" msgid="2760377181788020652">"Đơn giản"</string>
     <string name="auto_correction_threshold_mode_aggressive" msgid="1318808016356749967">"Linh hoạt"</string>

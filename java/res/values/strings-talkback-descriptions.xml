@@ -26,10 +26,6 @@
     <!-- Spoken description when there is no text entered -->
     <string name="spoken_no_text_entered">No text entered</string>
 
-    <!-- Spoken description to let the user know what auto-correction will be performed when a key is pressed. An auto-correction replaces a single word with one or more words. -->
-    <string name="spoken_auto_correct"><xliff:g id="KEY_NAME" example="Space">%1$s</xliff:g> corrects <xliff:g id="ORIGINAL_WORD">%2$s</xliff:g> to <xliff:g id="CORRECTED_WORD">%3$s</xliff:g></string>
-    <!-- Spoken description used during obscured (e.g. password) entry to let the user know that auto-correction will be performed when a key is pressed. -->
-    <string name="spoken_auto_correct_obscured"><xliff:g id="KEY_NAME" example="Space">%1$s</xliff:g> performs auto-correction</string>
 
     <!-- Spoken description of a suggestion when nothing is specified and the field is blank. -->
     <string name="spoken_empty_suggestion">No suggestion</string>
@@ -172,8 +168,4 @@
     <!-- Spoken descriptions when closing a more keys keyboard that has alternative characters. -->
     <string name="spoken_close_more_keys_keyboard">Alternative characters are dismissed</string>
 
-    <!-- Spoken descriptions when opening a more suggestions panel that has alternative suggested words. -->
-    <string name="spoken_open_more_suggestions">Alternative suggestions are available</string>
-    <!-- Spoken descriptions when closing a more suggestions panel that has alternative suggested words. -->
-    <string name="spoken_close_more_suggestions">Alternative suggestions are dismissed</string>
 </resources>

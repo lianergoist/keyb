@@ -23,8 +23,6 @@
     <string name="spoken_use_headphones" msgid="2455138206280962514">"パスワードのキーが音声出力されるのでヘッドセットを接続してください。"</string>
     <string name="spoken_current_text_is" msgid="1642386857389316456">"現在のテキスト: %s"</string>
     <string name="spoken_no_text_entered" msgid="3439628354874662101">"テキストが入力されていません"</string>
-    <string name="spoken_auto_correct" msgid="965889269068888859">"<xliff:g id="KEY_NAME">%1$s</xliff:g>は<xliff:g id="ORIGINAL_WORD">%2$s</xliff:g>を<xliff:g id="CORRECTED_WORD">%3$s</xliff:g>に修正します"</string>
-    <string name="spoken_auto_correct_obscured" msgid="7511607899335382699">"<xliff:g id="KEY_NAME">%1$s</xliff:g>で自動修正が実行されます"</string>
     <string name="spoken_empty_suggestion" msgid="2286069969311700210">"候補はありません"</string>
     <string name="spoken_description_unknown" msgid="1535681682176891657">"不明な文字"</string>
     <string name="spoken_description_shift" msgid="5601265304232040160">"Shift"</string>
@@ -91,6 +89,4 @@
     <string name="spoken_emoticon_3A_2D_5B_20" msgid="2724383073855048927">"しかめっ面の顔"</string>
     <string name="spoken_open_more_keys_keyboard" msgid="6360228862663398420">"代替文字が利用可能です"</string>
     <string name="spoken_close_more_keys_keyboard" msgid="3480477836938343527">"代替文字が消去されます"</string>
-    <string name="spoken_open_more_suggestions" msgid="3086481888103568638">"代替候補が利用可能です"</string>
-    <string name="spoken_close_more_suggestions" msgid="5065127953274283640">"代替候補が消去されます"</string>
 </resources>
