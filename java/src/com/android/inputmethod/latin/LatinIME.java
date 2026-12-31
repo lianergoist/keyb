@@ -1273,7 +1273,7 @@ public class LatinIME extends InputMethodService implements KeyboardActionListen
         }
 
         // The strip is always there for the sake of its keys, but has no words for passwords.
-        mSuggestionStripView.updateKeys();
+        mSuggestionStripView.updateKeys(shouldShowLanguageSwitchKey());
         if (currentSettingsValues.mInputAttributes.mIsPasswordField) {
             mSuggestionStripView.clear();
             return;

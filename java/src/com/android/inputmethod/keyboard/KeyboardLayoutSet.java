@@ -117,7 +117,6 @@ public final class KeyboardLayoutSet {
         boolean mIsPasswordField;
         boolean mVoiceInputKeyEnabled;
         boolean mNoSettingsKey;
-        boolean mLanguageSwitchKeyEnabled;
         boolean mNumberRowEnabled;
         RichInputMethodSubtype mSubtype;
         int mKeyboardWidth;
@@ -296,11 +295,6 @@ public final class KeyboardLayoutSet {
 
         public Builder setVoiceInputKeyEnabled(final boolean enabled) {
             mParams.mVoiceInputKeyEnabled = enabled;
-            return this;
-        }
-
-        public Builder setLanguageSwitchKeyEnabled(final boolean enabled) {
-            mParams.mLanguageSwitchKeyEnabled = enabled;
             return this;
         }
 
