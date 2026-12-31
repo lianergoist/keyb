@@ -24,14 +24,12 @@ import javax.annotation.Nonnull;
 public class ComposedData {
     @Nonnull
     public final InputPointers mInputPointers;
-    public final boolean mIsBatchMode;
     @Nonnull
     public final String mTypedWord;
 
-    public ComposedData(@Nonnull final InputPointers inputPointers, final boolean isBatchMode,
+    public ComposedData(@Nonnull final InputPointers inputPointers,
             @Nonnull final String typedWord) {
         mInputPointers = inputPointers;
-        mIsBatchMode = isBatchMode;
         mTypedWord = typedWord;
     }
 

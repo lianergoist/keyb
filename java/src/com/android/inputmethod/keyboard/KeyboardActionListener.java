@@ -17,7 +17,6 @@
 package com.android.inputmethod.keyboard;
 
 import com.android.inputmethod.latin.common.Constants;
-import com.android.inputmethod.latin.common.InputPointers;
 
 public interface KeyboardActionListener {
     /**
@@ -66,26 +65,6 @@ public interface KeyboardActionListener {
     public void onTextInput(String text);
 
     /**
-     * Called when user started batch input.
-     */
-    public void onStartBatchInput();
-
-    /**
-     * Sends the ongoing batch input points data.
-     * @param batchPointers the batch input points representing the user input
-     */
-    public void onUpdateBatchInput(InputPointers batchPointers);
-
-    /**
-     * Sends the final batch input points data.
-     *
-     * @param batchPointers the batch input points representing the user input
-     */
-    public void onEndBatchInput(InputPointers batchPointers);
-
-    public void onCancelBatchInput();
-
-    /**
      * Called when user released a finger outside any key.
      */
     public void onCancelInput();
@@ -112,14 +91,6 @@ public interface KeyboardActionListener {
         public void onCodeInput(int primaryCode, int x, int y, boolean isKeyRepeat) {}
         @Override
         public void onTextInput(String text) {}
-        @Override
-        public void onStartBatchInput() {}
-        @Override
-        public void onUpdateBatchInput(InputPointers batchPointers) {}
-        @Override
-        public void onEndBatchInput(InputPointers batchPointers) {}
-        @Override
-        public void onCancelBatchInput() {}
         @Override
         public void onCancelInput() {}
         @Override

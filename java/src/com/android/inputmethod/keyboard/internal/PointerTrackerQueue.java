@@ -86,12 +86,6 @@ public final class PointerTrackerQueue {
         }
     }
 
-    public Element getOldestElement() {
-        synchronized (mExpandableArrayOfActivePointers) {
-            return (mArraySize == 0) ? null : mExpandableArrayOfActivePointers.get(0);
-        }
-    }
-
     public void releaseAllPointersOlderThan(final Element pointer, final long eventTime) {
         synchronized (mExpandableArrayOfActivePointers) {
             if (DEBUG) {

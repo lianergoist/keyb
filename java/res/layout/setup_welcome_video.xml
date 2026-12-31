@@ -37,14 +37,14 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@color/setup_background"
-                android:contentDescription="@string/setup_welcome_additional_description"/>
+                android:importantForAccessibility="no"/>
             <ImageView
                 android:id="@+id/setup_welcome_image"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:adjustViewBounds="true"
                 android:visibility="gone"
-                android:contentDescription="@string/setup_welcome_additional_description"/>
+                android:importantForAccessibility="no"/>
         </LinearLayout>
         <View
             android:layout_weight="@integer/setup_welcome_video_end_padding_weight_in_screen"

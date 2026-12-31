@@ -35,19 +35,9 @@ public class SuggestionStripLayoutHelperTests {
     private static void confirmShowTypedWord(final String message, final int inputType) {
         assertFalse(message, SuggestionStripLayoutHelper.shouldOmitTypedWord(
                 inputType,
-                false /* gestureFloatingPreviewTextEnabled */,
                 false /* shouldShowUiToAcceptTypedWord */));
         assertFalse(message, SuggestionStripLayoutHelper.shouldOmitTypedWord(
                 inputType,
-                true /* gestureFloatingPreviewTextEnabled */,
-                false /* shouldShowUiToAcceptTypedWord */));
-        assertFalse(message, SuggestionStripLayoutHelper.shouldOmitTypedWord(
-                inputType,
-                false /* gestureFloatingPreviewTextEnabled */,
-                true /* shouldShowUiToAcceptTypedWord */));
-        assertFalse(message, SuggestionStripLayoutHelper.shouldOmitTypedWord(
-                inputType,
-                true /* gestureFloatingPreviewTextEnabled */,
                 true /* shouldShowUiToAcceptTypedWord */));
     }
 
@@ -65,59 +55,9 @@ public class SuggestionStripLayoutHelperTests {
     public void testShouldOmitTypedWordWhileTyping() {
         assertFalse("typing", SuggestionStripLayoutHelper.shouldOmitTypedWord(
                 SuggestedWords.INPUT_STYLE_TYPING,
-                false /* gestureFloatingPreviewTextEnabled */,
-                false /* shouldShowUiToAcceptTypedWord */));
-        assertFalse("typing", SuggestionStripLayoutHelper.shouldOmitTypedWord(
-                SuggestedWords.INPUT_STYLE_TYPING,
-                true /* gestureFloatingPreviewTextEnabled */,
                 false /* shouldShowUiToAcceptTypedWord */));
         assertTrue("typing", SuggestionStripLayoutHelper.shouldOmitTypedWord(
                 SuggestedWords.INPUT_STYLE_TYPING,
-                false /* gestureFloatingPreviewTextEnabled */,
-                true /* shouldShowUiToAcceptTypedWord */));
-        assertTrue("typing", SuggestionStripLayoutHelper.shouldOmitTypedWord(
-                SuggestedWords.INPUT_STYLE_TYPING,
-                true /* gestureFloatingPreviewTextEnabled */,
-                true /* shouldShowUiToAcceptTypedWord */));
-    }
-
-    @Test
-    public void testShouldOmitTypedWordWhileGesturing() {
-        assertFalse("gesturing", SuggestionStripLayoutHelper.shouldOmitTypedWord(
-                SuggestedWords.INPUT_STYLE_UPDATE_BATCH,
-                false /* gestureFloatingPreviewTextEnabled */,
-                false /* shouldShowUiToAcceptTypedWord */));
-        assertFalse("gesturing", SuggestionStripLayoutHelper.shouldOmitTypedWord(
-                SuggestedWords.INPUT_STYLE_UPDATE_BATCH,
-                true /* gestureFloatingPreviewTextEnabled */,
-                false /* shouldShowUiToAcceptTypedWord */));
-        assertFalse("gesturing", SuggestionStripLayoutHelper.shouldOmitTypedWord(
-                SuggestedWords.INPUT_STYLE_UPDATE_BATCH,
-                false /* gestureFloatingPreviewTextEnabled */,
-                true /* shouldShowUiToAcceptTypedWord */));
-        assertTrue("gesturing", SuggestionStripLayoutHelper.shouldOmitTypedWord(
-                SuggestedWords.INPUT_STYLE_UPDATE_BATCH,
-                true /* gestureFloatingPreviewTextEnabled */,
-                true /* shouldShowUiToAcceptTypedWord */));
-    }
-
-    @Test
-    public void testShouldOmitTypedWordWhenGestured() {
-        assertFalse("gestured", SuggestionStripLayoutHelper.shouldOmitTypedWord(
-                SuggestedWords.INPUT_STYLE_TAIL_BATCH,
-                false /* gestureFloatingPreviewTextEnabled */,
-                false /* shouldShowUiToAcceptTypedWord */));
-        assertFalse("gestured", SuggestionStripLayoutHelper.shouldOmitTypedWord(
-                SuggestedWords.INPUT_STYLE_TAIL_BATCH,
-                true /* gestureFloatingPreviewTextEnabled */,
-                false /* shouldShowUiToAcceptTypedWord */));
-        assertTrue("gestured", SuggestionStripLayoutHelper.shouldOmitTypedWord(
-                SuggestedWords.INPUT_STYLE_TAIL_BATCH,
-                false /* gestureFloatingPreviewTextEnabled */,
-                true /* shouldShowUiToAcceptTypedWord */));
-        assertTrue("gestured", SuggestionStripLayoutHelper.shouldOmitTypedWord(
-                SuggestedWords.INPUT_STYLE_TAIL_BATCH,
-                true /* gestureFloatingPreviewTextEnabled */,
                 true /* shouldShowUiToAcceptTypedWord */));
     }
 

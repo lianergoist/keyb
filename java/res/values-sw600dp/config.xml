@@ -74,13 +74,6 @@
     <dimen name="config_suggestion_text_size">22dp</dimen>
     <dimen name="config_more_suggestions_hint_text_size">33dp</dimen>
 
-    <!-- Gesture floating preview text parameters -->
-    <dimen name="config_gesture_floating_preview_text_size">28dp</dimen>
-    <dimen name="config_gesture_floating_preview_text_offset">87dp</dimen>
-    <dimen name="config_gesture_floating_preview_horizontal_padding">28dp</dimen>
-    <dimen name="config_gesture_floating_preview_vertical_padding">19dp</dimen>
-    <dimen name="config_gesture_floating_preview_round_radius">3dp</dimen>
-
     <!-- Emoji keyboard -->
     <fraction name="config_emoji_keyboard_key_width">12.5%p</fraction>
     <fraction name="config_emoji_keyboard_row_height">33%p</fraction>

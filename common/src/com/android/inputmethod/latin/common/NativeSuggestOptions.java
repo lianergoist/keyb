@@ -18,10 +18,10 @@ package com.android.inputmethod.latin.common;
 
 public class NativeSuggestOptions {
     // Need to update suggest_options.h when you add, remove or reorder options.
-    private static final int IS_GESTURE = 0;
+    // Option 0 (IS_GESTURE) is always false.
     private static final int USE_FULL_EDIT_DISTANCE = 1;
     private static final int BLOCK_OFFENSIVE_WORDS = 2;
-    private static final int SPACE_AWARE_GESTURE_ENABLED = 3;
+    // Option 3 (SPACE_AWARE_GESTURE_ENABLED) is always false.
     private static final int WEIGHT_FOR_LOCALE_IN_THOUSANDS = 4;
     private static final int OPTIONS_SIZE = 5;
 
@@ -29,10 +29,6 @@ public class NativeSuggestOptions {
 
     public NativeSuggestOptions() {
         mOptions = new int[OPTIONS_SIZE];
-    }
-
-    public void setIsGesture(final boolean value) {
-        setBooleanOption(IS_GESTURE, value);
     }
 
     public void setUseFullEditDistance(final boolean value) {

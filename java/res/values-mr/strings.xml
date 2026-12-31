@@ -28,7 +28,6 @@
     <string name="popup_on_keypress" msgid="8957173605079893697">"की दाबताना पॉपअप"</string>
     <string name="settings_screen_preferences" msgid="2651344303433215540">"प्राधान्ये"</string>
     <string name="settings_screen_appearance" msgid="5433429477750100471">"स्वरूप आणि लेआउट"</string>
-    <string name="settings_screen_gesture" msgid="6549199069124022556">"जेश्चर टायपिंग"</string>
     <string name="settings_screen_correction" msgid="5457740749558200546">"मजकूर दुरुस्ती"</string>
     <string name="settings_screen_advanced" msgid="2905347720063899478">"प्रगत"</string>
     <string name="settings_screen_theme" msgid="6744206826660778092">"थीम"</string>
@@ -62,13 +61,6 @@
     <string name="auto_correction_threshold_mode_very_aggressive" msgid="1002799845510475500">"खूप आक्रमक"</string>
     <string name="bigram_prediction" msgid="3973898748907276589">"पुढील-शब्द सूचना"</string>
     <string name="bigram_prediction_summary" msgid="9119170359306430265">"सूचना करताना मागील शब्द वापरा"</string>
-    <string name="gesture_input" msgid="3172130834412003008">"जेश्चर टायपिंग सुरू करा"</string>
-    <string name="gesture_input_summary" msgid="2654809358251269108">"अक्षरांमधून स्लायडिंग करून एक शब्द इनपुट करा"</string>
-    <string name="gesture_preview_trail" msgid="1614914802819472106">"जेश्चर अनुचिन्ह दर्शवा"</string>
-    <string name="gesture_floating_preview_text" msgid="7266505770073074352">"डायनॅमिक फ्लोटिंग पूर्वावलोकन"</string>
-    <string name="gesture_floating_preview_text_summary" msgid="8088162455458685442">"जेश्चरींग करत असताना सुचविलेले शब्द पहा"</string>
-    <string name="gesture_space_aware" msgid="7169910298165673388">"वाक्यांश जेश्चर"</string>
-    <string name="gesture_space_aware_summary" msgid="3761626092188724512">"स्पेस की वर ग्लायडिंग करून जेश्चर दरम्यान स्थाने इनपुट करा"</string>
     <string name="voice_input" msgid="7725046107052037926">"व्हॉइस इनपुट की"</string>
     <string name="voice_input_disabled_summary" msgid="6419192385407621291">"कोणत्याही व्हॉइस इनपुट पद्धती सक्षम केल्या नाहीत. भाषा आणि इनपुट सेटिंग्ज तपासा."</string>
     <string name="configure_input_method" msgid="4444925520298518217">"इनपुट पद्धती कॉन्फिगर करा"</string>
@@ -117,7 +109,6 @@
     <string name="prefs_enable_emoji_alt_physical_key_summary" msgid="1002326516601127090">"वास्तविक Alt की इमोजी पॅलेट दर्शविते"</string>
     <string name="button_default" msgid="4824983794085575316">"डीफॉल्ट"</string>
     <string name="setup_welcome_title" msgid="6678758294706106216">"<xliff:g id="APPLICATION_NAME">%s</xliff:g> वर स्वागत आहे"</string>
-    <string name="setup_welcome_additional_description" msgid="5109278388931620095">"जेश्चर टायपिंग करून"</string>
     <string name="setup_start_action" msgid="4261815646635054773">"सुरू करा"</string>
     <string name="setup_next_action" msgid="7388109452671117767">"पुढील चरण"</string>
     <string name="setup_steps_title" msgid="750835620571733090">"<xliff:g id="APPLICATION_NAME">%s</xliff:g> सेट अप करत आहे"</string>

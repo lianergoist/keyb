@@ -28,7 +28,6 @@
     <string name="popup_on_keypress" msgid="8957173605079893697">"Klahvivajutusel kuva hüpik"</string>
     <string name="settings_screen_preferences" msgid="2651344303433215540">"Eelistused"</string>
     <string name="settings_screen_appearance" msgid="5433429477750100471">"Välimus ja paigutused"</string>
-    <string name="settings_screen_gesture" msgid="6549199069124022556">"Joonistusega sisestamine"</string>
     <string name="settings_screen_correction" msgid="5457740749558200546">"Teksti korrigeerimine"</string>
     <string name="settings_screen_advanced" msgid="2905347720063899478">"Täpsemad"</string>
     <string name="settings_screen_theme" msgid="6744206826660778092">"Teema"</string>
@@ -62,13 +61,6 @@
     <string name="auto_correction_threshold_mode_very_aggressive" msgid="1002799845510475500">"Väga agressiivne"</string>
     <string name="bigram_prediction" msgid="3973898748907276589">"Järgmise sõna soovitused"</string>
     <string name="bigram_prediction_summary" msgid="9119170359306430265">"Soovituste tegemisel eelmise sõna kasutamine"</string>
-    <string name="gesture_input" msgid="3172130834412003008">"Luba joonistusega sisestamine"</string>
-    <string name="gesture_input_summary" msgid="2654809358251269108">"Sõna sisestamine tähtede lohistamisega"</string>
-    <string name="gesture_preview_trail" msgid="1614914802819472106">"Näita liigutuse jälge"</string>
-    <string name="gesture_floating_preview_text" msgid="7266505770073074352">"Dünaamiline ujuv eelvaade"</string>
-    <string name="gesture_floating_preview_text_summary" msgid="8088162455458685442">"Soovitatud sõna vaatamine joonistusega sisestamise ajal"</string>
-    <string name="gesture_space_aware" msgid="7169910298165673388">"Fraasi liigutus"</string>
-    <string name="gesture_space_aware_summary" msgid="3761626092188724512">"Sisestage liigutuste kasutamisel tühikuid, libistades tühikuklahvile"</string>
     <string name="voice_input" msgid="7725046107052037926">"Häälesisendi klahv"</string>
     <string name="voice_input_disabled_summary" msgid="6419192385407621291">"Ühtegi häälsisendmeetodit pole lubatud. Kontrollige keele- ja sisendiseadeid."</string>
     <string name="configure_input_method" msgid="4444925520298518217">"Sisestusmeetodite seadistamine"</string>
@@ -117,7 +109,6 @@
     <string name="prefs_enable_emoji_alt_physical_key_summary" msgid="1002326516601127090">"Füüsiline klahv Alt kuvab emotikonide paleti"</string>
     <string name="button_default" msgid="4824983794085575316">"Vaikeväärtus"</string>
     <string name="setup_welcome_title" msgid="6678758294706106216">"Tere tulemast rakendusse <xliff:g id="APPLICATION_NAME">%s</xliff:g>"</string>
-    <string name="setup_welcome_additional_description" msgid="5109278388931620095">"joonistusega sisestamisega"</string>
     <string name="setup_start_action" msgid="4261815646635054773">"Alustamine"</string>
     <string name="setup_next_action" msgid="7388109452671117767">"Järgmine toiming"</string>
     <string name="setup_steps_title" msgid="750835620571733090">"Rakenduse <xliff:g id="APPLICATION_NAME">%s</xliff:g> seadistamine"</string>

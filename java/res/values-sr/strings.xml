@@ -28,7 +28,6 @@
     <string name="popup_on_keypress" msgid="8957173605079893697">"Искачући прозор приликом притиска тастера"</string>
     <string name="settings_screen_preferences" msgid="2651344303433215540">"Подешавања"</string>
     <string name="settings_screen_appearance" msgid="5433429477750100471">"Изглед и распореди"</string>
-    <string name="settings_screen_gesture" msgid="6549199069124022556">"Куцање покретима"</string>
     <string name="settings_screen_correction" msgid="5457740749558200546">"Исправљање текста"</string>
     <string name="settings_screen_advanced" msgid="2905347720063899478">"Напредно"</string>
     <string name="settings_screen_theme" msgid="6744206826660778092">"Тема"</string>
@@ -62,13 +61,6 @@
     <string name="auto_correction_threshold_mode_very_aggressive" msgid="1002799845510475500">"Веома агресивно"</string>
     <string name="bigram_prediction" msgid="3973898748907276589">"Предлози за следећу реч"</string>
     <string name="bigram_prediction_summary" msgid="9119170359306430265">"Користи претходну реч при давању предлога"</string>
-    <string name="gesture_input" msgid="3172130834412003008">"Омогући унос покретом"</string>
-    <string name="gesture_input_summary" msgid="2654809358251269108">"Унесите реч превлачењем прста преко од слова до слова на екрану"</string>
-    <string name="gesture_preview_trail" msgid="1614914802819472106">"Прикажи траг покрета"</string>
-    <string name="gesture_floating_preview_text" msgid="7266505770073074352">"Динамички плутајући преглед"</string>
-    <string name="gesture_floating_preview_text_summary" msgid="8088162455458685442">"Приказује предложену реч при уносу покретом"</string>
-    <string name="gesture_space_aware" msgid="7169910298165673388">"Покрет за фразе"</string>
-    <string name="gesture_space_aware_summary" msgid="3761626092188724512">"Уносите размаке током покрета преласком до тастера за размак"</string>
     <string name="voice_input" msgid="7725046107052037926">"Тастер за гласовни унос"</string>
     <string name="voice_input_disabled_summary" msgid="6419192385407621291">"Ниједан метод гласовног уноса није омогућен. Проверите Подешавања језика и уноса."</string>
     <string name="configure_input_method" msgid="4444925520298518217">"Конфигурисање метода уноса"</string>
@@ -117,7 +109,6 @@
     <string name="prefs_enable_emoji_alt_physical_key_summary" msgid="1002326516601127090">"Физички тастер Alt показује палету емоџија"</string>
     <string name="button_default" msgid="4824983794085575316">"Подразумевано"</string>
     <string name="setup_welcome_title" msgid="6678758294706106216">"Добро дошли у <xliff:g id="APPLICATION_NAME">%s</xliff:g>"</string>
-    <string name="setup_welcome_additional_description" msgid="5109278388931620095">"помоћу Куцања покретима"</string>
     <string name="setup_start_action" msgid="4261815646635054773">"Започнимо"</string>
     <string name="setup_next_action" msgid="7388109452671117767">"Следећи корак"</string>
     <string name="setup_steps_title" msgid="750835620571733090">"Подешавање апликације <xliff:g id="APPLICATION_NAME">%s</xliff:g>"</string>

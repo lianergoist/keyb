@@ -80,18 +80,6 @@ public final class ReadOnlyBinaryDictionary extends Dictionary {
     }
 
     @Override
-    public boolean shouldAutoCommit(final SuggestedWordInfo candidate) {
-        if (mLock.readLock().tryLock()) {
-            try {
-                return mBinaryDictionary.shouldAutoCommit(candidate);
-            } finally {
-                mLock.readLock().unlock();
-            }
-        }
-        return false;
-    }
-
-    @Override
     public int getFrequency(final String word) {
         if (mLock.readLock().tryLock()) {
             try {

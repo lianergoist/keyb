@@ -28,7 +28,6 @@
     <string name="popup_on_keypress" msgid="8957173605079893697">"키를 누를 때 팝업"</string>
     <string name="settings_screen_preferences" msgid="2651344303433215540">"환경설정"</string>
     <string name="settings_screen_appearance" msgid="5433429477750100471">"모양 및 레이아웃"</string>
-    <string name="settings_screen_gesture" msgid="6549199069124022556">"제스처 타이핑"</string>
     <string name="settings_screen_correction" msgid="5457740749558200546">"텍스트 수정"</string>
     <string name="settings_screen_advanced" msgid="2905347720063899478">"고급"</string>
     <string name="settings_screen_theme" msgid="6744206826660778092">"테마"</string>
@@ -62,13 +61,6 @@
     <string name="auto_correction_threshold_mode_very_aggressive" msgid="1002799845510475500">"매우 강력"</string>
     <string name="bigram_prediction" msgid="3973898748907276589">"다음 단어 추천"</string>
     <string name="bigram_prediction_summary" msgid="9119170359306430265">"추천할 때 이전 단어를 사용"</string>
-    <string name="gesture_input" msgid="3172130834412003008">"제스처 타이핑 사용"</string>
-    <string name="gesture_input_summary" msgid="2654809358251269108">"문자를 슬라이드하여 단어 입력"</string>
-    <string name="gesture_preview_trail" msgid="1614914802819472106">"제스처 흔적 표시"</string>
-    <string name="gesture_floating_preview_text" msgid="7266505770073074352">"동적 플로팅 미리보기"</string>
-    <string name="gesture_floating_preview_text_summary" msgid="8088162455458685442">"제스처에 따라 추천 단어 보기"</string>
-    <string name="gesture_space_aware" msgid="7169910298165673388">"구문 제스처"</string>
-    <string name="gesture_space_aware_summary" msgid="3761626092188724512">"동작 중에 스페이스바 쪽으로 움직여 공백 입력"</string>
     <string name="voice_input" msgid="7725046107052037926">"음성 입력 키"</string>
     <string name="voice_input_disabled_summary" msgid="6419192385407621291">"사용 설정된 음성 입력 방법이 없습니다. 언어 및 입력 설정을 확인하세요."</string>
     <string name="configure_input_method" msgid="4444925520298518217">"입력 방법 설정"</string>
@@ -117,7 +109,6 @@
     <string name="prefs_enable_emoji_alt_physical_key_summary" msgid="1002326516601127090">"물리적 Alt 키로 그림 이모티콘 팔레트 표시"</string>
     <string name="button_default" msgid="4824983794085575316">"기본값"</string>
     <string name="setup_welcome_title" msgid="6678758294706106216">"<xliff:g id="APPLICATION_NAME">%s</xliff:g>에 오신 것을 환영합니다."</string>
-    <string name="setup_welcome_additional_description" msgid="5109278388931620095">"제스처 타이핑 사용"</string>
     <string name="setup_start_action" msgid="4261815646635054773">"시작하기"</string>
     <string name="setup_next_action" msgid="7388109452671117767">"다음 단계"</string>
     <string name="setup_steps_title" msgid="750835620571733090">"<xliff:g id="APPLICATION_NAME">%s</xliff:g> 설정"</string>

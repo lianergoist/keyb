@@ -38,8 +38,6 @@
     <skip />
     <!-- no translation found for settings_screen_appearance (5433429477750100471) -->
     <skip />
-    <!-- no translation found for settings_screen_gesture (6549199069124022556) -->
-    <skip />
     <!-- no translation found for settings_screen_correction (5457740749558200546) -->
     <skip />
     <!-- no translation found for settings_screen_advanced (2905347720063899478) -->
@@ -132,20 +130,6 @@
     <!-- no translation found for bigram_prediction (3973898748907276589) -->
     <skip />
     <string name="bigram_prediction_summary" msgid="9119170359306430265">"ପ୍ରସ୍ତାବ ପ୍ରସ୍ତୁତ କରିବାରେ ପୂର୍ବବର୍ତ୍ତୀ ଶବ୍ଦ ବ୍ୟବହାର କରନ୍ତୁ"</string>
-    <!-- no translation found for gesture_input (3172130834412003008) -->
-    <skip />
-    <!-- no translation found for gesture_input_summary (2654809358251269108) -->
-    <skip />
-    <!-- no translation found for gesture_preview_trail (1614914802819472106) -->
-    <skip />
-    <!-- no translation found for gesture_floating_preview_text (7266505770073074352) -->
-    <skip />
-    <!-- no translation found for gesture_floating_preview_text_summary (8088162455458685442) -->
-    <skip />
-    <!-- no translation found for gesture_space_aware (7169910298165673388) -->
-    <skip />
-    <!-- no translation found for gesture_space_aware_summary (3761626092188724512) -->
-    <skip />
     <!-- no translation found for voice_input (7725046107052037926) -->
     <skip />
     <!-- no translation found for voice_input_disabled_summary (6419192385407621291) -->
@@ -257,8 +241,6 @@
     <!-- no translation found for button_default (4824983794085575316) -->
     <skip />
     <!-- no translation found for setup_welcome_title (6678758294706106216) -->
-    <skip />
-    <!-- no translation found for setup_welcome_additional_description (5109278388931620095) -->
     <skip />
     <!-- no translation found for setup_start_action (4261815646635054773) -->
     <skip />

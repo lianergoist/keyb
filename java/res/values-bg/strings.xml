@@ -28,7 +28,6 @@
     <string name="popup_on_keypress" msgid="8957173605079893697">"Изск. прозорец при натискане на клавиш"</string>
     <string name="settings_screen_preferences" msgid="2651344303433215540">"Предпочитания"</string>
     <string name="settings_screen_appearance" msgid="5433429477750100471">"Облик и оформления"</string>
-    <string name="settings_screen_gesture" msgid="6549199069124022556">"Въвеждане чрез жест"</string>
     <string name="settings_screen_correction" msgid="5457740749558200546">"Коригиране на текст"</string>
     <string name="settings_screen_advanced" msgid="2905347720063899478">"Разширени"</string>
     <string name="settings_screen_theme" msgid="6744206826660778092">"Тема"</string>
@@ -62,13 +61,6 @@
     <string name="auto_correction_threshold_mode_very_aggressive" msgid="1002799845510475500">"Много агресивно"</string>
     <string name="bigram_prediction" msgid="3973898748907276589">"Предл. за следваща дума"</string>
     <string name="bigram_prediction_summary" msgid="9119170359306430265">"Използване на предишната дума при даване на предложения"</string>
-    <string name="gesture_input" msgid="3172130834412003008">"Актив. на въвеждане чрез жест"</string>
-    <string name="gesture_input_summary" msgid="2654809358251269108">"Въвеждане на дума чрез плъзгане на пръст през буквите"</string>
-    <string name="gesture_preview_trail" msgid="1614914802819472106">"Следа от жестовете"</string>
-    <string name="gesture_floating_preview_text" msgid="7266505770073074352">"Динам. плаваща визуализ."</string>
-    <string name="gesture_floating_preview_text_summary" msgid="8088162455458685442">"Преглед на предложената дума при използване на жестове"</string>
-    <string name="gesture_space_aware" msgid="7169910298165673388">"Жест за фрази"</string>
-    <string name="gesture_space_aware_summary" msgid="3761626092188724512">"При жестове въвеждaйте интервали чрез плъзгане през съотв. клавиш"</string>
     <string name="voice_input" msgid="7725046107052037926">"Клавиш за глас. въвеждане"</string>
     <string name="voice_input_disabled_summary" msgid="6419192385407621291">"Няма активирани методи на гласово въвеждане. Проверете настройките за език и въвеждане."</string>
     <string name="configure_input_method" msgid="4444925520298518217">"Конфигуриране на въвеждането"</string>
@@ -117,7 +109,6 @@
     <string name="prefs_enable_emoji_alt_physical_key_summary" msgid="1002326516601127090">"При натискане на клавиша „Alt“ се показва панелът за емотикони"</string>
     <string name="button_default" msgid="4824983794085575316">"Стандартно"</string>
     <string name="setup_welcome_title" msgid="6678758294706106216">"Добре дошли в/ъв <xliff:g id="APPLICATION_NAME">%s</xliff:g>"</string>
-    <string name="setup_welcome_additional_description" msgid="5109278388931620095">"с въвеждане чрез жест"</string>
     <string name="setup_start_action" msgid="4261815646635054773">"Първи стъпки"</string>
     <string name="setup_next_action" msgid="7388109452671117767">"Следваща стъпка"</string>
     <string name="setup_steps_title" msgid="750835620571733090">"Настройване на <xliff:g id="APPLICATION_NAME">%s</xliff:g>"</string>

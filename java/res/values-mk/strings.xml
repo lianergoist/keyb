@@ -28,7 +28,6 @@
     <string name="popup_on_keypress" msgid="8957173605079893697">"Појавен прозорец на притискање копче"</string>
     <string name="settings_screen_preferences" msgid="2651344303433215540">"Претпочитани поставки"</string>
     <string name="settings_screen_appearance" msgid="5433429477750100471">"Изглед и распоред"</string>
-    <string name="settings_screen_gesture" msgid="6549199069124022556">"Пишување со движење"</string>
     <string name="settings_screen_correction" msgid="5457740749558200546">"Корекција на текст"</string>
     <string name="settings_screen_advanced" msgid="2905347720063899478">"Напредни"</string>
     <string name="settings_screen_theme" msgid="6744206826660778092">"Тема"</string>
@@ -62,13 +61,6 @@
     <string name="auto_correction_threshold_mode_very_aggressive" msgid="1002799845510475500">"Многу агресивно"</string>
     <string name="bigram_prediction" msgid="3973898748907276589">"Предлози за следен збор"</string>
     <string name="bigram_prediction_summary" msgid="9119170359306430265">"Употребете го претходниот збор за предлози"</string>
-    <string name="gesture_input" msgid="3172130834412003008">"Овозможи пишување со движење"</string>
-    <string name="gesture_input_summary" msgid="2654809358251269108">"Внесете збор со лизгање низ буквите"</string>
-    <string name="gesture_preview_trail" msgid="1614914802819472106">"Покажи патека на движења"</string>
-    <string name="gesture_floating_preview_text" msgid="7266505770073074352">"Динамичен лебдечки преглед"</string>
-    <string name="gesture_floating_preview_text_summary" msgid="8088162455458685442">"Видете го предложениот збор додека гестикулирате"</string>
-    <string name="gesture_space_aware" msgid="7169910298165673388">"Движење за фрази"</string>
-    <string name="gesture_space_aware_summary" msgid="3761626092188724512">"Внеси празни места при движења со лизгање до тоа копче"</string>
     <string name="voice_input" msgid="7725046107052037926">"Копче за влез на глас"</string>
     <string name="voice_input_disabled_summary" msgid="6419192385407621291">"Не се овозможени методи за гласовен запис. Проверете ги поставките за Јазици и внесување."</string>
     <string name="configure_input_method" msgid="4444925520298518217">"Конфигурирај методи на влез"</string>
@@ -117,7 +109,6 @@
     <string name="prefs_enable_emoji_alt_physical_key_summary" msgid="1002326516601127090">"Физичкото копче Alt ја прикажува палетата емотикони"</string>
     <string name="button_default" msgid="4824983794085575316">"Стандардно"</string>
     <string name="setup_welcome_title" msgid="6678758294706106216">"Добре дојдовте во <xliff:g id="APPLICATION_NAME">%s</xliff:g>"</string>
-    <string name="setup_welcome_additional_description" msgid="5109278388931620095">"со Пишување со движење"</string>
     <string name="setup_start_action" msgid="4261815646635054773">"Започнете"</string>
     <string name="setup_next_action" msgid="7388109452671117767">"Следен чекор"</string>
     <string name="setup_steps_title" msgid="750835620571733090">"Се поставува <xliff:g id="APPLICATION_NAME">%s</xliff:g>"</string>

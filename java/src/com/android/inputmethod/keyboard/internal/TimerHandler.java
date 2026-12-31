@@ -17,7 +17,6 @@
 package com.android.inputmethod.keyboard.internal;
 
 import android.os.Message;
-import android.os.SystemClock;
 import android.view.ViewConfiguration;
 
 import com.android.inputmethod.keyboard.Key;
@@ -34,18 +33,14 @@ public final class TimerHandler extends LeakGuardHandlerWrapper<DrawingProxy>
     private static final int MSG_LONGPRESS_KEY = 2;
     private static final int MSG_LONGPRESS_SHIFT_KEY = 3;
     private static final int MSG_DOUBLE_TAP_SHIFT_KEY = 4;
-    private static final int MSG_UPDATE_BATCH_INPUT = 5;
-    private static final int MSG_DISMISS_KEY_PREVIEW = 6;
-    private static final int MSG_DISMISS_GESTURE_FLOATING_PREVIEW_TEXT = 7;
+    private static final int MSG_DISMISS_KEY_PREVIEW = 5;
 
     private final int mIgnoreAltCodeKeyTimeout;
-    private final int mGestureRecognitionUpdateTime;
 
     public TimerHandler(@Nonnull final DrawingProxy ownerInstance,
-            final int ignoreAltCodeKeyTimeout, final int gestureRecognitionUpdateTime) {
+            final int ignoreAltCodeKeyTimeout) {
         super(ownerInstance);
         mIgnoreAltCodeKeyTimeout = ignoreAltCodeKeyTimeout;
-        mGestureRecognitionUpdateTime = gestureRecognitionUpdateTime;
     }
 
     @Override
@@ -68,16 +63,8 @@ public final class TimerHandler extends LeakGuardHandlerWrapper<DrawingProxy>
             final PointerTracker tracker2 = (PointerTracker) msg.obj;
             tracker2.onLongPressed();
             break;
-        case MSG_UPDATE_BATCH_INPUT:
-            final PointerTracker tracker3 = (PointerTracker) msg.obj;
-            tracker3.updateBatchInputByTimer(SystemClock.uptimeMillis());
-            startUpdateBatchInputTimer(tracker3);
-            break;
         case MSG_DISMISS_KEY_PREVIEW:
             drawingProxy.onKeyReleased((Key) msg.obj, false /* withAnimation */);
-            break;
-        case MSG_DISMISS_GESTURE_FLOATING_PREVIEW_TEXT:
-            drawingProxy.dismissGestureFloatingPreviewTextWithoutDelay();
             break;
         }
     }
@@ -197,38 +184,12 @@ public final class TimerHandler extends LeakGuardHandlerWrapper<DrawingProxy>
         cancelLongPressTimers();
     }
 
-    @Override
-    public void startUpdateBatchInputTimer(@Nonnull final PointerTracker tracker) {
-        if (mGestureRecognitionUpdateTime <= 0) {
-            return;
-        }
-        removeMessages(MSG_UPDATE_BATCH_INPUT, tracker);
-        sendMessageDelayed(obtainMessage(MSG_UPDATE_BATCH_INPUT, tracker),
-                mGestureRecognitionUpdateTime);
-    }
-
-    @Override
-    public void cancelUpdateBatchInputTimer(@Nonnull final PointerTracker tracker) {
-        removeMessages(MSG_UPDATE_BATCH_INPUT, tracker);
-    }
-
-    @Override
-    public void cancelAllUpdateBatchInputTimers() {
-        removeMessages(MSG_UPDATE_BATCH_INPUT);
-    }
-
     public void postDismissKeyPreview(@Nonnull final Key key, final long delay) {
         sendMessageDelayed(obtainMessage(MSG_DISMISS_KEY_PREVIEW, key), delay);
     }
 
-    public void postDismissGestureFloatingPreviewText(final long delay) {
-        sendMessageDelayed(obtainMessage(MSG_DISMISS_GESTURE_FLOATING_PREVIEW_TEXT), delay);
-    }
-
     public void cancelAllMessages() {
         cancelAllKeyTimers();
-        cancelAllUpdateBatchInputTimers();
         removeMessages(MSG_DISMISS_KEY_PREVIEW);
-        removeMessages(MSG_DISMISS_GESTURE_FLOATING_PREVIEW_TEXT);
     }
 }

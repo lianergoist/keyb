@@ -72,18 +72,17 @@ public final class StatsUtils {
     }
 
     public static void onAutoCorrection(final String typedWord, final String autoCorrectionWord,
-            final boolean isBatchInput, final DictionaryFacilitator dictionaryFacilitator,
+            final DictionaryFacilitator dictionaryFacilitator,
             final String prevWordsContext) {
     }
 
-    public static void onWordCommitUserTyped(final String commitWord, final boolean isBatchMode) {
+    public static void onWordCommitUserTyped(final String commitWord) {
     }
 
-    public static void onWordCommitAutoCorrect(final String commitWord, final boolean isBatchMode) {
+    public static void onWordCommitAutoCorrect(final String commitWord) {
     }
 
-    public static void onWordCommitSuggestionPickedManually(
-            final String commitWord, final boolean isBatchMode) {
+    public static void onWordCommitSuggestionPickedManually(final String commitWord) {
     }
 
     public static void onDoubleSpacePeriod() {

@@ -28,7 +28,6 @@
     <string name="popup_on_keypress" msgid="8957173605079893697">"按鍵時顯示大型字體"</string>
     <string name="settings_screen_preferences" msgid="2651344303433215540">"偏好設定"</string>
     <string name="settings_screen_appearance" msgid="5433429477750100471">"外觀與版面配置"</string>
-    <string name="settings_screen_gesture" msgid="6549199069124022556">"手勢輸入"</string>
     <string name="settings_screen_correction" msgid="5457740749558200546">"文字修正"</string>
     <string name="settings_screen_advanced" msgid="2905347720063899478">"進階"</string>
     <string name="settings_screen_theme" msgid="6744206826660778092">"主題"</string>
@@ -62,13 +61,6 @@
     <string name="auto_correction_threshold_mode_very_aggressive" msgid="1002799845510475500">"極大幅度更正"</string>
     <string name="bigram_prediction" msgid="3973898748907276589">"建議下一個字詞"</string>
     <string name="bigram_prediction_summary" msgid="9119170359306430265">"根據前一個字詞提供建議"</string>
-    <string name="gesture_input" msgid="3172130834412003008">"啟用滑行輸入"</string>
-    <string name="gesture_input_summary" msgid="2654809358251269108">"以滑動方式寫出字詞中字母來輸入字詞"</string>
-    <string name="gesture_preview_trail" msgid="1614914802819472106">"顯示手勢軌跡"</string>
-    <string name="gesture_floating_preview_text" msgid="7266505770073074352">"動態浮動預覽"</string>
-    <string name="gesture_floating_preview_text_summary" msgid="8088162455458685442">"使用滑行輸入時顯示建議字詞"</string>
-    <string name="gesture_space_aware" msgid="7169910298165673388">"詞組手勢"</string>
-    <string name="gesture_space_aware_summary" msgid="3761626092188724512">"手勢輸入時，滑過空格鍵即可輸入空格"</string>
     <string name="voice_input" msgid="7725046107052037926">"語音輸入按鍵"</string>
     <string name="voice_input_disabled_summary" msgid="6419192385407621291">"尚未啟用語音輸入法，請檢查語言與輸入設定。"</string>
     <string name="configure_input_method" msgid="4444925520298518217">"設定輸入法"</string>
@@ -117,7 +109,6 @@
     <string name="prefs_enable_emoji_alt_physical_key_summary" msgid="1002326516601127090">"按下實體 Alt 鍵即顯示表情符號面板"</string>
     <string name="button_default" msgid="4824983794085575316">"預設"</string>
     <string name="setup_welcome_title" msgid="6678758294706106216">"歡迎使用 <xliff:g id="APPLICATION_NAME">%s</xliff:g>"</string>
-    <string name="setup_welcome_additional_description" msgid="5109278388931620095">"含滑行輸入功能"</string>
     <string name="setup_start_action" msgid="4261815646635054773">"開始設定"</string>
     <string name="setup_next_action" msgid="7388109452671117767">"下一步"</string>
     <string name="setup_steps_title" msgid="750835620571733090">"正在設定「<xliff:g id="APPLICATION_NAME">%s</xliff:g>」"</string>

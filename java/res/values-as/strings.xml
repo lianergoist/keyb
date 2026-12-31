@@ -28,7 +28,6 @@
     <string name="popup_on_keypress" msgid="8957173605079893697">"কী টিপিলে প\'পআপ ওলাব"</string>
     <string name="settings_screen_preferences" msgid="2651344303433215540">"অগ্ৰাধিকাৰসমূহ"</string>
     <string name="settings_screen_appearance" msgid="5433429477750100471">"বাহ্যিক ৰূপ আৰু চানেকিসমূহ"</string>
-    <string name="settings_screen_gesture" msgid="6549199069124022556">"আঙুলি পিছলাই টাইপ কৰাৰ সুবিধা"</string>
     <string name="settings_screen_correction" msgid="5457740749558200546">"পাঠ শুধৰণি"</string>
     <string name="settings_screen_advanced" msgid="2905347720063899478">"উচ্চখাপৰ"</string>
     <string name="settings_screen_theme" msgid="6744206826660778092">"থীম"</string>
@@ -62,13 +61,6 @@
     <string name="auto_correction_threshold_mode_very_aggressive" msgid="1002799845510475500">"অতি আগ্ৰাসী"</string>
     <string name="bigram_prediction" msgid="3973898748907276589">"পৰৱৰ্তী শব্দৰ পৰামৰ্শসমূহ"</string>
     <string name="bigram_prediction_summary" msgid="9119170359306430265">"পৰামৰ্শ প্ৰদান কৰিবলৈ পূৰ্বৱৰ্তী শব্দটো ব্যৱহাৰ কৰক"</string>
-    <string name="gesture_input" msgid="3172130834412003008">"স্পৰ্শ লিখন সক্ষম কৰক"</string>
-    <string name="gesture_input_summary" msgid="2654809358251269108">"আখৰৰ ওপৰেৰে আঙুলি পিছলাই শব্দ লিখক"</string>
-    <string name="gesture_preview_trail" msgid="1614914802819472106">"আঙুলি পিছলাই দিয়া নিৰ্দেশসমূহৰ গতিপথৰ চিহ্ন দেখুৱাওক"</string>
-    <string name="gesture_floating_preview_text" msgid="7266505770073074352">"গতিশীল প্ৰবাহিত পূৰ্বদৰ্শন"</string>
-    <string name="gesture_floating_preview_text_summary" msgid="8088162455458685442">"আঙুলিৰে নিৰ্দেশ দিয়াৰ সময়ত পৰামৰ্শ দিয়া শব্দটো চাওক"</string>
-    <string name="gesture_space_aware" msgid="7169910298165673388">"আঙুলি পিছলাই দিয়া নিৰ্দেশেৰে বাক্যাংশ লিখক"</string>
-    <string name="gesture_space_aware_summary" msgid="3761626092188724512">"আঙুলি পিছলাই দিয়া নিৰ্দেশ দিওঁতে স্পেচ কীটোৰ ওপৰেৰে আঙুলি পিছলাই স্পেচ দিয়ক"</string>
     <string name="voice_input" msgid="7725046107052037926">"কথনৰ দ্বাৰা লিখন কী"</string>
     <!-- no translation found for voice_input_disabled_summary (6419192385407621291) -->
     <skip />
@@ -120,7 +112,6 @@
     <string name="prefs_enable_emoji_alt_physical_key_summary" msgid="1002326516601127090">"কায়িক Alt কীয়ে ইম\'জী পেলেট দেখুৱায়"</string>
     <string name="button_default" msgid="4824983794085575316">"ডিফ\'ল্ট"</string>
     <string name="setup_welcome_title" msgid="6678758294706106216">"<xliff:g id="APPLICATION_NAME">%s</xliff:g>লৈ স্বাগতম জনাইছোঁ"</string>
-    <string name="setup_welcome_additional_description" msgid="5109278388931620095">"আঙুলি পিছলাই দিয়া নিৰ্দেশেৰে টাইপ কৰাৰ সুবিধাৰ সৈতে"</string>
     <string name="setup_start_action" msgid="4261815646635054773">"আৰম্ভ কৰক"</string>
     <string name="setup_next_action" msgid="7388109452671117767">"পৰৱৰ্তী পদক্ষেপ"</string>
     <string name="setup_steps_title" msgid="750835620571733090">"<xliff:g id="APPLICATION_NAME">%s</xliff:g> ছেট আপ কৰি থকা হৈছে"</string>

@@ -28,7 +28,6 @@
     <string name="popup_on_keypress" msgid="8957173605079893697">"លេច​ឡើង​នៅ​​ពេល​ចុច​គ្រាប់​ចុច"</string>
     <string name="settings_screen_preferences" msgid="2651344303433215540">"ចំណូលចិត្ត"</string>
     <string name="settings_screen_appearance" msgid="5433429477750100471">"រូបរាង &amp;amp ប្លង់"</string>
-    <string name="settings_screen_gesture" msgid="6549199069124022556">"កាយវិការ​បញ្ចូល"</string>
     <string name="settings_screen_correction" msgid="5457740749558200546">"ការ​កែ​​អត្ថបទ"</string>
     <string name="settings_screen_advanced" msgid="2905347720063899478">"កម្រិត​ខ្ពស់"</string>
     <string name="settings_screen_theme" msgid="6744206826660778092">"រូបរាង"</string>
@@ -62,13 +61,6 @@
     <string name="auto_correction_threshold_mode_very_aggressive" msgid="1002799845510475500">"បំពាន​ខ្លាំង"</string>
     <string name="bigram_prediction" msgid="3973898748907276589">"ការ​ស្នើ​ពាក្យ​បន្ទាប់"</string>
     <string name="bigram_prediction_summary" msgid="9119170359306430265">"ប្រើ​ពាក្យ​មុន​​នៅ​ពេល​ធ្វើ​ការ​​​ស្នើ"</string>
-    <string name="gesture_input" msgid="3172130834412003008">"បើក​ការ​​បញ្ចូល​​កាយវិការ"</string>
-    <string name="gesture_input_summary" msgid="2654809358251269108">"បញ្ចូល​ពាក្យ​ដោយ​រំកិល​​​តាម​​អក្សរ"</string>
-    <string name="gesture_preview_trail" msgid="1614914802819472106">"បង្ហាញ​ដាន​កាយវិការ"</string>
-    <string name="gesture_floating_preview_text" msgid="7266505770073074352">"មើល​ការ​​អណ្ដែត​ដែល​មាន​ចលនា​ជា​មុន"</string>
-    <string name="gesture_floating_preview_text_summary" msgid="8088162455458685442">"​មើល​ពាក្យ​​​ដែល​បាន​ស្នើ​​​ខណៈ​ពេល​កំពុង​ធ្វើ​កាយ​វិការ"</string>
-    <string name="gesture_space_aware" msgid="7169910298165673388">"កាយវិការ​​ឃ្លា"</string>
-    <string name="gesture_space_aware_summary" msgid="3761626092188724512">"បញ្ចូល​​ដកឃ្លា​​​អំឡុង​​​កាយវិការ​ ដោយ​រំកិល​ទៅ​គ្រាប់​ចុច​ដកឃ្លា"</string>
     <string name="voice_input" msgid="7725046107052037926">"គ្រាប់​ចុច​បញ្ចូល​​សំឡេង"</string>
     <string name="voice_input_disabled_summary" msgid="6419192385407621291">"គ្មានការបើកវិធីសាស្ត្របញ្ចូលសំឡេងទេ។ សូមពិនិត្យការកំណត់ភាសា និងបញ្ចូល។"</string>
     <string name="configure_input_method" msgid="4444925520298518217">"កំណត់​រចនាសម្ព័ន្ធ​វិធីសាស្ត្រ​បញ្ចូល"</string>
@@ -117,7 +109,6 @@
     <string name="prefs_enable_emoji_alt_physical_key_summary" msgid="1002326516601127090">"គ្រាប់ចុច Alt បង្ហាញផ្ទាំងសញ្ញាអារម្មណ៍"</string>
     <string name="button_default" msgid="4824983794085575316">"លំនាំដើម"</string>
     <string name="setup_welcome_title" msgid="6678758294706106216">"សូម​ស្វាគមន៍​មក​កាន់ <xliff:g id="APPLICATION_NAME">%s</xliff:g>"</string>
-    <string name="setup_welcome_additional_description" msgid="5109278388931620095">"ជាមួយ​​​ការ​វាយ​បញ្ចូល​ដោយ​ប្រើ​​​កាយវិការ"</string>
     <string name="setup_start_action" msgid="4261815646635054773">"បាន​ចាប់ផ្ដើម"</string>
     <string name="setup_next_action" msgid="7388109452671117767">"ជំហាន​បន្ទាប់"</string>
     <string name="setup_steps_title" msgid="750835620571733090">"រៀបចំ <xliff:g id="APPLICATION_NAME">%s</xliff:g>"</string>

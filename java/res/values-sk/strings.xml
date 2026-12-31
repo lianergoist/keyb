@@ -28,7 +28,6 @@
     <string name="popup_on_keypress" msgid="8957173605079893697">"Detail znaku pri stlačení"</string>
     <string name="settings_screen_preferences" msgid="2651344303433215540">"Predvoľby"</string>
     <string name="settings_screen_appearance" msgid="5433429477750100471">"Vzhľad a rozloženie"</string>
-    <string name="settings_screen_gesture" msgid="6549199069124022556">"Písanie gestami"</string>
     <string name="settings_screen_correction" msgid="5457740749558200546">"Oprava textu"</string>
     <string name="settings_screen_advanced" msgid="2905347720063899478">"Rozšírené"</string>
     <string name="settings_screen_theme" msgid="6744206826660778092">"Motív"</string>
@@ -62,13 +61,6 @@
     <string name="auto_correction_threshold_mode_very_aggressive" msgid="1002799845510475500">"Veľmi agresívne"</string>
     <string name="bigram_prediction" msgid="3973898748907276589">"Navrhovať ďalšie slovo"</string>
     <string name="bigram_prediction_summary" msgid="9119170359306430265">"Návrhy podľa predchádzajúceho slova"</string>
-    <string name="gesture_input" msgid="3172130834412003008">"Povoliť písanie gestami"</string>
-    <string name="gesture_input_summary" msgid="2654809358251269108">"Zadávanie slov prejdením prstom po písmenách"</string>
-    <string name="gesture_preview_trail" msgid="1614914802819472106">"Zobrazovať stopu gesta"</string>
-    <string name="gesture_floating_preview_text" msgid="7266505770073074352">"Dynamická plávajúca ukážka"</string>
-    <string name="gesture_floating_preview_text_summary" msgid="8088162455458685442">"Zobrazenie navrhovaného slova pri písaní gestami"</string>
-    <string name="gesture_space_aware" msgid="7169910298165673388">"Frázové gestá"</string>
-    <string name="gesture_space_aware_summary" msgid="3761626092188724512">"Zadávanie medzier prechádzaním cez kláves medzerníka"</string>
     <string name="voice_input" msgid="7725046107052037926">"Kláves hlasového vstupu"</string>
     <string name="voice_input_disabled_summary" msgid="6419192385407621291">"Nie sú povolené žiadne metódy hlasového vstupu. Skontrolujte nastavenia Jazyky a vstup."</string>
     <string name="configure_input_method" msgid="4444925520298518217">"Konfigurovať metódy vstupu"</string>
@@ -117,7 +109,6 @@
     <string name="prefs_enable_emoji_alt_physical_key_summary" msgid="1002326516601127090">"Paletu emodži zobrazíte stlačením fyzického klávesa Alt."</string>
     <string name="button_default" msgid="4824983794085575316">"Predvolené"</string>
     <string name="setup_welcome_title" msgid="6678758294706106216">"Vitajte v aplikácii <xliff:g id="APPLICATION_NAME">%s</xliff:g>"</string>
-    <string name="setup_welcome_additional_description" msgid="5109278388931620095">"s funkciou Písanie gestami"</string>
     <string name="setup_start_action" msgid="4261815646635054773">"Začať"</string>
     <string name="setup_next_action" msgid="7388109452671117767">"Ďalší krok"</string>
     <string name="setup_steps_title" msgid="750835620571733090">"Nastavenie aplikácie <xliff:g id="APPLICATION_NAME">%s</xliff:g>"</string>

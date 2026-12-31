@@ -28,7 +28,6 @@
     <string name="popup_on_keypress" msgid="8957173605079893697">"Popup tasti"</string>
     <string name="settings_screen_preferences" msgid="2651344303433215540">"Preferenze"</string>
     <string name="settings_screen_appearance" msgid="5433429477750100471">"Aspetto e layout"</string>
-    <string name="settings_screen_gesture" msgid="6549199069124022556">"Digitazione gestuale"</string>
     <string name="settings_screen_correction" msgid="5457740749558200546">"Correzione testo"</string>
     <string name="settings_screen_advanced" msgid="2905347720063899478">"Avanzate"</string>
     <string name="settings_screen_theme" msgid="6744206826660778092">"Tema"</string>
@@ -62,13 +61,6 @@
     <string name="auto_correction_threshold_mode_very_aggressive" msgid="1002799845510475500">"Massima"</string>
     <string name="bigram_prediction" msgid="3973898748907276589">"Suggerimenti parola seguente"</string>
     <string name="bigram_prediction_summary" msgid="9119170359306430265">"Usa la parola precedente per i suggerimenti"</string>
-    <string name="gesture_input" msgid="3172130834412003008">"Attiva digitazione gestuale"</string>
-    <string name="gesture_input_summary" msgid="2654809358251269108">"Inserisci una parola scorrendo tra le lettere"</string>
-    <string name="gesture_preview_trail" msgid="1614914802819472106">"Mostra traccia del gesto"</string>
-    <string name="gesture_floating_preview_text" msgid="7266505770073074352">"Anteprima mobile dinamica"</string>
-    <string name="gesture_floating_preview_text_summary" msgid="8088162455458685442">"Visualizza la parola suggerita durante il gesto"</string>
-    <string name="gesture_space_aware" msgid="7169910298165673388">"Gesto frase"</string>
-    <string name="gesture_space_aware_summary" msgid="3761626092188724512">"Inserisci spazi durante gesti facendo scivolare dito su spazio"</string>
     <string name="voice_input" msgid="7725046107052037926">"Tasto input vocale"</string>
     <string name="voice_input_disabled_summary" msgid="6419192385407621291">"Nessun metodo di immissione vocale attivo. Controlla le impostazioni Lingua e immissione."</string>
     <string name="configure_input_method" msgid="4444925520298518217">"Configura metodi di immissione"</string>
@@ -117,7 +109,6 @@
     <string name="prefs_enable_emoji_alt_physical_key_summary" msgid="1002326516601127090">"Il tasto fisico ALT consente di mostrare il riquadro di emoji"</string>
     <string name="button_default" msgid="4824983794085575316">"Predefinito"</string>
     <string name="setup_welcome_title" msgid="6678758294706106216">"Benvenuto in <xliff:g id="APPLICATION_NAME">%s</xliff:g>"</string>
-    <string name="setup_welcome_additional_description" msgid="5109278388931620095">"con la Digitazione gestuale"</string>
     <string name="setup_start_action" msgid="4261815646635054773">"Inizia"</string>
     <string name="setup_next_action" msgid="7388109452671117767">"Passaggio successivo"</string>
     <string name="setup_steps_title" msgid="750835620571733090">"Configurazione di <xliff:g id="APPLICATION_NAME">%s</xliff:g>"</string>

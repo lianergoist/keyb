@@ -28,7 +28,6 @@
     <string name="popup_on_keypress" msgid="8957173605079893697">"Muncul saat tombol ditekan"</string>
     <string name="settings_screen_preferences" msgid="2651344303433215540">"Preferensi"</string>
     <string name="settings_screen_appearance" msgid="5433429477750100471">"Tampilan &amp; Tata Letak"</string>
-    <string name="settings_screen_gesture" msgid="6549199069124022556">"Ketikan Gestur"</string>
     <string name="settings_screen_correction" msgid="5457740749558200546">"Koreksi teks"</string>
     <string name="settings_screen_advanced" msgid="2905347720063899478">"Lanjutan"</string>
     <string name="settings_screen_theme" msgid="6744206826660778092">"Tema"</string>
@@ -62,13 +61,6 @@
     <string name="auto_correction_threshold_mode_very_aggressive" msgid="1002799845510475500">"Sangat agresif"</string>
     <string name="bigram_prediction" msgid="3973898748907276589">"Saran kata berikutnya"</string>
     <string name="bigram_prediction_summary" msgid="9119170359306430265">"Gunakan kata sebelumnya dalam membuat saran"</string>
-    <string name="gesture_input" msgid="3172130834412003008">"Aktifkan pengetikan gestur"</string>
-    <string name="gesture_input_summary" msgid="2654809358251269108">"Masukkan kata dengan menggeser huruf ke kanan/kiri"</string>
-    <string name="gesture_preview_trail" msgid="1614914802819472106">"Tampilkan jejak gestur"</string>
-    <string name="gesture_floating_preview_text" msgid="7266505770073074352">"Pratinjau mengambang dinamis"</string>
-    <string name="gesture_floating_preview_text_summary" msgid="8088162455458685442">"Lihat kata yang disarankan saat melakukan isyarat"</string>
-    <string name="gesture_space_aware" msgid="7169910298165673388">"Gesture frasa"</string>
-    <string name="gesture_space_aware_summary" msgid="3761626092188724512">"Masukkan spasi dalam isyarat dengan meluncur ke tombol spasi"</string>
     <string name="voice_input" msgid="7725046107052037926">"Tombol masukan suara"</string>
     <string name="voice_input_disabled_summary" msgid="6419192385407621291">"Tidak ada metode masukan suara yang diaktifkan. Periksa setelan Bahasan &amp; masukan."</string>
     <string name="configure_input_method" msgid="4444925520298518217">"Konfigurasikan metode masukan"</string>
@@ -117,7 +109,6 @@
     <string name="prefs_enable_emoji_alt_physical_key_summary" msgid="1002326516601127090">"Tombol Alt fisik menampilkan palet emoji"</string>
     <string name="button_default" msgid="4824983794085575316">"Default"</string>
     <string name="setup_welcome_title" msgid="6678758294706106216">"Selamat datang di <xliff:g id="APPLICATION_NAME">%s</xliff:g>"</string>
-    <string name="setup_welcome_additional_description" msgid="5109278388931620095">"dengan Ketikan Gestur"</string>
     <string name="setup_start_action" msgid="4261815646635054773">"Memulai"</string>
     <string name="setup_next_action" msgid="7388109452671117767">"Langkah berikutnya"</string>
     <string name="setup_steps_title" msgid="750835620571733090">"Menyiapkan <xliff:g id="APPLICATION_NAME">%s</xliff:g>"</string>

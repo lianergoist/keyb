@@ -28,7 +28,6 @@
     <string name="popup_on_keypress" msgid="8957173605079893697">"Pop timbul pada tekanan kunci"</string>
     <string name="settings_screen_preferences" msgid="2651344303433215540">"Pilihan"</string>
     <string name="settings_screen_appearance" msgid="5433429477750100471">"Penampilan &amp; Bentangan"</string>
-    <string name="settings_screen_gesture" msgid="6549199069124022556">"Taipan Gerak Isyarat"</string>
     <string name="settings_screen_correction" msgid="5457740749558200546">"Pembetulan teks"</string>
     <string name="settings_screen_advanced" msgid="2905347720063899478">"Lanjutan"</string>
     <string name="settings_screen_theme" msgid="6744206826660778092">"Tema"</string>
@@ -62,13 +61,6 @@
     <string name="auto_correction_threshold_mode_very_aggressive" msgid="1002799845510475500">"Sangat agresif"</string>
     <string name="bigram_prediction" msgid="3973898748907276589">"Cadangan perkataan seterusnya"</string>
     <string name="bigram_prediction_summary" msgid="9119170359306430265">"Gunakan perkataan sebelumnya dalam membuat cadangan"</string>
-    <string name="gesture_input" msgid="3172130834412003008">"Dayakan taipan gerak isyarat"</string>
-    <string name="gesture_input_summary" msgid="2654809358251269108">"Input perkataan dengan meluncur melalui huruf"</string>
-    <string name="gesture_preview_trail" msgid="1614914802819472106">"Tunjukkan jejak gerak isyarat"</string>
-    <string name="gesture_floating_preview_text" msgid="7266505770073074352">"Pratonton terapung dinamik"</string>
-    <string name="gesture_floating_preview_text_summary" msgid="8088162455458685442">"Lihat perkataan yang dicadangkan semasa membuat gerak isyarat"</string>
-    <string name="gesture_space_aware" msgid="7169910298165673388">"Gerak isyarat frasa"</string>
-    <string name="gesture_space_aware_summary" msgid="3761626092188724512">"Luncur ke kekunci ruang untuk masukkan ruang semasa gerak isyarat"</string>
     <string name="voice_input" msgid="7725046107052037926">"Kunci input suara"</string>
     <string name="voice_input_disabled_summary" msgid="6419192385407621291">"Tiada kaedah input suara didayakan. Semak tetapan Bahasa &amp; input."</string>
     <string name="configure_input_method" msgid="4444925520298518217">"Konfigurasikan kaedah input"</string>
@@ -117,7 +109,6 @@
     <string name="prefs_enable_emoji_alt_physical_key_summary" msgid="1002326516601127090">"Kekunci Alt fizikal menunjukkan palet emoji"</string>
     <string name="button_default" msgid="4824983794085575316">"Lalai"</string>
     <string name="setup_welcome_title" msgid="6678758294706106216">"Selamat datang ke <xliff:g id="APPLICATION_NAME">%s</xliff:g>"</string>
-    <string name="setup_welcome_additional_description" msgid="5109278388931620095">"dengan Taipan Gerak Isyarat"</string>
     <string name="setup_start_action" msgid="4261815646635054773">"Bermula"</string>
     <string name="setup_next_action" msgid="7388109452671117767">"Langkah seterusnya"</string>
     <string name="setup_steps_title" msgid="750835620571733090">"Menyediakan <xliff:g id="APPLICATION_NAME">%s</xliff:g>"</string>

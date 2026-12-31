@@ -168,19 +168,6 @@ public abstract class Dictionary {
     }
 
     /**
-     * Whether we think this suggestion should trigger an auto-commit. prevWord is the word
-     * before the suggestion, so that we can use n-gram frequencies.
-     * @param candidate The candidate suggestion, in whole (not only the first part).
-     * @return whether we should auto-commit or not.
-     */
-    public boolean shouldAutoCommit(final SuggestedWordInfo candidate) {
-        // If we don't have support for auto-commit, or if we don't know, we return false to
-        // avoid auto-committing stuff. Implementations of the Dictionary class that know to
-        // determine whether we should auto-commit will override this.
-        return false;
-    }
-
-    /**
      * Whether this dictionary is based on data specific to the user, e.g., the user's contacts.
      * @return Whether this dictionary is specific to the user.
      */

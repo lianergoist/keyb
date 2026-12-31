@@ -235,7 +235,6 @@ final class SuggestionStripLayoutHelper {
             final SuggestedWords suggestedWords) {
         final SettingsValues settingsValues = Settings.getInstance().getCurrent();
         final boolean shouldOmitTypedWord = shouldOmitTypedWord(suggestedWords.mInputStyle,
-                settingsValues.mGestureFloatingPreviewTextEnabled,
                 settingsValues.mShouldShowLxxSuggestionUi);
         return getPositionInSuggestionStrip(indexInSuggestedWords, suggestedWords.mWillAutoCorrect,
                 settingsValues.mShouldShowLxxSuggestionUi && shouldOmitTypedWord,
@@ -244,13 +243,9 @@ final class SuggestionStripLayoutHelper {
 
     @UsedForTesting
     static boolean shouldOmitTypedWord(final int inputStyle,
-            final boolean gestureFloatingPreviewTextEnabled,
             final boolean shouldShowUiToAcceptTypedWord) {
-        final boolean omitTypedWord = (inputStyle == SuggestedWords.INPUT_STYLE_TYPING)
-                || (inputStyle == SuggestedWords.INPUT_STYLE_TAIL_BATCH)
-                || (inputStyle == SuggestedWords.INPUT_STYLE_UPDATE_BATCH
-                        && gestureFloatingPreviewTextEnabled);
-        return shouldShowUiToAcceptTypedWord && omitTypedWord;
+        return shouldShowUiToAcceptTypedWord
+                && inputStyle == SuggestedWords.INPUT_STYLE_TYPING;
     }
 
     @UsedForTesting

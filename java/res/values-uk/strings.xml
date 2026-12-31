@@ -28,7 +28,6 @@
     <string name="popup_on_keypress" msgid="8957173605079893697">"Збільшення натиснутих"</string>
     <string name="settings_screen_preferences" msgid="2651344303433215540">"Параметри"</string>
     <string name="settings_screen_appearance" msgid="5433429477750100471">"Вигляд і розкладка"</string>
-    <string name="settings_screen_gesture" msgid="6549199069124022556">"Введення тексту жестами"</string>
     <string name="settings_screen_correction" msgid="5457740749558200546">"Виправлення тексту"</string>
     <string name="settings_screen_advanced" msgid="2905347720063899478">"Додатково"</string>
     <string name="settings_screen_theme" msgid="6744206826660778092">"Тема"</string>
@@ -62,13 +61,6 @@
     <string name="auto_correction_threshold_mode_very_aggressive" msgid="1002799845510475500">"Дуже активне"</string>
     <string name="bigram_prediction" msgid="3973898748907276589">"Пропозиції наступного слова"</string>
     <string name="bigram_prediction_summary" msgid="9119170359306430265">"Використовувати попереднє слово, щоб надавати пропозиції"</string>
-    <string name="gesture_input" msgid="3172130834412003008">"Увімкнути ввід жестами"</string>
-    <string name="gesture_input_summary" msgid="2654809358251269108">"Вводьте слова, проводячи пальцем по літерах"</string>
-    <string name="gesture_preview_trail" msgid="1614914802819472106">"Показувати слід жестів"</string>
-    <string name="gesture_floating_preview_text" msgid="7266505770073074352">"Показувати підказки"</string>
-    <string name="gesture_floating_preview_text_summary" msgid="8088162455458685442">"Показувати пропоноване слово під час введення тексту жестами"</string>
-    <string name="gesture_space_aware" msgid="7169910298165673388">"Безперервний ввід фраз"</string>
-    <string name="gesture_space_aware_summary" msgid="3761626092188724512">"Вставляйте пробіли, проводячи пальцем по клавіші пробілу"</string>
     <string name="voice_input" msgid="7725046107052037926">"Ключ голосового вводу"</string>
     <string name="voice_input_disabled_summary" msgid="6419192385407621291">"Способи голосового вводу не ввімкнено. Перейдіть у налаштування мови та введення."</string>
     <string name="configure_input_method" msgid="4444925520298518217">"Налаштування методів введення"</string>
@@ -117,7 +109,6 @@
     <string name="prefs_enable_emoji_alt_physical_key_summary" msgid="1002326516601127090">"Щоб переглянути смайли, натисніть фізичну клавішу Alt"</string>
     <string name="button_default" msgid="4824983794085575316">"За умовчанням"</string>
     <string name="setup_welcome_title" msgid="6678758294706106216">"Вітаємо в програмі <xliff:g id="APPLICATION_NAME">%s</xliff:g>"</string>
-    <string name="setup_welcome_additional_description" msgid="5109278388931620095">"з функцією Ввід жестами"</string>
     <string name="setup_start_action" msgid="4261815646635054773">"Розпочати"</string>
     <string name="setup_next_action" msgid="7388109452671117767">"Наступний крок"</string>
     <string name="setup_steps_title" msgid="750835620571733090">"Налаштування програми <xliff:g id="APPLICATION_NAME">%s</xliff:g>"</string>

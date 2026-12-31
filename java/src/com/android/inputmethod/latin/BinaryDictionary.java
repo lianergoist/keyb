@@ -53,10 +53,6 @@ import javax.annotation.Nonnull;
 public final class BinaryDictionary extends Dictionary {
     private static final String TAG = BinaryDictionary.class.getSimpleName();
 
-    // The cutoff returned by native for auto-commit confidence.
-    // Must be equal to CONFIDENCE_TO_AUTO_COMMIT in native/jni/src/defines.h
-    private static final int CONFIDENCE_TO_AUTO_COMMIT = 1000000;
-
     public static final int DICTIONARY_MAX_WORD_LENGTH = 48;
     public static final int MAX_PREV_WORD_COUNT_FOR_N_GRAM = 3;
 
@@ -278,20 +274,13 @@ public final class BinaryDictionary extends Dictionary {
         ngramContext.outputToArray(session.mPrevWordCodePointArrays,
                 session.mIsBeginningOfSentenceArray);
         final InputPointers inputPointers = composedData.mInputPointers;
-        final boolean isGesture = composedData.mIsBatchMode;
-        final int inputSize;
-        if (!isGesture) {
-            inputSize =
-                    composedData.copyCodePointsExceptTrailingSingleQuotesAndReturnCodePointCount(
+        final int inputSize =
+                composedData.copyCodePointsExceptTrailingSingleQuotesAndReturnCodePointCount(
                         session.mInputCodePoints);
-            if (inputSize < 0) {
-                return null;
-            }
-        } else {
-            inputSize = inputPointers.getPointerSize();
+        if (inputSize < 0) {
+            return null;
         }
         session.mNativeSuggestOptions.setUseFullEditDistance(mUseFullEditDistance);
-        session.mNativeSuggestOptions.setIsGesture(isGesture);
         session.mNativeSuggestOptions.setBlockOffensiveWords(
                 settingsValuesForSuggestion.mBlockPotentiallyOffensive);
         session.mNativeSuggestOptions.setWeightForLocale(weightForLocale);
@@ -628,11 +617,6 @@ public final class BinaryDictionary extends Dictionary {
             return "";
         }
         return getPropertyNative(mNativeDict, query);
-    }
-
-    @Override
-    public boolean shouldAutoCommit(final SuggestedWordInfo candidate) {
-        return candidate.mAutoCommitFirstWordConfidence > CONFIDENCE_TO_AUTO_COMMIT;
     }
 
     @Override

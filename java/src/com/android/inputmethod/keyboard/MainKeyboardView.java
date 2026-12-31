@@ -41,8 +41,6 @@ import com.android.inputmethod.accessibility.MainKeyboardAccessibilityDelegate;
 import com.android.inputmethod.annotations.ExternallyReferenced;
 import com.android.inputmethod.keyboard.internal.DrawingPreviewPlacerView;
 import com.android.inputmethod.keyboard.internal.DrawingProxy;
-import com.android.inputmethod.keyboard.internal.GestureFloatingTextDrawingPreview;
-import com.android.inputmethod.keyboard.internal.GestureTrailsDrawingPreview;
 import com.android.inputmethod.keyboard.internal.KeyDrawParams;
 import com.android.inputmethod.keyboard.internal.KeyPreviewChoreographer;
 import com.android.inputmethod.keyboard.internal.KeyPreviewDrawParams;
@@ -53,7 +51,6 @@ import com.android.inputmethod.keyboard.internal.SlidingKeyInputDrawingPreview;
 import com.android.inputmethod.keyboard.internal.TimerHandler;
 import com.android.inputmethod.latin.R;
 import com.android.inputmethod.latin.RichInputMethodSubtype;
-import com.android.inputmethod.latin.SuggestedWords;
 import com.android.inputmethod.latin.common.Constants;
 import com.android.inputmethod.latin.common.CoordinateUtils;
 import com.android.inputmethod.latin.settings.DebugSettings;
@@ -96,18 +93,6 @@ import javax.annotation.Nullable;
  * @attr ref android.R.styleable#MainKeyboardView_moreKeysKeyboardForActionLayout
  * @attr ref android.R.styleable#MainKeyboardView_backgroundDimAlpha
  * @attr ref android.R.styleable#MainKeyboardView_showMoreKeysKeyboardAtTouchPoint
- * @attr ref android.R.styleable#MainKeyboardView_gestureFloatingPreviewTextLingerTimeout
- * @attr ref android.R.styleable#MainKeyboardView_gestureStaticTimeThresholdAfterFastTyping
- * @attr ref android.R.styleable#MainKeyboardView_gestureDetectFastMoveSpeedThreshold
- * @attr ref android.R.styleable#MainKeyboardView_gestureDynamicThresholdDecayDuration
- * @attr ref android.R.styleable#MainKeyboardView_gestureDynamicTimeThresholdFrom
- * @attr ref android.R.styleable#MainKeyboardView_gestureDynamicTimeThresholdTo
- * @attr ref android.R.styleable#MainKeyboardView_gestureDynamicDistanceThresholdFrom
- * @attr ref android.R.styleable#MainKeyboardView_gestureDynamicDistanceThresholdTo
- * @attr ref android.R.styleable#MainKeyboardView_gestureSamplingMinimumDistance
- * @attr ref android.R.styleable#MainKeyboardView_gestureRecognitionMinimumTime
- * @attr ref android.R.styleable#MainKeyboardView_gestureRecognitionSpeedThreshold
- * @attr ref android.R.styleable#MainKeyboardView_suppressKeyPreviewAfterBatchInputDuration
  */
 public final class MainKeyboardView extends KeyboardView implements DrawingProxy,
         MoreKeysPanel.Controller {
@@ -141,8 +126,6 @@ public final class MainKeyboardView extends KeyboardView implements DrawingProxy
     // Drawing preview placer view
     private final DrawingPreviewPlacerView mDrawingPreviewPlacerView;
     private final int[] mOriginCoords = CoordinateUtils.newInstance();
-    private final GestureFloatingTextDrawingPreview mGestureFloatingTextDrawingPreview;
-    private final GestureTrailsDrawingPreview mGestureTrailsDrawingPreview;
     private final SlidingKeyInputDrawingPreview mSlidingKeyInputDrawingPreview;
 
     // Key preview
@@ -158,10 +141,6 @@ public final class MainKeyboardView extends KeyboardView implements DrawingProxy
     // More keys panel (used by both more keys keyboard and more suggestions view)
     // TODO: Consider extending to support multiple more keys panels
     private MoreKeysPanel mMoreKeysPanel;
-
-    // Gesture floating preview text
-    // TODO: Make this parameter customizable by user via settings.
-    private int mGestureFloatingPreviewTextLingerTimeout;
 
     private final KeyDetector mKeyDetector;
     private final NonDistinctMultitouchHelper mNonDistinctMultitouchHelper;
@@ -185,10 +164,7 @@ public final class MainKeyboardView extends KeyboardView implements DrawingProxy
                 attrs, R.styleable.MainKeyboardView, defStyle, R.style.MainKeyboardView);
         final int ignoreAltCodeKeyTimeout = mainKeyboardViewAttr.getInt(
                 R.styleable.MainKeyboardView_ignoreAltCodeKeyTimeout, 0);
-        final int gestureRecognitionUpdateTime = mainKeyboardViewAttr.getInt(
-                R.styleable.MainKeyboardView_gestureRecognitionUpdateTime, 0);
-        mTimerHandler = new TimerHandler(
-                this, ignoreAltCodeKeyTimeout, gestureRecognitionUpdateTime);
+        mTimerHandler = new TimerHandler(this, ignoreAltCodeKeyTimeout);
 
         final float keyHysteresisDistance = mainKeyboardViewAttr.getDimension(
                 R.styleable.MainKeyboardView_keyHysteresisDistance, 0.0f);
@@ -241,16 +217,6 @@ public final class MainKeyboardView extends KeyboardView implements DrawingProxy
                 moreKeysKeyboardLayoutId);
         mConfigShowMoreKeysKeyboardAtTouchedPoint = mainKeyboardViewAttr.getBoolean(
                 R.styleable.MainKeyboardView_showMoreKeysKeyboardAtTouchedPoint, false);
-
-        mGestureFloatingPreviewTextLingerTimeout = mainKeyboardViewAttr.getInt(
-                R.styleable.MainKeyboardView_gestureFloatingPreviewTextLingerTimeout, 0);
-
-        mGestureFloatingTextDrawingPreview = new GestureFloatingTextDrawingPreview(
-                mainKeyboardViewAttr);
-        mGestureFloatingTextDrawingPreview.setDrawingView(drawingPreviewPlacerView);
-
-        mGestureTrailsDrawingPreview = new GestureTrailsDrawingPreview(mainKeyboardViewAttr);
-        mGestureTrailsDrawingPreview.setDrawingView(drawingPreviewPlacerView);
 
         mSlidingKeyInputDrawingPreview = new SlidingKeyInputDrawingPreview(mainKeyboardViewAttr);
         mSlidingKeyInputDrawingPreview.setDrawingView(drawingPreviewPlacerView);
@@ -530,54 +496,6 @@ public final class MainKeyboardView extends KeyboardView implements DrawingProxy
         }
     }
 
-    private void setGesturePreviewMode(final boolean isGestureTrailEnabled,
-            final boolean isGestureFloatingPreviewTextEnabled) {
-        mGestureFloatingTextDrawingPreview.setPreviewEnabled(isGestureFloatingPreviewTextEnabled);
-        mGestureTrailsDrawingPreview.setPreviewEnabled(isGestureTrailEnabled);
-    }
-
-    public void showGestureFloatingPreviewText(@Nonnull final SuggestedWords suggestedWords,
-            final boolean dismissDelayed) {
-        locatePreviewPlacerView();
-        final GestureFloatingTextDrawingPreview gestureFloatingTextDrawingPreview =
-                mGestureFloatingTextDrawingPreview;
-        gestureFloatingTextDrawingPreview.setSuggetedWords(suggestedWords);
-        if (dismissDelayed) {
-            mTimerHandler.postDismissGestureFloatingPreviewText(
-                    mGestureFloatingPreviewTextLingerTimeout);
-        }
-    }
-
-    // Implements {@link DrawingProxy#dismissGestureFloatingPreviewTextWithoutDelay()}.
-    @Override
-    public void dismissGestureFloatingPreviewTextWithoutDelay() {
-        mGestureFloatingTextDrawingPreview.dismissGestureFloatingPreviewText();
-    }
-
-    @Override
-    public void showGestureTrail(@Nonnull final PointerTracker tracker,
-            final boolean showsFloatingPreviewText) {
-        locatePreviewPlacerView();
-        if (showsFloatingPreviewText) {
-            mGestureFloatingTextDrawingPreview.setPreviewPosition(tracker);
-        }
-        mGestureTrailsDrawingPreview.setPreviewPosition(tracker);
-    }
-
-    // Note that this method is called from a non-UI thread.
-    @SuppressWarnings("static-method")
-    public void setMainDictionaryAvailability(final boolean mainDictionaryAvailable) {
-        PointerTracker.setMainDictionaryAvailability(mainDictionaryAvailable);
-    }
-
-    public void setGestureHandlingEnabledByUser(final boolean isGestureHandlingEnabledByUser,
-            final boolean isGestureTrailEnabled,
-            final boolean isGestureFloatingPreviewTextEnabled) {
-        PointerTracker.setGestureHandlingEnabledByUser(isGestureHandlingEnabledByUser);
-        setGesturePreviewMode(isGestureHandlingEnabledByUser && isGestureTrailEnabled,
-                isGestureHandlingEnabledByUser && isGestureFloatingPreviewTextEnabled);
-    }
-
     @Override
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
@@ -727,7 +645,6 @@ public final class MainKeyboardView extends KeyboardView implements DrawingProxy
     public void cancelAllOngoingEvents() {
         mTimerHandler.cancelAllMessages();
         PointerTracker.setReleasedKeyGraphicsToAllKeys();
-        mGestureFloatingTextDrawingPreview.dismissGestureFloatingPreviewText();
         mSlidingKeyInputDrawingPreview.dismissSlidingKeyInputPreview();
         PointerTracker.dismissAllMoreKeysPanels();
         PointerTracker.cancelAllPointerTrackers();

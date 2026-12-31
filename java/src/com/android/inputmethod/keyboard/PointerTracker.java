@@ -22,21 +22,14 @@ import android.os.SystemClock;
 import android.util.Log;
 import android.view.MotionEvent;
 
-import com.android.inputmethod.keyboard.internal.BatchInputArbiter;
-import com.android.inputmethod.keyboard.internal.BatchInputArbiter.BatchInputArbiterListener;
 import com.android.inputmethod.keyboard.internal.BogusMoveEventDetector;
 import com.android.inputmethod.keyboard.internal.DrawingProxy;
-import com.android.inputmethod.keyboard.internal.GestureEnabler;
-import com.android.inputmethod.keyboard.internal.GestureStrokeDrawingParams;
-import com.android.inputmethod.keyboard.internal.GestureStrokeDrawingPoints;
-import com.android.inputmethod.keyboard.internal.GestureStrokeRecognitionParams;
 import com.android.inputmethod.keyboard.internal.PointerTrackerQueue;
 import com.android.inputmethod.keyboard.internal.TimerProxy;
 import com.android.inputmethod.keyboard.internal.TypingTimeRecorder;
 import com.android.inputmethod.latin.R;
 import com.android.inputmethod.latin.common.Constants;
 import com.android.inputmethod.latin.common.CoordinateUtils;
-import com.android.inputmethod.latin.common.InputPointers;
 import com.android.inputmethod.latin.define.DebugFlags;
 import com.android.inputmethod.latin.settings.Settings;
 import com.android.inputmethod.latin.utils.ResourceUtils;
@@ -46,8 +39,7 @@ import java.util.ArrayList;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-public final class PointerTracker implements PointerTrackerQueue.Element,
-        BatchInputArbiterListener {
+public final class PointerTracker implements PointerTrackerQueue.Element {
     private static final String TAG = PointerTracker.class.getSimpleName();
     private static final boolean DEBUG_EVENT = false;
     private static final boolean DEBUG_MOVE_EVENT = false;
@@ -58,7 +50,7 @@ public final class PointerTracker implements PointerTrackerQueue.Element,
         public final boolean mKeySelectionByDraggingFinger;
         public final int mTouchNoiseThresholdTime;
         public final int mTouchNoiseThresholdDistance;
-        public final int mSuppressKeyPreviewAfterBatchInputDuration;
+        public final int mFastTypingTimeThreshold;
         public final int mKeyRepeatStartTimeout;
         public final int mKeyRepeatInterval;
         public final int mLongPressShiftLockTimeout;
@@ -70,8 +62,8 @@ public final class PointerTracker implements PointerTrackerQueue.Element,
                     R.styleable.MainKeyboardView_touchNoiseThresholdTime, 0);
             mTouchNoiseThresholdDistance = mainKeyboardViewAttr.getDimensionPixelSize(
                     R.styleable.MainKeyboardView_touchNoiseThresholdDistance, 0);
-            mSuppressKeyPreviewAfterBatchInputDuration = mainKeyboardViewAttr.getInt(
-                    R.styleable.MainKeyboardView_suppressKeyPreviewAfterBatchInputDuration, 0);
+            mFastTypingTimeThreshold = mainKeyboardViewAttr.getInt(
+                    R.styleable.MainKeyboardView_fastTypingTimeThreshold, 0);
             mKeyRepeatStartTimeout = mainKeyboardViewAttr.getInt(
                     R.styleable.MainKeyboardView_keyRepeatStartTimeout, 0);
             mKeyRepeatInterval = mainKeyboardViewAttr.getInt(
@@ -81,12 +73,8 @@ public final class PointerTracker implements PointerTrackerQueue.Element,
         }
     }
 
-    private static GestureEnabler sGestureEnabler = new GestureEnabler();
-
     // Parameters for pointer handling.
     private static PointerTrackerParams sParams;
-    private static GestureStrokeRecognitionParams sGestureStrokeRecognitionParams;
-    private static GestureStrokeDrawingParams sGestureStrokeDrawingParams;
     private static boolean sNeedsPhantomSuddenMoveEventHack;
     // Move this threshold to resource.
     // TODO: Device specific parameter would be better for device specific hack?
@@ -108,8 +96,6 @@ public final class PointerTracker implements PointerTrackerQueue.Element,
     private int mPhantomSuddenMoveThreshold;
     private final BogusMoveEventDetector mBogusMoveEventDetector = new BogusMoveEventDetector();
 
-    private boolean mIsDetectingGesture = false; // per PointerTracker.
-    private static boolean sInGesture = false;
     private static TypingTimeRecorder sTypingTimeRecorder;
 
     // The position and time at which first down event occurred.
@@ -149,18 +135,11 @@ public final class PointerTracker implements PointerTrackerQueue.Element,
     // true if dragging finger is allowed.
     private boolean mIsAllowedDraggingFinger;
 
-    private final BatchInputArbiter mBatchInputArbiter;
-    private final GestureStrokeDrawingPoints mGestureStrokeDrawingPoints;
-
     // TODO: Add PointerTrackerFactory singleton and move some class static methods into it.
     public static void init(final TypedArray mainKeyboardViewAttr, final TimerProxy timerProxy,
             final DrawingProxy drawingProxy) {
         sParams = new PointerTrackerParams(mainKeyboardViewAttr);
-        sGestureStrokeRecognitionParams = new GestureStrokeRecognitionParams(mainKeyboardViewAttr);
-        sGestureStrokeDrawingParams = new GestureStrokeDrawingParams(mainKeyboardViewAttr);
-        sTypingTimeRecorder = new TypingTimeRecorder(
-                sGestureStrokeRecognitionParams.mStaticTimeThresholdAfterFastTyping,
-                sParams.mSuppressKeyPreviewAfterBatchInputDuration);
+        sTypingTimeRecorder = new TypingTimeRecorder(sParams.mFastTypingTimeThreshold);
 
         final Resources res = mainKeyboardViewAttr.getResources();
         sNeedsPhantomSuddenMoveEventHack = Boolean.parseBoolean(
@@ -170,15 +149,6 @@ public final class PointerTracker implements PointerTrackerQueue.Element,
 
         sTimerProxy = timerProxy;
         sDrawingProxy = drawingProxy;
-    }
-
-    // Note that this method is called from a non-UI thread.
-    public static void setMainDictionaryAvailability(final boolean mainDictionaryAvailable) {
-        sGestureEnabler.setMainDictionaryAvailability(mainDictionaryAvailable);
-    }
-
-    public static void setGestureHandlingEnabledByUser(final boolean gestureHandlingEnabledByUser) {
-        sGestureEnabler.setGestureHandlingEnabledByUser(gestureHandlingEnabledByUser);
     }
 
     public static PointerTracker getPointerTracker(final int id) {
@@ -215,7 +185,6 @@ public final class PointerTracker implements PointerTrackerQueue.Element,
             final PointerTracker tracker = sTrackers.get(i);
             tracker.setKeyDetectorInner(keyDetector);
         }
-        sGestureEnabler.setPasswordMode(keyboard.mId.passwordInput());
     }
 
     public static void setReleasedKeyGraphicsToAllKeys() {
@@ -236,18 +205,12 @@ public final class PointerTracker implements PointerTrackerQueue.Element,
 
     private PointerTracker(final int id) {
         mPointerId = id;
-        mBatchInputArbiter = new BatchInputArbiter(id, sGestureStrokeRecognitionParams);
-        mGestureStrokeDrawingPoints = new GestureStrokeDrawingPoints(sGestureStrokeDrawingParams);
     }
 
     // Returns true if keyboard has been changed by this callback.
     private boolean callListenerOnPressAndCheckKeyboardLayoutChange(final Key key,
             final int repeatCount) {
-        // While gesture input is going on, this method should be a no-operation. But when gesture
-        // input has been canceled, <code>sInGesture</code> and <code>mIsDetectingGesture</code>
-        // are set to false. To keep this method is a no-operation,
-        // <code>mIsTrackingForActionDisabled</code> should also be taken account of.
-        if (sInGesture || mIsDetectingGesture || mIsTrackingForActionDisabled) {
+        if (mIsTrackingForActionDisabled) {
             return false;
         }
         final boolean ignoreModifierKey = mIsInDraggingFinger && key.isModifier();
@@ -308,8 +271,7 @@ public final class PointerTracker implements PointerTrackerQueue.Element,
     // primaryCode is different from {@link Key#mKeyCode}.
     private void callListenerOnRelease(final Key key, final int primaryCode,
             final boolean withSliding) {
-        // See the comment at {@link #callListenerOnPressAndCheckKeyboardLayoutChange(Key}}.
-        if (sInGesture || mIsDetectingGesture || mIsTrackingForActionDisabled) {
+        if (mIsTrackingForActionDisabled) {
             return;
         }
         final boolean ignoreModifierKey = mIsInDraggingFinger && key.isModifier();
@@ -355,7 +317,6 @@ public final class PointerTracker implements PointerTrackerQueue.Element,
         mKeyboardLayoutHasBeenChanged = true;
         final int keyWidth = mKeyboard.mMostCommonKeyWidth;
         final int keyHeight = mKeyboard.mMostCommonKeyHeight;
-        mBatchInputArbiter.setKeyboardGeometry(keyWidth, mKeyboard.mOccupiedHeight);
         // Keep {@link #mCurrentKey} that comes from previous keyboard. The key preview of
         // {@link #mCurrentKey} will be dismissed by {@setReleasedKeyGraphics(Key)} via
         // {@link onMoveEventInternal(int,int,long)} or {@link #onUpEventInternal(int,int,long)}.
@@ -411,12 +372,7 @@ public final class PointerTracker implements PointerTrackerQueue.Element,
         }
     }
 
-    private static boolean needsToSuppressKeyPreviewPopup(final long eventTime) {
-        if (!sGestureEnabler.shouldHandleGesture()) return false;
-        return sTypingTimeRecorder.needsToSuppressKeyPreviewPopup(eventTime);
-    }
-
-    private void setPressedKeyGraphics(@Nullable final Key key, final long eventTime) {
+    private void setPressedKeyGraphics(@Nullable final Key key) {
         if (key == null) {
             return;
         }
@@ -428,8 +384,7 @@ public final class PointerTracker implements PointerTrackerQueue.Element,
             return;
         }
 
-        final boolean noKeyPreview = sInGesture || needsToSuppressKeyPreviewPopup(eventTime);
-        sDrawingProxy.onKeyPressed(key, !noKeyPreview);
+        sDrawingProxy.onKeyPressed(key, true /* withPreview */);
 
         if (key.isShift()) {
             for (final Key shiftKey : mKeyboard.mShiftKeys) {
@@ -451,10 +406,6 @@ public final class PointerTracker implements PointerTrackerQueue.Element,
                 }
             }
         }
-    }
-
-    public GestureStrokeDrawingPoints getGestureStrokeDrawingPoints() {
-        return mGestureStrokeDrawingPoints;
     }
 
     public void getLastCoordinates(@Nonnull final int[] outCoords) {
@@ -502,78 +453,6 @@ public final class PointerTracker implements PointerTrackerQueue.Element,
         return sPointerTrackerQueue.size();
     }
 
-    private boolean isOldestTrackerInQueue() {
-        return sPointerTrackerQueue.getOldestElement() == this;
-    }
-
-    // Implements {@link BatchInputArbiterListener}.
-    @Override
-    public void onStartBatchInput() {
-        if (DEBUG_LISTENER) {
-            Log.d(TAG, String.format("[%d] onStartBatchInput", mPointerId));
-        }
-        sListener.onStartBatchInput();
-        dismissAllMoreKeysPanels();
-        sTimerProxy.cancelLongPressTimersOf(this);
-    }
-
-    private void showGestureTrail() {
-        if (mIsTrackingForActionDisabled) {
-            return;
-        }
-        // A gesture floating preview text will be shown at the oldest pointer/finger on the screen.
-        sDrawingProxy.showGestureTrail(
-                this, isOldestTrackerInQueue() /* showsFloatingPreviewText */);
-    }
-
-    public void updateBatchInputByTimer(final long syntheticMoveEventTime) {
-        mBatchInputArbiter.updateBatchInputByTimer(syntheticMoveEventTime, this);
-    }
-
-    // Implements {@link BatchInputArbiterListener}.
-    @Override
-    public void onUpdateBatchInput(final InputPointers aggregatedPointers, final long eventTime) {
-        if (DEBUG_LISTENER) {
-            Log.d(TAG, String.format("[%d] onUpdateBatchInput: batchPoints=%d", mPointerId,
-                    aggregatedPointers.getPointerSize()));
-        }
-        sListener.onUpdateBatchInput(aggregatedPointers);
-    }
-
-    // Implements {@link BatchInputArbiterListener}.
-    @Override
-    public void onStartUpdateBatchInputTimer() {
-        sTimerProxy.startUpdateBatchInputTimer(this);
-    }
-
-    // Implements {@link BatchInputArbiterListener}.
-    @Override
-    public void onEndBatchInput(final InputPointers aggregatedPointers, final long eventTime) {
-        sTypingTimeRecorder.onEndBatchInput(eventTime);
-        sTimerProxy.cancelAllUpdateBatchInputTimers();
-        if (mIsTrackingForActionDisabled) {
-            return;
-        }
-        if (DEBUG_LISTENER) {
-            Log.d(TAG, String.format("[%d] onEndBatchInput   : batchPoints=%d",
-                    mPointerId, aggregatedPointers.getPointerSize()));
-        }
-        sListener.onEndBatchInput(aggregatedPointers);
-    }
-
-    private void cancelBatchInput() {
-        cancelAllPointerTrackers();
-        mIsDetectingGesture = false;
-        if (!sInGesture) {
-            return;
-        }
-        sInGesture = false;
-        if (DEBUG_LISTENER) {
-            Log.d(TAG, String.format("[%d] onCancelBatchInput", mPointerId));
-        }
-        sListener.onCancelBatchInput();
-    }
-
     public void processMotionEvent(final MotionEvent me, final KeyDetector keyDetector) {
         final int action = me.getActionMasked();
         final long eventTime = me.getEventTime();
@@ -591,7 +470,7 @@ public final class PointerTracker implements PointerTrackerQueue.Element,
                 final int x = (int)me.getX(index);
                 final int y = (int)me.getY(index);
                 final PointerTracker tracker = getPointerTracker(id);
-                tracker.onMoveEvent(x, y, eventTime, me);
+                tracker.onMoveEvent(x, y, eventTime);
             }
             return;
         }
@@ -642,19 +521,6 @@ public final class PointerTracker implements PointerTrackerQueue.Element,
         }
         sPointerTrackerQueue.add(this);
         onDownEventInternal(x, y, eventTime);
-        if (!sGestureEnabler.shouldHandleGesture()) {
-            return;
-        }
-        // A gesture should start only from a non-modifier key. Note that the gesture detection is
-        // disabled when the key is repeating.
-        mIsDetectingGesture = (mKeyboard != null) && mKeyboard.mId.isAlphabetKeyboard()
-                && key != null && !key.isModifier();
-        if (mIsDetectingGesture) {
-            mBatchInputArbiter.addDownEventPoint(x, y, eventTime,
-                    sTypingTimeRecorder.getLastLetterTypingTime(), getActivePointerTrackerCount());
-            mGestureStrokeDrawingPoints.onDownEvent(
-                    x, y, mBatchInputArbiter.getElapsedTimeSinceFirstDown(eventTime));
-        }
     }
 
     /* package */ boolean isShowingMoreKeysPanel() {
@@ -690,7 +556,7 @@ public final class PointerTracker implements PointerTrackerQueue.Element,
 
             startRepeatKey(key);
             startLongPressTimer(key);
-            setPressedKeyGraphics(key, eventTime);
+            setPressedKeyGraphics(key);
         }
     }
 
@@ -707,56 +573,12 @@ public final class PointerTracker implements PointerTrackerQueue.Element,
         sDrawingProxy.showSlidingKeyInputPreview(null /* tracker */);
     }
 
-    private void onGestureMoveEvent(final int x, final int y, final long eventTime,
-            final boolean isMajorEvent, final Key key) {
-        if (!mIsDetectingGesture) {
-            return;
-        }
-        final boolean onValidArea = mBatchInputArbiter.addMoveEventPoint(
-                x, y, eventTime, isMajorEvent, this);
-        // If the move event goes out from valid batch input area, cancel batch input.
-        if (!onValidArea) {
-            cancelBatchInput();
-            return;
-        }
-        mGestureStrokeDrawingPoints.onMoveEvent(
-                x, y, mBatchInputArbiter.getElapsedTimeSinceFirstDown(eventTime));
-        // If the MoreKeysPanel is showing then do not attempt to enter gesture mode. However,
-        // the gestured touch points are still being recorded in case the panel is dismissed.
-        if (isShowingMoreKeysPanel()) {
-            return;
-        }
-        if (!sInGesture && key != null && Character.isLetter(key.getCode())
-                && mBatchInputArbiter.mayStartBatchInput(this)) {
-            sInGesture = true;
-        }
-        if (sInGesture) {
-            if (key != null) {
-                mBatchInputArbiter.updateBatchInput(eventTime, this);
-            }
-            showGestureTrail();
-        }
-    }
-
-    private void onMoveEvent(final int x, final int y, final long eventTime, final MotionEvent me) {
+    private void onMoveEvent(final int x, final int y, final long eventTime) {
         if (DEBUG_MOVE_EVENT) {
             printTouchEvent("onMoveEvent:", x, y, eventTime);
         }
         if (mIsTrackingForActionDisabled) {
             return;
-        }
-
-        if (sGestureEnabler.shouldHandleGesture() && me != null) {
-            // Add historical points to gesture path.
-            final int pointerIndex = me.findPointerIndex(mPointerId);
-            final int historicalSize = me.getHistorySize();
-            for (int h = 0; h < historicalSize; h++) {
-                final int historicalX = (int)me.getHistoricalX(pointerIndex, h);
-                final int historicalY = (int)me.getHistoricalY(pointerIndex, h);
-                final long historicalTime = me.getHistoricalEventTime(h);
-                onGestureMoveEvent(historicalX, historicalY, historicalTime,
-                        false /* isMajorEvent */, null);
-            }
         }
 
         if (isShowingMoreKeysPanel()) {
@@ -786,7 +608,7 @@ public final class PointerTracker implements PointerTrackerQueue.Element,
             return;
         }
         startLongPressTimer(key);
-        setPressedKeyGraphics(key, eventTime);
+        setPressedKeyGraphics(key);
     }
 
     private void processPhantomSuddenMoveHack(final Key key, final int x, final int y,
@@ -842,7 +664,6 @@ public final class PointerTracker implements PointerTrackerQueue.Element,
         // HACK: On some devices, quick successive touches may be reported as a sudden move by
         // touch panel firmware. This hack detects such cases and translates the move event to
         // successive up and down events.
-        // TODO: Should find a way to balance gesture detection and this hack.
         else if (sNeedsPhantomSuddenMoveEventHack
                 && getDistance(x, y, lastX, lastY) >= mPhantomSuddenMoveThreshold) {
             processPhantomSuddenMoveHack(key, x, y, eventTime, oldKey, lastX, lastY);
@@ -868,9 +689,7 @@ public final class PointerTracker implements PointerTrackerQueue.Element,
             cancelTrackingForAction();
             setReleasedKeyGraphics(oldKey, true /* withAnimation */);
         } else {
-            if (!mIsDetectingGesture) {
-                cancelTrackingForAction();
-            }
+            cancelTrackingForAction();
             setReleasedKeyGraphics(oldKey, true /* withAnimation */);
         }
     }
@@ -882,9 +701,7 @@ public final class PointerTracker implements PointerTrackerQueue.Element,
         if (mIsAllowedDraggingFinger) {
             onMoveToNewKey(null, x, y);
         } else {
-            if (!mIsDetectingGesture) {
-                cancelTrackingForAction();
-            }
+            cancelTrackingForAction();
         }
     }
 
@@ -893,16 +710,6 @@ public final class PointerTracker implements PointerTrackerQueue.Element,
         final int lastY = mLastY;
         final Key oldKey = mCurrentKey;
         final Key newKey = onMoveKey(x, y);
-
-        if (sGestureEnabler.shouldHandleGesture()) {
-            // Register move event on gesture tracker.
-            onGestureMoveEvent(x, y, eventTime, true /* isMajorEvent */, newKey);
-            if (sInGesture) {
-                mCurrentKey = null;
-                setReleasedKeyGraphics(oldKey, true /* withAnimation */);
-                return;
-            }
-        }
 
         if (newKey != null) {
             if (oldKey != null && isMajorEnoughMoveToBeOnNewKey(x, y, eventTime, newKey)) {
@@ -927,15 +734,12 @@ public final class PointerTracker implements PointerTrackerQueue.Element,
             printTouchEvent("onUpEvent  :", x, y, eventTime);
         }
 
-        sTimerProxy.cancelUpdateBatchInputTimer(this);
-        if (!sInGesture) {
-            if (mCurrentKey != null && mCurrentKey.isModifier()) {
-                // Before processing an up event of modifier key, all pointers already being
-                // tracked should be released.
-                sPointerTrackerQueue.releaseAllPointersExcept(this, eventTime);
-            } else {
-                sPointerTrackerQueue.releaseAllPointersOlderThan(this, eventTime);
-            }
+        if (mCurrentKey != null && mCurrentKey.isModifier()) {
+            // Before processing an up event of modifier key, all pointers already being
+            // tracked should be released.
+            sPointerTrackerQueue.releaseAllPointersExcept(this, eventTime);
+        } else {
+            sPointerTrackerQueue.releaseAllPointersOlderThan(this, eventTime);
         }
         onUpEventInternal(x, y, eventTime);
         sPointerTrackerQueue.remove(this);
@@ -958,7 +762,6 @@ public final class PointerTracker implements PointerTrackerQueue.Element,
         final boolean isInDraggingFinger = mIsInDraggingFinger;
         final boolean isInSlidingKeyInput = mIsInSlidingKeyInput;
         resetKeySelectionByDraggingFinger();
-        mIsDetectingGesture = false;
         final Key currentKey = mCurrentKey;
         mCurrentKey = null;
         final int currentRepeatingKeyCode = mCurrentRepeatingKeyCode;
@@ -973,18 +776,6 @@ public final class PointerTracker implements PointerTrackerQueue.Element,
                 mMoreKeysPanel.onUpEvent(translatedX, translatedY, mPointerId, eventTime);
             }
             dismissMoreKeysPanel();
-            return;
-        }
-
-        if (sInGesture) {
-            if (currentKey != null) {
-                callListenerOnRelease(currentKey, currentKey.getCode(), true /* withSliding */);
-            }
-            if (mBatchInputArbiter.mayEndBatchInput(
-                    eventTime, getActivePointerTrackerCount(), this)) {
-                sInGesture = false;
-            }
-            showGestureTrail();
             return;
         }
 
@@ -1064,7 +855,6 @@ public final class PointerTracker implements PointerTrackerQueue.Element,
             printTouchEvent("onCancelEvt:", x, y, eventTime);
         }
 
-        cancelBatchInput();
         cancelAllPointerTrackers();
         sPointerTrackerQueue.releaseAllPointers(eventTime);
         onCancelEventInternal();
@@ -1119,7 +909,6 @@ public final class PointerTracker implements PointerTrackerQueue.Element,
         // Note that we need to cancel all active long press shift key timers if any whenever we
         // start a new long press timer for both non-shift and shift keys.
         sTimerProxy.cancelLongPressShiftKeyTimer();
-        if (sInGesture) return;
         if (key == null) return;
         if (!key.isLongPressEnabled()) return;
         // Caveat: Please note that isLongPressEnabled() can be true even if the current key
@@ -1158,7 +947,6 @@ public final class PointerTracker implements PointerTrackerQueue.Element,
     }
 
     private void startRepeatKey(final Key key) {
-        if (sInGesture) return;
         if (key == null) return;
         if (!key.isRepeatable()) return;
         // Don't start key repeat when we are in the dragging finger mode.
@@ -1174,7 +962,6 @@ public final class PointerTracker implements PointerTrackerQueue.Element,
             return;
         }
         mCurrentRepeatingKeyCode = code;
-        mIsDetectingGesture = false;
         final int nextRepeatCount = repeatCount + 1;
         startKeyRepeatTimer(nextRepeatCount);
         callListenerOnPressAndCheckKeyboardLayoutChange(key, repeatCount);

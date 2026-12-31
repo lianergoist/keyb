@@ -28,7 +28,6 @@
     <string name="popup_on_keypress" msgid="8957173605079893697">"کلید دبانے پر پاپ اپ"</string>
     <string name="settings_screen_preferences" msgid="2651344303433215540">"ترجیحات"</string>
     <string name="settings_screen_appearance" msgid="5433429477750100471">"ظہور اور لے آؤٹس"</string>
-    <string name="settings_screen_gesture" msgid="6549199069124022556">"اشارہ جاتی ٹائپنگ"</string>
     <string name="settings_screen_correction" msgid="5457740749558200546">"متن کی اصلاح"</string>
     <string name="settings_screen_advanced" msgid="2905347720063899478">"جدید ترین"</string>
     <string name="settings_screen_theme" msgid="6744206826660778092">"تھیم"</string>
@@ -62,13 +61,6 @@
     <string name="auto_correction_threshold_mode_very_aggressive" msgid="1002799845510475500">"بہت پر جوش"</string>
     <string name="bigram_prediction" msgid="3973898748907276589">"اگلے الفاظ کی تجاویز"</string>
     <string name="bigram_prediction_summary" msgid="9119170359306430265">"تجاویز پیش کرتے وقت گزشتہ لفظ استعمال کریں"</string>
-    <string name="gesture_input" msgid="3172130834412003008">"اشارہ جاتی ٹائپنگ کو فعال کریں"</string>
-    <string name="gesture_input_summary" msgid="2654809358251269108">"حروف پر سلائیڈ کر کے ایک لفظ درج کریں"</string>
-    <string name="gesture_preview_trail" msgid="1614914802819472106">"اشارہ ٹریل دکھائیں"</string>
-    <string name="gesture_floating_preview_text" msgid="7266505770073074352">"ڈائنیمک فلوٹنگ پیش منظر"</string>
-    <string name="gesture_floating_preview_text_summary" msgid="8088162455458685442">"اشارہ کرتے ہوئے تجویز کردہ لفظ دیکھیں"</string>
-    <string name="gesture_space_aware" msgid="7169910298165673388">"جملہ کا اشارہ"</string>
-    <string name="gesture_space_aware_summary" msgid="3761626092188724512">"اسپیس کلید کو گلائیڈ کر کے اشاروں کے درمیان خالی جگہیں درج کریں"</string>
     <string name="voice_input" msgid="7725046107052037926">"صوتی ان پٹ کلید"</string>
     <string name="voice_input_disabled_summary" msgid="6419192385407621291">"کوئی صوتی اندراج کے طریقے فعال نہیں ہیں۔ زبانوں اور ان پٹ ترتیبات کو چیک کریں۔"</string>
     <string name="configure_input_method" msgid="4444925520298518217">"اندراج کے طریقے کنفیگر کریں"</string>
@@ -117,7 +109,6 @@
     <string name="prefs_enable_emoji_alt_physical_key_summary" msgid="1002326516601127090">"‏فزیکل Alt کی کے ذریعے emoji پیلٹ نظر آتا ہے"</string>
     <string name="button_default" msgid="4824983794085575316">"ڈیفالٹ"</string>
     <string name="setup_welcome_title" msgid="6678758294706106216">"<xliff:g id="APPLICATION_NAME">%s</xliff:g> میں خوش آمدید"</string>
-    <string name="setup_welcome_additional_description" msgid="5109278388931620095">"اشارہ ٹائپنگ کے ساتھ"</string>
     <string name="setup_start_action" msgid="4261815646635054773">"شروع کریں"</string>
     <string name="setup_next_action" msgid="7388109452671117767">"اگلا مرحلہ"</string>
     <string name="setup_steps_title" msgid="750835620571733090">"<xliff:g id="APPLICATION_NAME">%s</xliff:g> ترتیب دینا"</string>

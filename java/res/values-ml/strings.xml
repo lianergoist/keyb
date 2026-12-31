@@ -28,7 +28,6 @@
     <string name="popup_on_keypress" msgid="8957173605079893697">"കീ അമർത്തുമ്പോൾ പോപ്പപ്പ്"</string>
     <string name="settings_screen_preferences" msgid="2651344303433215540">"മുൻഗണനകൾ"</string>
     <string name="settings_screen_appearance" msgid="5433429477750100471">"രൂപഭാവവും ലേഔട്ടുകളും"</string>
-    <string name="settings_screen_gesture" msgid="6549199069124022556">"ഗെസ്ചർ ടൈപ്പിംഗ്"</string>
     <string name="settings_screen_correction" msgid="5457740749558200546">"ടെക്സ്റ്റ് തിരുത്തൽ"</string>
     <string name="settings_screen_advanced" msgid="2905347720063899478">"വിപുലം"</string>
     <string name="settings_screen_theme" msgid="6744206826660778092">"തീം"</string>
@@ -62,13 +61,6 @@
     <string name="auto_correction_threshold_mode_very_aggressive" msgid="1002799845510475500">"വളരെ നിർബന്ധിതമായി"</string>
     <string name="bigram_prediction" msgid="3973898748907276589">"അടുത്ത-പദ നിർദ്ദേശങ്ങൾ"</string>
     <string name="bigram_prediction_summary" msgid="9119170359306430265">"നിർദ്ദേശങ്ങൾ സൃഷ്‌ടിക്കാൻ മുമ്പത്തെ പദം ഉപയോഗിക്കുക"</string>
-    <string name="gesture_input" msgid="3172130834412003008">"ജെസ്റ്റർടൈപ്പിംഗ് സജീവമാക്കുക"</string>
-    <string name="gesture_input_summary" msgid="2654809358251269108">"അക്ഷരങ്ങളിലൂടെ സ്ലൈഡ് ചെയ്‌തുകൊണ്ട് ഒരു പദം ടൈപ്പുചെയ്യുക"</string>
-    <string name="gesture_preview_trail" msgid="1614914802819472106">"വിരൽചലന ട്രെയിൽ കാണിക്കുക"</string>
-    <string name="gesture_floating_preview_text" msgid="7266505770073074352">"ചലനാത്മക ഫ്ലോട്ടിംഗ് പ്രിവ്യൂ"</string>
-    <string name="gesture_floating_preview_text_summary" msgid="8088162455458685442">"വിരൽചലിത ടൈപ്പിംഗ് ചെയ്യുമ്പോൾ നിർദ്ദേശിക്കപ്പെടുന്ന പദം നോക്കുക"</string>
-    <string name="gesture_space_aware" msgid="7169910298165673388">"ഫ്രെയ്‌സ് വിരൽചലനം"</string>
-    <string name="gesture_space_aware_summary" msgid="3761626092188724512">"വിരൽചലിത ടൈപ്പിംഗിൽ, സ്പെയ്‌സ് കീയിലേക്ക് വിരലുകൾ ചലിപ്പിച്ച് സ്‌പെയ്‌സുകൾ നൽകുക"</string>
     <string name="voice_input" msgid="7725046107052037926">"വോയ്‌സ് ടൈപ്പുചെയ്യൽ കീ"</string>
     <string name="voice_input_disabled_summary" msgid="6419192385407621291">"വോയ്‌സ് ഇൻപുട്ട് രീതികളൊന്നും പ്രവർത്തനക്ഷമമാക്കിയിട്ടില്ല. ഭാഷയും ഇൻപുട്ടും ക്രമീകരണം പരിശോധിക്കുക."</string>
     <string name="configure_input_method" msgid="4444925520298518217">"ടൈപ്പുചെയ്യൽ രീതികൾ കോൺഫിഗർ ചെയ്യുക"</string>
@@ -117,7 +109,6 @@
     <string name="prefs_enable_emoji_alt_physical_key_summary" msgid="1002326516601127090">"പ്രത്യക്ഷ Alt കീ ഇമോജി പാലറ്റിനെ കാണിക്കുന്നു"</string>
     <string name="button_default" msgid="4824983794085575316">"സ്ഥിരമായത്"</string>
     <string name="setup_welcome_title" msgid="6678758294706106216">"<xliff:g id="APPLICATION_NAME">%s</xliff:g> എന്നതിലേക്ക് സ്വാഗതം"</string>
-    <string name="setup_welcome_additional_description" msgid="5109278388931620095">"വിരൽചലിത ടൈപ്പിംഗിനൊപ്പം"</string>
     <string name="setup_start_action" msgid="4261815646635054773">"ആരംഭിക്കുക"</string>
     <string name="setup_next_action" msgid="7388109452671117767">"അടുത്ത ചുവട്"</string>
     <string name="setup_steps_title" msgid="750835620571733090">"<xliff:g id="APPLICATION_NAME">%s</xliff:g> സജ്ജമാക്കുന്നു"</string>

@@ -28,7 +28,6 @@
     <string name="popup_on_keypress" msgid="8957173605079893697">"কীপ্রেস এর ফলে পপআপ"</string>
     <string name="settings_screen_preferences" msgid="2651344303433215540">"পছন্দসমূহ"</string>
     <string name="settings_screen_appearance" msgid="5433429477750100471">"চেহারা ও লে-আউট"</string>
-    <string name="settings_screen_gesture" msgid="6549199069124022556">"অঙ্গভঙ্গির মাধ্যমে টাইপিং"</string>
     <string name="settings_screen_correction" msgid="5457740749558200546">"পাঠ্য সংশোধন"</string>
     <string name="settings_screen_advanced" msgid="2905347720063899478">"উন্নত"</string>
     <string name="settings_screen_theme" msgid="6744206826660778092">"থিম"</string>
@@ -62,13 +61,6 @@
     <string name="auto_correction_threshold_mode_very_aggressive" msgid="1002799845510475500">"খুব আক্রমণাত্মক"</string>
     <string name="bigram_prediction" msgid="3973898748907276589">"পরবর্তী-শব্দের জন্য পরামর্শগুলি"</string>
     <string name="bigram_prediction_summary" msgid="9119170359306430265">"পরামর্শ দিতে পূর্ববর্তী শব্দ ব্যবহার করুন"</string>
-    <string name="gesture_input" msgid="3172130834412003008">"অঙ্গভঙ্গির মাধ্যমে লেখা সক্ষম করুন"</string>
-    <string name="gesture_input_summary" msgid="2654809358251269108">"অক্ষরগুলোর মাঝে স্লাইড করে একটি শব্দ ইনপুট করুন"</string>
-    <string name="gesture_preview_trail" msgid="1614914802819472106">"অঙ্গভঙ্গির ট্রেল দেখান"</string>
-    <string name="gesture_floating_preview_text" msgid="7266505770073074352">"ডায়নামিক ভাসমান পূর্বরূপ"</string>
-    <string name="gesture_floating_preview_text_summary" msgid="8088162455458685442">"অঙ্গভঙ্গির সময় প্রস্তাবিত শব্দ দেখুন"</string>
-    <string name="gesture_space_aware" msgid="7169910298165673388">"শব্দবন্ধ ইঙ্গিত"</string>
-    <string name="gesture_space_aware_summary" msgid="3761626092188724512">"অঙ্গভঙ্গির সময় ব্যবধান ইনপুট করতে স্পেস কীতে যান"</string>
     <string name="voice_input" msgid="7725046107052037926">"ভয়েস ইনপুট কী"</string>
     <string name="voice_input_disabled_summary" msgid="6419192385407621291">"কোনও ভয়েস ইনপুট পদ্ধতি সক্ষম নয়। ভাষা এবং ইনপুট সেটিংস পরীক্ষা করুন।"</string>
     <string name="configure_input_method" msgid="4444925520298518217">"ইনপুট পদ্ধতি কনফিগার করুন"</string>
@@ -117,7 +109,6 @@
     <string name="prefs_enable_emoji_alt_physical_key_summary" msgid="1002326516601127090">"ফিজিক্যাল Alt কী ইমোজি প্যালেট দেখায়"</string>
     <string name="button_default" msgid="4824983794085575316">"ডিফল্ট"</string>
     <string name="setup_welcome_title" msgid="6678758294706106216">"<xliff:g id="APPLICATION_NAME">%s</xliff:g> এ স্বাগতম"</string>
-    <string name="setup_welcome_additional_description" msgid="5109278388931620095">"ইঙ্গিত টাইপিং এর মাধ্যমে"</string>
     <string name="setup_start_action" msgid="4261815646635054773">"শুরু করা যাক"</string>
     <string name="setup_next_action" msgid="7388109452671117767">"পরবর্তী পদক্ষেপ"</string>
     <string name="setup_steps_title" msgid="750835620571733090">"<xliff:g id="APPLICATION_NAME">%s</xliff:g> সেট-আপ হচ্ছে"</string>

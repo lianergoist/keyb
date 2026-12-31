@@ -28,7 +28,6 @@
     <string name="popup_on_keypress" msgid="8957173605079893697">"बटन दबाने पर पॉपअप दिखाएं"</string>
     <string name="settings_screen_preferences" msgid="2651344303433215540">"प्राथमिकताएं"</string>
     <string name="settings_screen_appearance" msgid="5433429477750100471">"दिखावट और सज्जा"</string>
-    <string name="settings_screen_gesture" msgid="6549199069124022556">"संकेतोें द्वारा टाइपिंग"</string>
     <string name="settings_screen_correction" msgid="5457740749558200546">"लेख सुधार"</string>
     <string name="settings_screen_advanced" msgid="2905347720063899478">"बेहतर सेटिंग"</string>
     <string name="settings_screen_theme" msgid="6744206826660778092">"थीम"</string>
@@ -62,13 +61,6 @@
     <string name="auto_correction_threshold_mode_very_aggressive" msgid="1002799845510475500">"बहुत तेज़"</string>
     <string name="bigram_prediction" msgid="3973898748907276589">"अगले शब्द के सुझाव"</string>
     <string name="bigram_prediction_summary" msgid="9119170359306430265">"सुझाव बनाने में पिछले शब्द का उपयोग करें"</string>
-    <string name="gesture_input" msgid="3172130834412003008">"जेश्चर टाइपिंग चालू करें"</string>
-    <string name="gesture_input_summary" msgid="2654809358251269108">"अक्षरों से स्लाइड करते हुए शब्द इनपुट करें"</string>
-    <string name="gesture_preview_trail" msgid="1614914802819472106">"हाथ के जेस्चर का ट्रेल दिखाएं"</string>
-    <string name="gesture_floating_preview_text" msgid="7266505770073074352">"डायनामिक फ़्लोटिंग की झलक"</string>
-    <string name="gesture_floating_preview_text_summary" msgid="8088162455458685442">"संकेतोें द्वारा टाइपिंग करते समय सुझाया गया शब्द देखें"</string>
-    <string name="gesture_space_aware" msgid="7169910298165673388">"वाक्यांश जेस्चर"</string>
-    <string name="gesture_space_aware_summary" msgid="3761626092188724512">"स्पेस कुंजी तक ग्लाइड करके जेस्चर के दौरान रिक्तियां इनपुट करें"</string>
     <string name="voice_input" msgid="7725046107052037926">"ध्वनि संचालन बटन"</string>
     <string name="voice_input_disabled_summary" msgid="6419192385407621291">"बोलकर फ़ोन को निर्देश देने का तरीका सक्षम नहीं है. भाषा और इनपुट सेटिंग जाँचें."</string>
     <string name="configure_input_method" msgid="4444925520298518217">"इनपुट का तरीका कॉन्‍फ़िगर करें"</string>
@@ -117,7 +109,6 @@
     <string name="prefs_enable_emoji_alt_physical_key_summary" msgid="1002326516601127090">"भौतिक Alt कुंजी इमोजी पैलेट दिखाती है"</string>
     <string name="button_default" msgid="4824983794085575316">"सामान्य"</string>
     <string name="setup_welcome_title" msgid="6678758294706106216">"<xliff:g id="APPLICATION_NAME">%s</xliff:g> में आपका स्वागत है"</string>
-    <string name="setup_welcome_additional_description" msgid="5109278388931620095">"जेस्चर टाइपिंग के साथ"</string>
     <string name="setup_start_action" msgid="4261815646635054773">"आरंभ करें"</string>
     <string name="setup_next_action" msgid="7388109452671117767">"अगला चरण"</string>
     <string name="setup_steps_title" msgid="750835620571733090">"<xliff:g id="APPLICATION_NAME">%s</xliff:g> सेट करना"</string>

@@ -84,23 +84,6 @@ public interface TimerProxy {
      */
     public boolean isInDoubleTapShiftKeyTimeout();
 
-    /**
-     * Start a timer to fire updating batch input while <code>tracker</code> is on hold.
-     * @param tracker the {@link PointerTracker} that stops moving.
-     */
-    public void startUpdateBatchInputTimer(@Nonnull PointerTracker tracker);
-
-    /**
-     * Cancel a timer of firing updating batch input.
-     * @param tracker the {@link PointerTracker} that resumes moving or ends gesture input.
-     */
-    public void cancelUpdateBatchInputTimer(@Nonnull PointerTracker tracker);
-
-    /**
-     * Cancel all timers of firing updating batch input.
-     */
-    public void cancelAllUpdateBatchInputTimers();
-
     public static class Adapter implements TimerProxy {
         @Override
         public void startTypingStateTimer(@Nonnull Key typedKey) {}
@@ -123,11 +106,5 @@ public interface TimerProxy {
         public void cancelDoubleTapShiftKeyTimer() {}
         @Override
         public boolean isInDoubleTapShiftKeyTimeout() { return false; }
-        @Override
-        public void startUpdateBatchInputTimer(@Nonnull PointerTracker tracker) {}
-        @Override
-        public void cancelUpdateBatchInputTimer(@Nonnull PointerTracker tracker) {}
-        @Override
-        public void cancelAllUpdateBatchInputTimers() {}
     }
 }

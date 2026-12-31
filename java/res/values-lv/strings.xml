@@ -28,7 +28,6 @@
     <string name="popup_on_keypress" msgid="8957173605079893697">"Parādās, nospiežot taustiņu"</string>
     <string name="settings_screen_preferences" msgid="2651344303433215540">"Preferences"</string>
     <string name="settings_screen_appearance" msgid="5433429477750100471">"Izskats un izkārtojumi"</string>
-    <string name="settings_screen_gesture" msgid="6549199069124022556">"Ievadīt ar žestiem"</string>
     <string name="settings_screen_correction" msgid="5457740749558200546">"Teksta korekcija"</string>
     <string name="settings_screen_advanced" msgid="2905347720063899478">"Papildu"</string>
     <string name="settings_screen_theme" msgid="6744206826660778092">"Motīvs"</string>
@@ -62,13 +61,6 @@
     <string name="auto_correction_threshold_mode_very_aggressive" msgid="1002799845510475500">"Ļoti agresīvi"</string>
     <string name="bigram_prediction" msgid="3973898748907276589">"Nākamā vārda ieteikumi"</string>
     <string name="bigram_prediction_summary" msgid="9119170359306430265">"Veidojot ieteikumus, izmantot iepriekšējo vārdu"</string>
-    <string name="gesture_input" msgid="3172130834412003008">"Iespējot ievadi ar žestiem"</string>
-    <string name="gesture_input_summary" msgid="2654809358251269108">"Ievadiet vārdu, velkot ar pirkstu pa burtiem."</string>
-    <string name="gesture_preview_trail" msgid="1614914802819472106">"Rādīt žesta pēdas"</string>
-    <string name="gesture_floating_preview_text" msgid="7266505770073074352">"Dinamisk. peldošais priekšsk."</string>
-    <string name="gesture_floating_preview_text_summary" msgid="8088162455458685442">"Skatiet ieteikto vārdu, veicot žestu."</string>
-    <string name="gesture_space_aware" msgid="7169910298165673388">"Frāzes žests"</string>
-    <string name="gesture_space_aware_summary" msgid="3761626092188724512">"Lai ievietotu atstarpi, velciet uz atstarpes taustiņu."</string>
     <string name="voice_input" msgid="7725046107052037926">"Balss ievades atslēga"</string>
     <string name="voice_input_disabled_summary" msgid="6419192385407621291">"Nav iespējota neviena balss ievades metode. Pārbaudiet valodu un ievades iestatījumus."</string>
     <string name="configure_input_method" msgid="4444925520298518217">"Ievades metožu konfigurēšana"</string>
@@ -117,7 +109,6 @@
     <string name="prefs_enable_emoji_alt_physical_key_summary" msgid="1002326516601127090">"Nospiežot taustiņu Alt, tiek parādīta emocijzīmju palete."</string>
     <string name="button_default" msgid="4824983794085575316">"Noklusējums"</string>
     <string name="setup_welcome_title" msgid="6678758294706106216">"Laipni lūdzam pakalpojumā <xliff:g id="APPLICATION_NAME">%s</xliff:g>,"</string>
-    <string name="setup_welcome_additional_description" msgid="5109278388931620095">"kurā varat izmantot ievadi ar žestiem"</string>
     <string name="setup_start_action" msgid="4261815646635054773">"Sākt darbu"</string>
     <string name="setup_next_action" msgid="7388109452671117767">"Nākamā darbība"</string>
     <string name="setup_steps_title" msgid="750835620571733090">"Lietojumprogrammas <xliff:g id="APPLICATION_NAME">%s</xliff:g> iestatīšana"</string>

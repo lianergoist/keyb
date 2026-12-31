@@ -62,13 +62,6 @@ public final class Constants {
         @SuppressWarnings("dep-ann")
         public static final String FORCE_ASCII = "forceAscii";
 
-        /**
-         * The private IME option used to suppress the floating gesture preview for a given text
-         * field. This overrides the corresponding keyboard settings preference.
-         * {@link com.android.inputmethod.latin.settings.SettingsValues#mGestureFloatingPreviewTextEnabled}
-         */
-        public static final String NO_FLOATING_GESTURE_PREVIEW = "noGestureFloatingPreview";
-
         private ImeOption() {
             // This utility class is not publicly instantiable.
         }
@@ -314,19 +307,11 @@ public final class Constants {
                 || screenMetrics == SCREEN_METRICS_LARGE_TABLET;
     }
 
-    /**
-     * Default capacity of gesture points container.
-     * This constant is used by {@link com.android.inputmethod.keyboard.internal.BatchInputArbiter}
-     * and etc. to preallocate regions that contain gesture event points.
-     */
-    public static final int DEFAULT_GESTURE_POINTS_CAPACITY = 128;
-
     public static final int MAX_IME_DECODER_RESULTS = 20;
     public static final int DECODER_SCORE_SCALAR = 1000000;
     public static final int DECODER_MAX_SCORE = 1000000000;
 
     public static final int EVENT_BACKSPACE = 1;
-    public static final int EVENT_REJECTION = 2;
     public static final int EVENT_REVERT = 3;
 
     private Constants() {

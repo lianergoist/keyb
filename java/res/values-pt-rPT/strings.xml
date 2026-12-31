@@ -28,7 +28,6 @@
     <string name="popup_on_keypress" msgid="8957173605079893697">"Mostrar popup ao premir tecla"</string>
     <string name="settings_screen_preferences" msgid="2651344303433215540">"Preferências"</string>
     <string name="settings_screen_appearance" msgid="5433429477750100471">"Aspeto e esquemas"</string>
-    <string name="settings_screen_gesture" msgid="6549199069124022556">"Escrita com gestos"</string>
     <string name="settings_screen_correction" msgid="5457740749558200546">"Correção de texto"</string>
     <string name="settings_screen_advanced" msgid="2905347720063899478">"Avançadas"</string>
     <string name="settings_screen_theme" msgid="6744206826660778092">"Tema"</string>
@@ -62,13 +61,6 @@
     <string name="auto_correction_threshold_mode_very_aggressive" msgid="1002799845510475500">"Muito agressiva"</string>
     <string name="bigram_prediction" msgid="3973898748907276589">"Sugestões da palavra seguinte"</string>
     <string name="bigram_prediction_summary" msgid="9119170359306430265">"Utilizar palavra anterior para fazer sugestões"</string>
-    <string name="gesture_input" msgid="3172130834412003008">"Ativar escrita por toque"</string>
-    <string name="gesture_input_summary" msgid="2654809358251269108">"Introduzir uma palavra ao deslizar lentamente pelas letras"</string>
-    <string name="gesture_preview_trail" msgid="1614914802819472106">"Mostrar percurso do gesto"</string>
-    <string name="gesture_floating_preview_text" msgid="7266505770073074352">"Pré-visual. flutuante dinâmica"</string>
-    <string name="gesture_floating_preview_text_summary" msgid="8088162455458685442">"Ver palavra sugerida enquanto toca"</string>
-    <string name="gesture_space_aware" msgid="7169910298165673388">"Toque de expressão"</string>
-    <string name="gesture_space_aware_summary" msgid="3761626092188724512">"Deslize p/ a tecla de espaço p/ introduzir espaços durante toques"</string>
     <string name="voice_input" msgid="7725046107052037926">"Chave de entrada por voz"</string>
     <string name="voice_input_disabled_summary" msgid="6419192385407621291">"Nenhum método de entrada de texto por voz ativado. Verifique as definições de Idioma e introdução."</string>
     <string name="configure_input_method" msgid="4444925520298518217">"Configurar métodos de introdução"</string>
@@ -117,7 +109,6 @@
     <string name="prefs_enable_emoji_alt_physical_key_summary" msgid="1002326516601127090">"A tecla Alt física mostra a paleta de emoji"</string>
     <string name="button_default" msgid="4824983794085575316">"Predefinido"</string>
     <string name="setup_welcome_title" msgid="6678758294706106216">"Bem-vindo a <xliff:g id="APPLICATION_NAME">%s</xliff:g>"</string>
-    <string name="setup_welcome_additional_description" msgid="5109278388931620095">"com a Escrita com Gestos"</string>
     <string name="setup_start_action" msgid="4261815646635054773">"Começar"</string>
     <string name="setup_next_action" msgid="7388109452671117767">"Passo seguinte"</string>
     <string name="setup_steps_title" msgid="750835620571733090">"Configurar <xliff:g id="APPLICATION_NAME">%s</xliff:g>"</string>

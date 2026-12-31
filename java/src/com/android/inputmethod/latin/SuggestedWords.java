@@ -37,12 +37,10 @@ public class SuggestedWords {
 
     public static final int INPUT_STYLE_NONE = 0;
     public static final int INPUT_STYLE_TYPING = 1;
-    public static final int INPUT_STYLE_UPDATE_BATCH = 2;
-    public static final int INPUT_STYLE_TAIL_BATCH = 3;
-    public static final int INPUT_STYLE_APPLICATION_SPECIFIED = 4;
-    public static final int INPUT_STYLE_RECORRECTION = 5;
-    public static final int INPUT_STYLE_PREDICTION = 6;
-    public static final int INPUT_STYLE_BEGINNING_OF_SENTENCE_PREDICTION = 7;
+    public static final int INPUT_STYLE_APPLICATION_SPECIFIED = 2;
+    public static final int INPUT_STYLE_RECORRECTION = 3;
+    public static final int INPUT_STYLE_PREDICTION = 4;
+    public static final int INPUT_STYLE_BEGINNING_OF_SENTENCE_PREDICTION = 5;
 
     // The maximum number of suggestions available.
     public static final int MAX_SUGGESTIONS = 18;
@@ -229,12 +227,6 @@ public class SuggestedWords {
         return suggestionsList;
     }
 
-    public SuggestedWordInfo getAutoCommitCandidate() {
-        if (mSuggestedWordInfoList.size() <= 0) return null;
-        final SuggestedWordInfo candidate = mSuggestedWordInfoList.get(0);
-        return candidate.isEligibleForAutoCommit() ? candidate : null;
-    }
-
     // non-final for testability.
     public static class SuggestedWordInfo {
         public static final int NOT_AN_INDEX = -1;
@@ -271,9 +263,8 @@ public class SuggestedWords {
         public final int mCodePointCount;
         @Deprecated
         public final Dictionary mSourceDict;
-        // For auto-commit. This keeps track of the index inside the touch coordinates array
-        // passed to native code to get suggestions for a gesture that corresponds to the first
-        // letter of the second word.
+        // The index inside the touch coordinates array passed to native code that corresponds to
+        // the first letter of the second word.
         public final int mIndexOfTouchPointOfSecondWord;
         // For auto-commit. This is a measure of how confident we are that we can commit the
         // first word of this suggestion.
@@ -321,10 +312,6 @@ public class SuggestedWords {
             mCodePointCount = StringUtils.codePointCount(mWord);
             mIndexOfTouchPointOfSecondWord = SuggestedWordInfo.NOT_AN_INDEX;
             mAutoCommitFirstWordConfidence = SuggestedWordInfo.NOT_A_CONFIDENCE;
-        }
-
-        public boolean isEligibleForAutoCommit() {
-            return (isKindOf(KIND_CORRECTION) && NOT_AN_INDEX != mIndexOfTouchPointOfSecondWord);
         }
 
         public int getKind() {
@@ -434,8 +421,7 @@ public class SuggestedWords {
 
     /**
      * @return the {@link SuggestedWordInfo} which corresponds to the word that is originally
-     * typed by the user. Otherwise returns {@code null}. Note that gesture input is not
-     * considered to be a typed word.
+     * typed by the user. Otherwise returns {@code null}.
      */
     @UsedForTesting
     public SuggestedWordInfo getTypedWordInfoOrNull() {

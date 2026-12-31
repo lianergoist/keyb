@@ -63,17 +63,4 @@ public interface DrawingProxy {
      * null to dismiss the sliding-key input preview.
      */
     public void showSlidingKeyInputPreview(@Nullable PointerTracker tracker);
-
-    /**
-     * Show gesture trails.
-     * @param tracker the {@link PointerTracker} whose gesture trail will be shown.
-     * @param showsFloatingPreviewText when true, a gesture floating preview text will be shown
-     * with this <code>tracker</code>'s trail.
-     */
-    public void showGestureTrail(@Nonnull PointerTracker tracker, boolean showsFloatingPreviewText);
-
-    /**
-     * Dismiss a gesture floating preview text without delay.
-     */
-    public void dismissGestureFloatingPreviewTextWithoutDelay();
 }

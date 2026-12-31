@@ -28,7 +28,6 @@
     <string name="popup_on_keypress" msgid="8957173605079893697">"Увеличивать при нажатии"</string>
     <string name="settings_screen_preferences" msgid="2651344303433215540">"Настройки"</string>
     <string name="settings_screen_appearance" msgid="5433429477750100471">"Вид и раскладки"</string>
-    <string name="settings_screen_gesture" msgid="6549199069124022556">"Непрерывный ввод"</string>
     <string name="settings_screen_correction" msgid="5457740749558200546">"Исправление текста"</string>
     <string name="settings_screen_advanced" msgid="2905347720063899478">"Дополнительные настройки"</string>
     <string name="settings_screen_theme" msgid="6744206826660778092">"Тема"</string>
@@ -62,13 +61,6 @@
     <string name="auto_correction_threshold_mode_very_aggressive" msgid="1002799845510475500">"Очень активно"</string>
     <string name="bigram_prediction" msgid="3973898748907276589">"Подсказывать слова"</string>
     <string name="bigram_prediction_summary" msgid="9119170359306430265">"Предлагать подсказки на основе предыдущего слова"</string>
-    <string name="gesture_input" msgid="3172130834412003008">"Включить функцию"</string>
-    <string name="gesture_input_summary" msgid="2654809358251269108">"Вводите слова, не отрывая пальца от клавиатуры"</string>
-    <string name="gesture_preview_trail" msgid="1614914802819472106">"Рисовать линию"</string>
-    <string name="gesture_floating_preview_text" msgid="7266505770073074352">"Показывать подсказки"</string>
-    <string name="gesture_floating_preview_text_summary" msgid="8088162455458685442">"Показывать подсказки при вводе текста"</string>
-    <string name="gesture_space_aware" msgid="7169910298165673388">"Непрерывный ввод фраз"</string>
-    <string name="gesture_space_aware_summary" msgid="3761626092188724512">"Проводите по клавише пробела после каждого слова"</string>
     <string name="voice_input" msgid="7725046107052037926">"Клавиша голосового ввода"</string>
     <string name="voice_input_disabled_summary" msgid="6419192385407621291">"Голосовой способ ввода не включен. Проверьте раздел настроек \"Язык и ввод\"."</string>
     <string name="configure_input_method" msgid="4444925520298518217">"Настройка способов ввода"</string>
@@ -117,7 +109,6 @@
     <string name="prefs_enable_emoji_alt_physical_key_summary" msgid="1002326516601127090">"Открывать список смайликов нажатием клавиши ALT"</string>
     <string name="button_default" msgid="4824983794085575316">"По умолчанию"</string>
     <string name="setup_welcome_title" msgid="6678758294706106216">"Представляем приложение \"<xliff:g id="APPLICATION_NAME">%s</xliff:g>\""</string>
-    <string name="setup_welcome_additional_description" msgid="5109278388931620095">"с непрерывным вводом"</string>
     <string name="setup_start_action" msgid="4261815646635054773">"Начать работу"</string>
     <string name="setup_next_action" msgid="7388109452671117767">"Далее"</string>
     <string name="setup_steps_title" msgid="750835620571733090">"<xliff:g id="APPLICATION_NAME">%s</xliff:g>: настройка"</string>

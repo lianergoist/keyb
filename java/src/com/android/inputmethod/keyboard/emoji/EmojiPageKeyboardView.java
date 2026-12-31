@@ -126,7 +126,7 @@ final class EmojiPageKeyboardView extends KeyboardView implements
         return true;
     }
 
-    // {@link GestureEnabler#OnGestureListener} methods.
+    // {@link GestureDetector#OnGestureListener} methods.
     private Key mCurrentKey;
     private Runnable mPendingKeyDown;
     private final Handler mHandler;

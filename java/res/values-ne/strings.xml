@@ -28,7 +28,6 @@
     <string name="popup_on_keypress" msgid="8957173605079893697">"कुञ्जी दबाउँदा पपअप"</string>
     <string name="settings_screen_preferences" msgid="2651344303433215540">"प्राथमिकताहरू"</string>
     <string name="settings_screen_appearance" msgid="5433429477750100471">"आवरण तथा लेआउटहरू"</string>
-    <string name="settings_screen_gesture" msgid="6549199069124022556">"इशारा टाइपिङ"</string>
     <string name="settings_screen_correction" msgid="5457740749558200546">"पाठ सुधार"</string>
     <string name="settings_screen_advanced" msgid="2905347720063899478">"उन्नत"</string>
     <string name="settings_screen_theme" msgid="6744206826660778092">"विषयवस्तु"</string>
@@ -62,13 +61,6 @@
     <string name="auto_correction_threshold_mode_very_aggressive" msgid="1002799845510475500">"ज्यादै आक्रामक"</string>
     <string name="bigram_prediction" msgid="3973898748907276589">"अर्को शब्द सुझाव"</string>
     <string name="bigram_prediction_summary" msgid="9119170359306430265">"सुझावहरू निर्माण गर्न अघिल्लो शब्द प्रयोग गर्नुहोस्"</string>
-    <string name="gesture_input" msgid="3172130834412003008">"इशारा टाइप गर्ने सक्षम पार्नुहोस्"</string>
-    <string name="gesture_input_summary" msgid="2654809358251269108">"अक्षर स्लाइड गरी शब्द इनपुट गर्नुहोस्"</string>
-    <string name="gesture_preview_trail" msgid="1614914802819472106">"इशारा ट्रेल देखाउनुहोस्"</string>
-    <string name="gesture_floating_preview_text" msgid="7266505770073074352">"गतिशील फ्लोटिङ पूर्वावलोकन"</string>
-    <string name="gesture_floating_preview_text_summary" msgid="8088162455458685442">"इशारा गर्दा सुझाव दिइएको शब्द हेर्नुहोस्"</string>
-    <string name="gesture_space_aware" msgid="7169910298165673388">"वाक्यांश इशारा"</string>
-    <string name="gesture_space_aware_summary" msgid="3761626092188724512">"इशाराको बखतमा स्पेस कुञ्जीमा ग्लाईडिंग द्वारा आगत खाली ठाउँहरू"</string>
     <string name="voice_input" msgid="7725046107052037926">"आवाज इनपुट कुञ्जी"</string>
     <string name="voice_input_disabled_summary" msgid="6419192385407621291">"कुनै पनि आवाज इनपुट विधिलाई सक्रिय गरिएको छैन। भाषा र इनपुट सम्बन्धी सेटिङहरूलाई जाँच गर्नुहोस्।"</string>
     <string name="configure_input_method" msgid="4444925520298518217">"इनपुट विधिहरू कन्फिगर गर्नुहोस्"</string>
@@ -117,7 +109,6 @@
     <string name="prefs_enable_emoji_alt_physical_key_summary" msgid="1002326516601127090">"भौतिक Alt कुञ्जीले इमोजी प्यालेट देखाउँछ"</string>
     <string name="button_default" msgid="4824983794085575316">"पूर्वनिर्धारित"</string>
     <string name="setup_welcome_title" msgid="6678758294706106216">"तपाईँलाई स्वागत छ<xliff:g id="APPLICATION_NAME">%s</xliff:g>"</string>
-    <string name="setup_welcome_additional_description" msgid="5109278388931620095">"इशारा टाइप गर्नेसँग"</string>
     <string name="setup_start_action" msgid="4261815646635054773">"सुरु गरौं"</string>
     <string name="setup_next_action" msgid="7388109452671117767">"अर्को चरण"</string>
     <string name="setup_steps_title" msgid="750835620571733090">"स्थापना गर्दै <xliff:g id="APPLICATION_NAME">%s</xliff:g>"</string>

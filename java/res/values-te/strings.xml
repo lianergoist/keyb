@@ -28,7 +28,6 @@
     <string name="popup_on_keypress" msgid="8957173605079893697">"కీని నొక్కినప్పుడు పాప్‌అప్ చూపు"</string>
     <string name="settings_screen_preferences" msgid="2651344303433215540">"ప్రాధాన్యతలు"</string>
     <string name="settings_screen_appearance" msgid="5433429477750100471">"కనిపించే తీరు &amp; లేఅవుట్‌లు"</string>
-    <string name="settings_screen_gesture" msgid="6549199069124022556">"సంజ్ఞ టైపింగ్"</string>
     <string name="settings_screen_correction" msgid="5457740749558200546">"వచన సవరణ"</string>
     <string name="settings_screen_advanced" msgid="2905347720063899478">"అధునాతనం"</string>
     <string name="settings_screen_theme" msgid="6744206826660778092">"థీమ్"</string>
@@ -62,13 +61,6 @@
     <string name="auto_correction_threshold_mode_very_aggressive" msgid="1002799845510475500">"చాలా తీవ్రం"</string>
     <string name="bigram_prediction" msgid="3973898748907276589">"తర్వాతి-పదం సూచనలు"</string>
     <string name="bigram_prediction_summary" msgid="9119170359306430265">"సూచనలను రూపొందించడంలో మునుపటి పదాన్ని ఉపయోగించు"</string>
-    <string name="gesture_input" msgid="3172130834412003008">"సంజ్ఞ టైపింగ్‌ను ప్రారంభించండి"</string>
-    <string name="gesture_input_summary" msgid="2654809358251269108">"అక్షరాల గుండా స్లైడ్ చేయడం ద్వారా పదాన్ని ఇన్‌పుట్ చేయండి"</string>
-    <string name="gesture_preview_trail" msgid="1614914802819472106">"సంజ్ఞ ట్రయిల్‌ను చూపు"</string>
-    <string name="gesture_floating_preview_text" msgid="7266505770073074352">"డైనమిక్ ఫ్లోటింగ్ పరిదృశం"</string>
-    <string name="gesture_floating_preview_text_summary" msgid="8088162455458685442">"సంజ్ఞలు చేసేటప్పుడు సూచిత పదాన్ని చూడండి"</string>
-    <string name="gesture_space_aware" msgid="7169910298165673388">"పదబంధం సంజ్ఞ"</string>
-    <string name="gesture_space_aware_summary" msgid="3761626092188724512">"స్పేస్ కీకి గ్లైడ్ చేయడం ద్వారా సంజ్ఞల సమయంలో అంతరాలను ఇన్‌పుట్ చేయండి"</string>
     <string name="voice_input" msgid="7725046107052037926">"వాయిస్ ఇన్‌పుట్ కీ"</string>
     <string name="voice_input_disabled_summary" msgid="6419192385407621291">"వాయిస్ ఇన్‌పుట్ పద్ధతులు ఏవీ ప్రారంభించబడలేదు. భాషలు &amp; ఇన్‌పుట్ సెట్టింగ్‌లను తనిఖీ చేయండి."</string>
     <string name="configure_input_method" msgid="4444925520298518217">"ఇన్‌పుట్ పద్ధతులను కాన్ఫిగర్ చేయండి"</string>
@@ -117,7 +109,6 @@
     <string name="prefs_enable_emoji_alt_physical_key_summary" msgid="1002326516601127090">"భౌతిక Alt కీ ఎమోజి ఫలకాన్ని చూపుతుంది"</string>
     <string name="button_default" msgid="4824983794085575316">"డిఫాల్ట్"</string>
     <string name="setup_welcome_title" msgid="6678758294706106216">"<xliff:g id="APPLICATION_NAME">%s</xliff:g>కు స్వాగతం"</string>
-    <string name="setup_welcome_additional_description" msgid="5109278388931620095">"సంజ్ఞ టైపింగ్‌తో"</string>
     <string name="setup_start_action" msgid="4261815646635054773">"ప్రారంభించండి"</string>
     <string name="setup_next_action" msgid="7388109452671117767">"తర్వాత దశ"</string>
     <string name="setup_steps_title" msgid="750835620571733090">"<xliff:g id="APPLICATION_NAME">%s</xliff:g>ని సెటప్ చేయడం"</string>
