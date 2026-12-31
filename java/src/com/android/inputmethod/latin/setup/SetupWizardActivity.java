@@ -22,6 +22,7 @@ import android.content.Intent;
 import android.content.res.Resources;
 import android.media.MediaPlayer;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Message;
 import android.provider.Settings;
@@ -32,6 +33,8 @@ import android.view.inputmethod.InputMethodManager;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.VideoView;
+import android.window.OnBackInvokedCallback;
+import android.window.OnBackInvokedDispatcher;
 
 import com.android.inputmethod.latin.R;
 import com.android.inputmethod.latin.settings.SettingsActivity;
@@ -72,6 +75,9 @@ public final class SetupWizardActivity extends Activity implements View.OnClickL
     private static final int STEP_3 = 3;
     private static final int STEP_LAUNCHING_IME_SETTINGS = 4;
     private static final int STEP_BACK_FROM_IME_SETTINGS = 5;
+
+    // Null when going back should leave the wizard. Only used since Android 13.
+    private OnBackInvokedCallback mBackToWelcomeCallback;
 
     private SettingsPoolingHandler mHandler;
 
@@ -364,14 +370,37 @@ public final class SetupWizardActivity extends Activity implements View.OnClickL
         updateSetupStepView();
     }
 
+    // Not called since Android 16, see {@link #updateBackToWelcomeCallback()}.
     @Override
     public void onBackPressed() {
         if (mStepNumber == STEP_1) {
-            mStepNumber = STEP_WELCOME;
-            updateSetupStepView();
+            backToWelcomeScreen();
             return;
         }
         super.onBackPressed();
+    }
+
+    private void backToWelcomeScreen() {
+        mStepNumber = STEP_WELCOME;
+        updateSetupStepView();
+    }
+
+    private void updateBackToWelcomeCallback() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+            return;
+        }
+        final boolean needsCallback = (mStepNumber == STEP_1);
+        if (needsCallback == (mBackToWelcomeCallback != null)) {
+            return;
+        }
+        if (needsCallback) {
+            mBackToWelcomeCallback = this::backToWelcomeScreen;
+            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
+                    OnBackInvokedDispatcher.PRIORITY_DEFAULT, mBackToWelcomeCallback);
+        } else {
+            getOnBackInvokedDispatcher().unregisterOnBackInvokedCallback(mBackToWelcomeCallback);
+            mBackToWelcomeCallback = null;
+        }
     }
 
     void hideWelcomeVideoAndShowWelcomeImage() {
@@ -408,6 +437,7 @@ public final class SetupWizardActivity extends Activity implements View.OnClickL
     }
 
     private void updateSetupStepView() {
+        updateBackToWelcomeCallback();
         mSetupWizard.setVisibility(View.VISIBLE);
         final boolean welcomeScreen = (mStepNumber == STEP_WELCOME);
         mWelcomeScreen.setVisibility(welcomeScreen ? View.VISIBLE : View.GONE);

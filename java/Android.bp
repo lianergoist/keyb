@@ -54,7 +54,7 @@ android_app {
     aapt_include_all_resources: true,
 
     min_sdk_version: "26",
-    target_sdk_version: "30",
+    target_sdk_version: "36",
     sdk_version: "current",
 
     product_specific: true,

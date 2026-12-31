@@ -105,6 +105,7 @@ public final class DebugSettingsFragment extends SubScreenFragment
             final Intent intent = new Intent(
                     DictionaryDumpBroadcastReceiver.DICTIONARY_DUMP_INTENT_ACTION);
             intent.putExtra(DictionaryDumpBroadcastReceiver.DICTIONARY_NAME_KEY, dictName);
+            intent.setPackage(context.getPackageName());
             context.sendBroadcast(intent);
             return true;
         }

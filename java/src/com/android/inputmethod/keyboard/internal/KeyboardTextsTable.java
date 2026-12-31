@@ -4194,5 +4194,7 @@ public final class KeyboardTextsTable {
             sLocaleToTextsTableMap.put(locale, textsTable);
             sTextsTableToLocaleMap.put(textsTable, locale);
         }
+        // Since Android 14 {@link Locale} uses "he" instead of "iw" for Hebrew.
+        sLocaleToTextsTableMap.put("he", sLocaleToTextsTableMap.get("iw"));
     }
 }

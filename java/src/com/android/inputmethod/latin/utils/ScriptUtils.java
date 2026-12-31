@@ -59,6 +59,8 @@ public class ScriptUtils {
         mLanguageCodeToScriptCode.put("ru", SCRIPT_CYRILLIC);
         mLanguageCodeToScriptCode.put("ka", SCRIPT_GEORGIAN);
         mLanguageCodeToScriptCode.put("el", SCRIPT_GREEK);
+        mLanguageCodeToScriptCode.put("he", SCRIPT_HEBREW);
+        // The code for Hebrew used before Android 14.
         mLanguageCodeToScriptCode.put("iw", SCRIPT_HEBREW);
         mLanguageCodeToScriptCode.put("km", SCRIPT_KHMER);
         mLanguageCodeToScriptCode.put("lo", SCRIPT_LAO);

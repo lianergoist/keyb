@@ -17,10 +17,16 @@
 package com.android.inputmethod.latin;
 
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Insets;
+import android.graphics.Paint;
 import android.graphics.Rect;
+import android.os.Build;
 import android.util.AttributeSet;
 import android.view.MotionEvent;
 import android.view.View;
+import android.view.WindowInsets;
 import android.widget.FrameLayout;
 
 import com.android.inputmethod.accessibility.AccessibilityUtils;
@@ -30,6 +36,7 @@ import com.android.inputmethod.latin.suggestions.SuggestionStripView;
 
 public final class InputView extends FrameLayout {
     private final Rect mInputViewRect = new Rect();
+    private final Paint mNavigationBarPaint = new Paint();
     private MainKeyboardView mMainKeyboardView;
     private KeyboardTopPaddingForwarder mKeyboardTopPaddingForwarder;
     private MoreSuggestionsViewCanceler mMoreSuggestionsViewCanceler;
@@ -37,6 +44,37 @@ public final class InputView extends FrameLayout {
 
     public InputView(final Context context, final AttributeSet attrs) {
         super(context, attrs, 0);
+        mNavigationBarPaint.setColor(Color.BLACK);
+    }
+
+    @Override
+    public WindowInsets onApplyWindowInsets(final WindowInsets insets) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM) {
+            // Since Android 15 the window is always drawn behind the navigation bar, so the
+            // keyboard has to be kept clear of it here.
+            final Insets bars = insets.getInsets(
+                    WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
+            setPadding(bars.left, 0, bars.right, bars.bottom);
+        }
+        return super.onApplyWindowInsets(insets);
+    }
+
+    @Override
+    protected void dispatchDraw(final Canvas canvas) {
+        if (getPaddingBottom() > 0 && isKeyboardVisible()) {
+            canvas.drawRect(0, getHeight() - getPaddingBottom(), getWidth(), getHeight(),
+                    mNavigationBarPaint);
+        }
+        super.dispatchDraw(canvas);
+    }
+
+    private boolean isKeyboardVisible() {
+        for (int i = 0; i < getChildCount(); i++) {
+            if (getChildAt(i).getVisibility() == View.VISIBLE) {
+                return true;
+            }
+        }
+        return false;
     }
 
     @Override

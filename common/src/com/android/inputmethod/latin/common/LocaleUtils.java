@@ -195,7 +195,8 @@ public final class LocaleUtils {
         // List of known Right-To-Left language codes.
         sRtlLanguageCodes.add("ar"); // Arabic
         sRtlLanguageCodes.add("fa"); // Persian
-        sRtlLanguageCodes.add("iw"); // Hebrew
+        sRtlLanguageCodes.add("he"); // Hebrew
+        sRtlLanguageCodes.add("iw"); // Hebrew, the code used before Android 14
         sRtlLanguageCodes.add("ku"); // Kurdish
         sRtlLanguageCodes.add("ps"); // Pashto
         sRtlLanguageCodes.add("sd"); // Sindhi
