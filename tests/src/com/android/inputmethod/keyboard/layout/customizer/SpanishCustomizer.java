@@ -12,6 +12,8 @@
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
  * See the License for the specific language governing permissions and
  * limitations under the License.
+ *
+ * Modified for Rpix Keyboard.
  */
 
 package com.android.inputmethod.keyboard.layout.customizer;
@@ -27,7 +29,7 @@ public class SpanishCustomizer extends LayoutCustomizer {
 
     @Override
     public ExpectedKey[] getPunctuationMoreKeys(final boolean isPhone) {
-        return isPhone ? SPANISH_PHONE_PUNCTUATION_MORE_KEYS : TABLET_PUNCTUATION_MORE_KEYS;
+        return SPANISH_PHONE_PUNCTUATION_MORE_KEYS;
     }
 
     // Punctuation more keys for phone form factor.

@@ -136,6 +136,34 @@
                 latin:backgroundType="functional" />
         </default>
     </switch>
+    <switch>
+        <case
+            latin:keyboardLayoutSetElement="alphabetShiftLocked|alphabetShiftLockShifted"
+        >
+            <key-style
+                latin:styleName="capsLockKeyStyle"
+                latin:keySpec="!icon/capslock_key|!code/key_capslock"
+                latin:keyActionFlags="noKeyPreview"
+                latin:backgroundType="stickyOn" />
+        </case>
+        <default>
+            <key-style
+                latin:styleName="capsLockKeyStyle"
+                latin:keySpec="!icon/capslock_key|!code/key_capslock"
+                latin:keyActionFlags="noKeyPreview"
+                latin:backgroundType="stickyOff" />
+        </default>
+    </switch>
+    <key-style
+        latin:styleName="arrowLeftKeyStyle"
+        latin:keySpec="!icon/arrow_left_key|!code/key_arrow_left"
+        latin:keyActionFlags="isRepeatable|noKeyPreview"
+        latin:backgroundType="functional" />
+    <key-style
+        latin:styleName="arrowRightKeyStyle"
+        latin:keySpec="!icon/arrow_right_key|!code/key_arrow_right"
+        latin:keyActionFlags="isRepeatable|noKeyPreview"
+        latin:backgroundType="functional" />
     <key-style
         latin:styleName="baseForLayoutSwitchKeyStyle"
         latin:keyLabelFlags="preserveCase|followFunctionalTextColor"

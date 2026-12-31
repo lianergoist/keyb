@@ -12,6 +12,8 @@
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
  * See the License for the specific language governing permissions and
  * limitations under the License.
+ *
+ * Modified for Rpix Keyboard.
  */
 
 package com.android.inputmethod.keyboard.layout.tests;
@@ -41,7 +43,7 @@ public class TestsTagalog extends TestsSpanish {
 
         @Override
         public ExpectedKey[] getPunctuationMoreKeys(final boolean isPhone) {
-            return isPhone ? PHONE_PUNCTUATION_MORE_KEYS : TABLET_PUNCTUATION_MORE_KEYS;
+            return PHONE_PUNCTUATION_MORE_KEYS;
         }
     }
 }

@@ -70,8 +70,15 @@
             latin:keyStyle="toAlphaKeyStyle"
             latin:keyWidth="10.0%p" />
         <include
-            latin:keyboardLayout="@xml/row_symbols4" />
+            latin:keyboardLayout="@xml/key_emoji"
+            latin:keyWidth="10.0%p" />
         <include
-            latin:keyboardLayout="@xml/key_emoji" />
+            latin:keyboardLayout="@xml/row_symbols4" />
+        <Key
+            latin:keyStyle="arrowLeftKeyStyle"
+            latin:keyWidth="8.0%p" />
+        <Key
+            latin:keyStyle="arrowRightKeyStyle"
+            latin:keyWidth="fillRight" />
     </Row>
 </merge>

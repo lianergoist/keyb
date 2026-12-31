@@ -54,6 +54,8 @@ public final class KeyboardCodesSet {
         "key_emoji",
         "key_alpha_from_emoji",
         "key_unspecified",
+        "key_arrow_left",
+        "key_arrow_right",
     };
 
     private static final int[] DEFAULT = {
@@ -73,6 +75,8 @@ public final class KeyboardCodesSet {
         Constants.CODE_EMOJI,
         Constants.CODE_ALPHA_FROM_EMOJI,
         Constants.CODE_UNSPECIFIED,
+        Constants.CODE_ARROW_LEFT,
+        Constants.CODE_ARROW_RIGHT,
     };
 
     static {

@@ -12,6 +12,8 @@
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
  * See the License for the specific language governing permissions and
  * limitations under the License.
+ *
+ * Modified for Rpix Keyboard.
  */
 
 package com.android.inputmethod.keyboard.layout;
@@ -77,8 +79,7 @@ public final class Hebrew extends LayoutBase {
 
         @Override
         public ExpectedKey[] getPunctuationMoreKeys(final boolean isPhone) {
-            return isPhone ? RTL_PHONE_PUNCTUATION_MORE_KEYS
-                    : RTL_TABLET_PUNCTUATION_MORE_KEYS;
+            return RTL_PHONE_PUNCTUATION_MORE_KEYS;
         }
 
         // U+05D0: "א" HEBREW LETTER ALEF
@@ -92,10 +93,6 @@ public final class Hebrew extends LayoutBase {
         private static final ExpectedKey[] RTL_PHONE_PUNCTUATION_MORE_KEYS = joinKeys(
                 ",", "?", "!", "#", key(")", "("), key("(", ")"), "/", ";",
                 "'", "@", ":", "-", "\"", "+", "%", "&");
-        // Punctuation more keys for tablet form factor.
-        private static final ExpectedKey[] RTL_TABLET_PUNCTUATION_MORE_KEYS = joinKeys(
-                ",", "'", "#", key(")", "("), key("(", ")"), "/", ";",
-                "@", ":", "-", "\"", "+", "%", "&");
     }
 
     @Override

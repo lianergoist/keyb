@@ -12,6 +12,8 @@
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
  * See the License for the specific language governing permissions and
  * limitations under the License.
+ *
+ * Modified for Rpix Keyboard.
  */
 
 package com.android.inputmethod.keyboard.layout;
@@ -75,6 +77,23 @@ public abstract class LayoutBase extends AbstractLayoutBase {
         final LayoutCustomizer customizer = getCustomizer();
         final int numberOfRows = customizer.getNumberOfRows();
         builder.setKeysOfRow(numberOfRows, (Object[])customizer.getSpaceKeys(isPhone));
+        if (!isPhone && customizer.getLeftShiftKeys(isPhone).length > 0) {
+            // Tab, Caps Lock and Shift are above each other, and the comma and period keys are
+            // beside the right shift key.
+            builder.addKeysOnTheRightOfRow(1, DELETE_KEY)
+                    .addKeysOnTheLeftOfRow(numberOfRows - 3, TAB_KEY)
+                    .addKeysOnTheLeftOfRow(numberOfRows - 2, CAPSLOCK_KEY)
+                    .addKeysOnTheRightOfRow(numberOfRows - 2, customizer.getEnterKey(isPhone))
+                    .addKeysOnTheLeftOfRow(numberOfRows - 1,
+                            (Object[])customizer.getLeftShiftKeys(isPhone))
+                    .addKeysOnTheRightOfRow(numberOfRows - 1,
+                            (Object[])customizer.getTabletKeysRightToLetters())
+                    .addKeysOnTheLeftOfRow(numberOfRows, customizer.getSymbolsKey(),
+                            customizer.getEmojiKey(isPhone))
+                    .addKeysOnTheRightOfRow(numberOfRows, ARROW_LEFT_KEY, ARROW_RIGHT_KEY);
+            return builder;
+        }
+        builder.addKeysOnTheLeftOfRow(numberOfRows, customizer.getEmojiKey(isPhone));
         builder.addKeysOnTheLeftOfRow(
                 numberOfRows, (Object[])customizer.getKeysLeftToSpacebar(isPhone));
         builder.addKeysOnTheRightOfRow(
@@ -87,7 +106,7 @@ public abstract class LayoutBase extends AbstractLayoutBase {
             builder.addKeysOnTheRightOfRow(1, DELETE_KEY)
                     .addKeysOnTheRightOfRow(numberOfRows - 2, customizer.getEnterKey(isPhone))
                     .addKeysOnTheLeftOfRow(numberOfRows, customizer.getSymbolsKey())
-                    .addKeysOnTheRightOfRow(numberOfRows, customizer.getEmojiKey(isPhone));
+                    .addKeysOnTheRightOfRow(numberOfRows, ARROW_LEFT_KEY, ARROW_RIGHT_KEY);
         }
         builder.addKeysOnTheLeftOfRow(
                 numberOfRows - 1, (Object[])customizer.getLeftShiftKeys(isPhone));

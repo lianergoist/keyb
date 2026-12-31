@@ -533,6 +533,10 @@ public final class RichInputConnection {
                 }
                 mExpectedSelEnd = mExpectedSelStart;
                 break;
+            case KeyEvent.KEYCODE_DPAD_LEFT:
+            case KeyEvent.KEYCODE_DPAD_RIGHT:
+                // The editor tells the new position of the cursor.
+                break;
             case KeyEvent.KEYCODE_UNKNOWN:
                 if (null != keyEvent.getCharacters()) {
                     mCommittedTextBeforeComposingText.append(keyEvent.getCharacters());

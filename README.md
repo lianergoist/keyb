@@ -12,7 +12,7 @@ It is not published, endorsed or supported by Google.
 - A number row, which can be turned off, and an adjustable keyboard height
 - An emoji key next to the space bar
 - A clipboard above the keyboard, where texts can be pinned. Pinned texts stay on the device.
-- Tablet layouts
+- Tablet layouts with Tab, Caps Lock and arrow keys
 - The languages of LatinIME, each with its own layout
 - Word suggestions from a word list that you download and load yourself, and from the words you
   type. They are stored on the device only.

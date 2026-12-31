@@ -148,13 +148,25 @@ public class LayoutCustomizer extends AbstractLayoutBase {
     }
 
     /**
-     * Get the right shift keys.
+     * Get the keys to the right of the letters in the row above the spacebar, for the layouts that
+     * have no shift keys on tablets.
      * @param isPhone true if requesting phone's keys.
      * @return the array of {@link ExpectedKey} that should be placed at right edge of the
      *         keyboard.
      */
     public ExpectedKey[] getRightShiftKeys(final boolean isPhone) {
-        return isPhone ? EMPTY_KEYS : joinKeys(EXCLAMATION_AND_QUESTION_MARKS, SHIFT_KEY);
+        return isPhone ? EMPTY_KEYS : EXCLAMATION_AND_QUESTION_MARKS;
+    }
+
+    /**
+     * Get the keys to the right of the letters in the row of the shift keys of the tablet layouts
+     * that have shift keys.
+     * @return the array of {@link ExpectedKey} that should be placed at right edge of the
+     *         keyboard.
+     */
+    public ExpectedKey[] getTabletKeysRightToLetters() {
+        return joinKeys(getKeysLeftToSpacebar(false /* isPhone */),
+                getKeysRightToSpacebar(false /* isPhone */), HYPHEN_KEY, SHIFT_KEY);
     }
 
     /**
@@ -211,6 +223,6 @@ public class LayoutCustomizer extends AbstractLayoutBase {
      * @return the array of {@link ExpectedKey} that are "more keys" of the punctuation key.
      */
     public ExpectedKey[] getPunctuationMoreKeys(final boolean isPhone) {
-        return isPhone ? PHONE_PUNCTUATION_MORE_KEYS : TABLET_PUNCTUATION_MORE_KEYS;
+        return PHONE_PUNCTUATION_MORE_KEYS;
     }
 }

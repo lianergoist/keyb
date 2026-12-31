@@ -26,8 +26,11 @@
     <include
         latin:keyboardLayout="@xml/key_styles_common" />
     <Row
-        latin:keyWidth="9.0%p"
+        latin:keyWidth="7.143%p"
     >
+        <Key
+            latin:keyStyle="tabKeyStyle"
+            latin:keyWidth="12.857%p" />
         <include
             latin:keyboardLayout="@xml/rowkeys_dvorak1" />
         <Key
@@ -35,8 +38,11 @@
             latin:keyWidth="fillRight" />
     </Row>
     <Row
-        latin:keyWidth="9.0%p"
+        latin:keyWidth="7.143%p"
     >
+        <Key
+            latin:keyStyle="capsLockKeyStyle"
+            latin:keyWidth="11.071%p" />
         <include
             latin:keyboardLayout="@xml/rowkeys_dvorak2" />
         <Key
@@ -44,19 +50,20 @@
             latin:keyWidth="fillRight" />
     </Row>
     <Row
-        latin:keyWidth="9.0%p"
+        latin:keyWidth="7.143%p"
     >
         <Key
             latin:keyStyle="shiftKeyStyle"
-            latin:keyWidth="10.0%p" />
+            latin:keyWidth="9.286%p" />
         <include
             latin:keyboardLayout="@xml/rowkeys_dvorak3" />
+        <include
+            latin:keyboardLayout="@xml/keys_comma_period_hyphen"
+            latin:keyWidth="5.714%p" />
         <Key
             latin:keyStyle="shiftKeyStyle"
             latin:keyWidth="fillRight" />
     </Row>
-    <!-- Dvorak layout shares almost the same row with Qwerty layout.
-         The difference is defined in xml-sw600dp/row_qwerty4.xml. -->
     <include
         latin:keyboardLayout="@xml/row_qwerty4" />
 </merge>

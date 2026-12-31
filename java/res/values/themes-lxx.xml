@@ -75,6 +75,9 @@
         <item name="iconZwjKey">@drawable/ic_key_zwj</item>
         <item name="iconEmojiActionKey">@drawable/sym_keyboard_smiley_lxx_dark</item>
         <item name="iconEmojiNormalKey">@drawable/ic_key_emoji</item>
+        <item name="iconCapsLockKey">@drawable/ic_key_capslock</item>
+        <item name="iconArrowLeftKey">@drawable/ic_key_arrow_left</item>
+        <item name="iconArrowRightKey">@drawable/ic_key_arrow_right</item>
     </style>
     <style
         name="InputView.LXX"

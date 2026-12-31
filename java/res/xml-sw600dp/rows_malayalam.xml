@@ -47,5 +47,5 @@
         <include latin:keyboardLayout="@xml/rowkeys_malayalam3" />
         <include latin:keyboardLayout="@xml/keys_exclamation_question" />
     </Row>
-    <include latin:keyboardLayout="@xml/row_qwerty4" />
+    <include latin:keyboardLayout="@xml/row_no_shift4" />
 </merge>

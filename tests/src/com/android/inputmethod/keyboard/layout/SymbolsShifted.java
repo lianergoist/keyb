@@ -12,6 +12,8 @@
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
  * See the License for the specific language governing permissions and
  * limitations under the License.
+ *
+ * Modified for Rpix Keyboard.
  */
 
 package com.android.inputmethod.keyboard.layout;
@@ -49,8 +51,9 @@ public class SymbolsShifted extends AbstractLayoutBase {
                     .addKeysOnTheRightOfRow(2, customizer.getEnterKey(isPhone))
                     .addKeysOnTheLeftOfRow(3, customizer.getBackToSymbolsKey())
                     .addKeysOnTheRightOfRow(3, customizer.getBackToSymbolsKey())
-                    .addKeysOnTheLeftOfRow(4, customizer.getAlphabetKey())
-                    .addKeysOnTheRightOfRow(4, customizer.getEmojiKey(isPhone));
+                    .addKeysOnTheLeftOfRow(4, customizer.getAlphabetKey(),
+                            customizer.getEmojiKey(isPhone))
+                    .addKeysOnTheRightOfRow(4, ARROW_LEFT_KEY, ARROW_RIGHT_KEY);
         }
         return builder.build();
     }

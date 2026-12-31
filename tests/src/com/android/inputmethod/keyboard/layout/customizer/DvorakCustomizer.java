@@ -12,6 +12,8 @@
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
  * See the License for the specific language governing permissions and
  * limitations under the License.
+ *
+ * Modified for Rpix Keyboard.
  */
 
 package com.android.inputmethod.keyboard.layout.customizer;
@@ -32,7 +34,17 @@ public class DvorakCustomizer extends LayoutCustomizer {
 
     @Override
     public ExpectedKey[] getRightShiftKeys(final boolean isPhone) {
-        return isPhone ? EMPTY_KEYS : joinKeys(key("z"), SHIFT_KEY);
+        return EMPTY_KEYS;
+    }
+
+    @Override
+    public ExpectedKey[] getTabletKeysRightToLetters() {
+        return joinKeys(key("z"), super.getTabletKeysRightToLetters());
+    }
+
+    @Override
+    public ExpectedKey[] getPunctuationMoreKeys(final boolean isPhone) {
+        return isPhone ? PHONE_PUNCTUATION_MORE_KEYS : TABLET_PUNCTUATION_MORE_KEYS;
     }
 
     @Override

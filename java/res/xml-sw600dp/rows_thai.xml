@@ -20,53 +20,62 @@
 */
 -->
 
-<merge xmlns:latin="http://schemas.android.com/apk/res-auto">
-    <include latin:keyboardLayout="@xml/key_styles_common" />
+<merge
+    xmlns:latin="http://schemas.android.com/apk/res-auto"
+>
+    <include
+        latin:keyboardLayout="@xml/key_styles_common" />
     <Row
-        latin:keyWidth="7.5%p"
+        latin:keyWidth="6.667%p"
         latin:keyLabelFlags="fontNormal"
     >
-        <include latin:keyboardLayout="@xml/rowkeys_thai1" />
+        <include
+            latin:keyboardLayout="@xml/rowkeys_thai1" />
         <Key
             latin:keyStyle="deleteKeyStyle"
             latin:keyWidth="fillRight" />
     </Row>
     <Row
-        latin:keyWidth="7.5%p"
+        latin:keyWidth="6.667%p"
         latin:keyLabelFlags="fontNormal"
     >
+        <Key
+            latin:keyStyle="tabKeyStyle"
+            latin:keyWidth="13.333%p" />
         <include
-            latin:keyboardLayout="@xml/rowkeys_thai2"
-            latin:keyXPos="2.5%p" />
-        <include latin:keyboardLayout="@xml/key_thai_kho_khuat" />
+            latin:keyboardLayout="@xml/rowkeys_thai2" />
+        <include
+            latin:keyboardLayout="@xml/key_thai_kho_khuat" />
     </Row>
     <Row
-        latin:keyWidth="7.5%p"
+        latin:keyWidth="6.667%p"
         latin:keyLabelFlags="fontNormal"
     >
+        <Key
+            latin:keyStyle="capsLockKeyStyle"
+            latin:keyWidth="8.667%p" />
         <include
-            latin:keyboardLayout="@xml/rowkeys_thai3"
-            latin:keyXPos="5.0%p" />
+            latin:keyboardLayout="@xml/rowkeys_thai3" />
         <Key
             latin:keyStyle="enterKeyStyle"
             latin:keyWidth="fillRight" />
     </Row>
     <Row
-        latin:keyWidth="7.5%p"
+        latin:keyWidth="6.667%p"
         latin:keyLabelFlags="fontNormal"
     >
         <Key
             latin:keyStyle="shiftKeyStyle"
-            latin:keyWidth="10.0%p" />
-        <include latin:keyboardLayout="@xml/rowkeys_thai4" />
-        <switch>
-            <case latin:keyboardLayoutSetElement="alphabetManualShifted|alphabetShiftLocked|alphabetShiftLockShifted">
-                <Spacer />
-            </case>
-            <default>
-                <include latin:keyboardLayout="@xml/keys_exclamation_question" />
-            </default>
-        </switch>
+            latin:keyWidth="8.667%p" />
+        <include
+            latin:keyboardLayout="@xml/rowkeys_thai4" />
+        <include
+            latin:keyboardLayout="@xml/keys_comma_period_hyphen"
+            latin:keyWidth="5.333%p" />
+        <Key
+            latin:keyStyle="shiftKeyStyle"
+            latin:keyWidth="fillRight" />
     </Row>
-    <include latin:keyboardLayout="@xml/row_qwerty4" />
+    <include
+        latin:keyboardLayout="@xml/row_qwerty4" />
 </merge>

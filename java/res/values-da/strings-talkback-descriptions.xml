@@ -90,4 +90,7 @@
     <string name="spoken_emoticon_3A_2D_5B_20" msgid="2724383073855048927">"Surt ansigt"</string>
     <string name="spoken_open_more_keys_keyboard" msgid="6360228862663398420">"Alternative tegn er tilgængelige"</string>
     <string name="spoken_close_more_keys_keyboard" msgid="3480477836938343527">"Alternative tegn er deaktiveret"</string>
+    <string name="spoken_description_caps_lock_key">Caps Lock</string>
+    <string name="spoken_description_arrow_left">Venstrepil</string>
+    <string name="spoken_description_arrow_right">Højrepil</string>
 </resources>

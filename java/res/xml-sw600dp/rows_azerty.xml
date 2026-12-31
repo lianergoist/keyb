@@ -26,8 +26,11 @@
     <include
         latin:keyboardLayout="@xml/key_styles_common" />
     <Row
-        latin:keyWidth="9.0%p"
+        latin:keyWidth="7.937%p"
     >
+        <Key
+            latin:keyStyle="tabKeyStyle"
+            latin:keyWidth="9.286%p" />
         <include
             latin:keyboardLayout="@xml/rowkeys_azerty1" />
         <Key
@@ -35,8 +38,11 @@
             latin:keyWidth="fillRight" />
     </Row>
     <Row
-        latin:keyWidth="9.0%p"
+        latin:keyWidth="7.937%p"
     >
+        <Key
+            latin:keyStyle="capsLockKeyStyle"
+            latin:keyWidth="10.317%p" />
         <include
             latin:keyboardLayout="@xml/rowkeys_azerty2" />
         <Key
@@ -44,15 +50,16 @@
             latin:keyWidth="fillRight" />
     </Row>
     <Row
-        latin:keyWidth="9.0%p"
+        latin:keyWidth="7.937%p"
     >
         <Key
             latin:keyStyle="shiftKeyStyle"
-            latin:keyWidth="10.0%p" />
+            latin:keyWidth="12.698%p" />
         <include
             latin:keyboardLayout="@xml/rowkeys_azerty3" />
         <include
-            latin:keyboardLayout="@xml/keys_exclamation_question" />
+            latin:keyboardLayout="@xml/keys_comma_period_hyphen"
+            latin:keyWidth="6.349%p" />
         <Key
             latin:keyStyle="shiftKeyStyle"
             latin:keyWidth="fillRight" />

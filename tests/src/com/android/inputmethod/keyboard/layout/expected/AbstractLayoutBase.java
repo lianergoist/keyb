@@ -128,6 +128,12 @@ public abstract class AbstractLayoutBase {
             KeyboardIconsSet.NAME_SHIFT_KEY);
     private static final int ICON_SHIFTED_SHIFT = KeyboardIconsSet.getIconId(
             KeyboardIconsSet.NAME_SHIFT_KEY_SHIFTED);
+    private static final int ICON_CAPSLOCK = KeyboardIconsSet.getIconId(
+            KeyboardIconsSet.NAME_CAPSLOCK_KEY);
+    private static final int ICON_ARROW_LEFT = KeyboardIconsSet.getIconId(
+            KeyboardIconsSet.NAME_ARROW_LEFT_KEY);
+    private static final int ICON_ARROW_RIGHT = KeyboardIconsSet.getIconId(
+            KeyboardIconsSet.NAME_ARROW_RIGHT_KEY);
     private static final int ICON_ZWNJ = KeyboardIconsSet.getIconId(
             KeyboardIconsSet.NAME_ZWNJ_KEY);
     private static final int ICON_ZWJ = KeyboardIconsSet.getIconId(
@@ -141,6 +147,12 @@ public abstract class AbstractLayoutBase {
     protected static final ExpectedKey ENTER_KEY = key(ICON_ENTER, Constants.CODE_ENTER);
     protected static final ExpectedKey EMOJI_ACTION_KEY = key(ICON_EMOJI_ACTION, Constants.CODE_EMOJI);
     protected static final ExpectedKey EMOJI_NORMAL_KEY = key(ICON_EMOJI_NORMAL, Constants.CODE_EMOJI);
+    protected static final ExpectedKey CAPSLOCK_KEY =
+            key(ICON_CAPSLOCK, Constants.CODE_CAPSLOCK);
+    protected static final ExpectedKey ARROW_LEFT_KEY =
+            key(ICON_ARROW_LEFT, Constants.CODE_ARROW_LEFT);
+    protected static final ExpectedKey ARROW_RIGHT_KEY =
+            key(ICON_ARROW_RIGHT, Constants.CODE_ARROW_RIGHT);
     protected static final ExpectedKey SPACE_KEY = key(ICON_SPACE, Constants.CODE_SPACE);
     protected static final ExpectedKey CAPSLOCK_MORE_KEY = key(" ", Constants.CODE_CAPSLOCK);
     protected static final ExpectedKey SHIFT_KEY = key(ICON_SHIFT,
@@ -164,6 +176,11 @@ public abstract class AbstractLayoutBase {
     // Domain key
     protected static final ExpectedKey DOMAIN_KEY =
             key(".com", joinMoreKeys(".net", ".org", ".gov", ".edu")).preserveCase();
+
+    // U+2013: "–" EN DASH
+    // U+2014: "—" EM DASH
+    protected static final ExpectedKey HYPHEN_KEY =
+            key("-", joinMoreKeys("_", "\u2013", "\u2014"));
 
     // Punctuation more keys for phone form factor.
     protected static final ExpectedKey[] PHONE_PUNCTUATION_MORE_KEYS = joinKeys(

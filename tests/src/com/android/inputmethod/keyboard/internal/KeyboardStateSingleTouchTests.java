@@ -973,6 +973,13 @@ public class KeyboardStateSingleTouchTests extends KeyboardStateTestsBase {
         secondPressAndReleaseKey('J', ALPHABET_MANUAL_SHIFTED, ALPHABET_UNSHIFTED);
     }
 
+    // The Caps Lock key of the tablet layouts.
+    public void testCapsLockKey() {
+        pressAndReleaseKey(Constants.CODE_CAPSLOCK, ALPHABET_UNSHIFTED, ALPHABET_SHIFT_LOCKED);
+        pressAndReleaseKey('A', ALPHABET_SHIFT_LOCKED, ALPHABET_SHIFT_LOCKED);
+        pressAndReleaseKey(Constants.CODE_CAPSLOCK, ALPHABET_SHIFT_LOCKED, ALPHABET_UNSHIFTED);
+    }
+
     // The clipboard remembers caps lock, also when the keyboard is loaded again.
     public void testClipboardRemembersCapsLock() {
         pressAndReleaseKey(Constants.CODE_CAPSLOCK, ALPHABET_UNSHIFTED, ALPHABET_SHIFT_LOCKED);

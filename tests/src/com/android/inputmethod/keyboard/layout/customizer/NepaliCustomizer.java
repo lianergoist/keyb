@@ -49,8 +49,7 @@ public class NepaliCustomizer extends DevanagariCustomizer {
 
     @Override
     public ExpectedKey[] getPunctuationMoreKeys(final boolean isPhone) {
-        return isPhone ? NEPALI_PHONE_PUNCTUATION_MORE_KEYS
-                : NEPALI_TABLET_PUNCTUATION_MORE_KEYS;
+        return NEPALI_PHONE_PUNCTUATION_MORE_KEYS;
     }
 
     // U+0930/U+0941/U+002E "रु." NEPALESE RUPEE SIGN
@@ -62,8 +61,4 @@ public class NepaliCustomizer extends DevanagariCustomizer {
     private static final ExpectedKey[] NEPALI_PHONE_PUNCTUATION_MORE_KEYS = joinKeys(
             ".", ",", "?", "!", "#", ")", "(", "/", ";",
             "'", "@", ":", "-", "\"", "+", "%", "&");
-    // Punctuation more keys for tablet form factor.
-    private static final ExpectedKey[] NEPALI_TABLET_PUNCTUATION_MORE_KEYS = joinKeys(
-            ".", ",", "'", "#", ")", "(", "/", ";",
-            "@", ":", "-", "\"", "+", "%", "&");
 }

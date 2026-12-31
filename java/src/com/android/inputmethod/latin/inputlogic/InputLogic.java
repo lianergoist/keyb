@@ -28,6 +28,7 @@ import android.text.style.SuggestionSpan;
 import android.util.Log;
 import android.view.KeyCharacterMap;
 import android.view.KeyEvent;
+import android.view.View;
 import android.view.inputmethod.EditorInfo;
 
 import com.android.inputmethod.event.Event;
@@ -541,6 +542,12 @@ public final class InputLogic {
             case Constants.CODE_CLIPBOARD:
                 // Note: Switching to the clipboard is being handled in
                 // {@link KeyboardState#onEvent(Event,int)}.
+                break;
+            case Constants.CODE_ARROW_LEFT:
+                moveCursor(inputTransaction.mSettingsValues, true /* toLeft */);
+                break;
+            case Constants.CODE_ARROW_RIGHT:
+                moveCursor(inputTransaction.mSettingsValues, false /* toLeft */);
                 break;
             case Constants.CODE_ALPHA_FROM_EMOJI:
                 // Note: Switching back from Emoji keyboard to the main keyboard is being
@@ -1488,6 +1495,31 @@ public final class InputLogic {
     }
 
     /**
+     * Handle a press on an arrow key.
+     */
+    private void moveCursor(final SettingsValues settingsValues, final boolean toLeft) {
+        if (mWordComposer.isComposingWord()) {
+            // Keep the word as it was typed.
+            resetEntireInputState(mConnection.getExpectedSelectionStart(),
+                    mConnection.getExpectedSelectionEnd(), true /* clearSuggestionStrip */);
+        }
+        mSpaceState = SpaceState.NONE;
+        mWordBeingCorrectedByCursor = null;
+        if (!mConnection.hasSelection()) {
+            // At the end of the text the key would move the focus to another field.
+            final boolean toStart = toLeft != (TextUtils.getLayoutDirectionFromLocale(
+                    settingsValues.mLocale) == View.LAYOUT_DIRECTION_RTL);
+            final CharSequence before = mConnection.getTextBeforeCursor(1, 0);
+            final CharSequence after = mConnection.getTextAfterCursor(1, 0);
+            if (TextUtils.isEmpty(toStart ? before : after)
+                    && !TextUtils.isEmpty(toStart ? after : before)) {
+                return;
+            }
+        }
+        sendDownUpKeyEvent(toLeft ? KeyEvent.KEYCODE_DPAD_LEFT : KeyEvent.KEYCODE_DPAD_RIGHT);
+    }
+
+    /**
      * Resets the whole input state to the starting state.
      *
      * This will clear the composing word, reset the last composed word, clear the suggestion
@@ -1556,6 +1588,11 @@ public final class InputLogic {
         // For backward compatibility. See {@link InputMethodService#sendKeyChar(char)}.
         if (codePoint >= '0' && codePoint <= '9') {
             sendDownUpKeyEvent(codePoint - '0' + KeyEvent.KEYCODE_0);
+            return;
+        }
+        if (codePoint == Constants.CODE_TAB) {
+            // The editor decides whether to insert a tab or to move to the next field.
+            sendDownUpKeyEvent(KeyEvent.KEYCODE_TAB);
             return;
         }
 

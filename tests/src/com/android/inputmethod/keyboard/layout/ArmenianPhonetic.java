@@ -12,6 +12,8 @@
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
  * See the License for the specific language governing permissions and
  * limitations under the License.
+ *
+ * Modified for Rpix Keyboard.
  */
 
 package com.android.inputmethod.keyboard.layout;
@@ -45,20 +47,6 @@ public final class ArmenianPhonetic extends LayoutBase {
 
         @Override
         public ExpectedKey getAlphabetKey() { return ARMENIAN_ALPHABET_KEY; }
-
-        @Override
-        public ExpectedKey[] getRightShiftKeys(final boolean isPhone) {
-            if (isPhone) {
-                return EMPTY_KEYS;
-            }
-            // U+055C: "՜" ARMENIAN EXCLAMATION MARK
-            // U+00A1: "¡" INVERTED EXCLAMATION MARK
-            // U+055E: "՞" ARMENIAN QUESTION MARK
-            // U+00BF: "¿" INVERTED QUESTION MARK
-            return joinKeys(key("!", joinMoreKeys("\u055C", "\u00A1")),
-                    key("?", joinMoreKeys("\u055E", "\u00BF")),
-                    SHIFT_KEY);
-        }
 
         @Override
         public ExpectedKey[] getKeysLeftToSpacebar(final boolean isPhone) {

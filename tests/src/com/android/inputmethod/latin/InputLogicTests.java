@@ -658,6 +658,18 @@ public class InputLogicTests extends InputTestsBase {
                 EXPECTED_RESULT, suggestedWords.size() > 0 ? suggestedWords.getWord(0) : null);
     }
 
+    public void testArrowKeyKeepsTypedWord() {
+        type("abcd");
+        // Phones have no arrow keys, and {@link #type(int)} only knows the keys of the keyboard.
+        mLatinIME.onEvent(LatinIME.createSoftwareKeypressEvent(Constants.CODE_ARROW_LEFT,
+                Constants.NOT_A_COORDINATE, Constants.NOT_A_COORDINATE, false /* isKeyRepeat */));
+        assertEquals("arrow key ends composing", -1,
+                BaseInputConnection.getComposingSpanStart(mEditText.getText()));
+        sendUpdateForCursorMoveTo(3);
+        type("x");
+        assertEquals("type after arrow key", "abcxd", mEditText.getText().toString());
+    }
+
     public void testInsertClip() {
         type("abc ");
         mLatinIME.onTextInput("two words");

@@ -12,6 +12,8 @@
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
  * See the License for the specific language governing permissions and
  * limitations under the License.
+ *
+ * Modified for Rpix Keyboard.
  */
 
 package com.android.inputmethod.keyboard.layout;
@@ -76,8 +78,7 @@ public final class Thai extends LayoutBase {
             builder.addKeysOnTheRightOfRow(3, "\u0E03");
         } else {
             // U+0E03: "ฃ" THAI CHARACTER KHO KHUAT
-            builder.addKeysOnTheRightOfRow(2, "\u0E03")
-                    .addKeysOnTheRightOfRow(4, (Object[])EXCLAMATION_AND_QUESTION_MARKS);
+            builder.addKeysOnTheRightOfRow(2, "\u0E03");
         }
         return builder.build();
     }

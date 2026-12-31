@@ -226,6 +226,9 @@
         <attr name="iconImeKey" format="reference" />
         <attr name="iconEmojiActionKey" format="reference" />
         <attr name="iconEmojiNormalKey" format="reference" />
+        <attr name="iconCapsLockKey" format="reference" />
+        <attr name="iconArrowLeftKey" format="reference" />
+        <attr name="iconArrowRightKey" format="reference" />
     </declare-styleable>
 
     <declare-styleable name="Keyboard_GridRows">

@@ -53,5 +53,5 @@
             latin:keyWidth="9.5%p" />
     </Row>
     <include
-        latin:keyboardLayout="@xml/row_qwerty4" />
+        latin:keyboardLayout="@xml/row_no_shift4" />
 </merge>
