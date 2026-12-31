@@ -20,17 +20,21 @@ package com.android.inputmethod.latin.settings;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.app.ProgressDialog;
 import android.app.backup.BackupManager;
+import android.content.ContentResolver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.SharedPreferences.OnSharedPreferenceChangeListener;
 import android.content.pm.PackageManager;
 import android.content.res.Resources;
+import android.database.Cursor;
 import android.net.Uri;
 import android.os.Bundle;
 import android.preference.Preference;
 import android.preference.PreferenceScreen;
+import android.provider.OpenableColumns;
 import android.provider.Settings.Secure;
 import android.view.Menu;
 import android.view.MenuInflater;
@@ -48,8 +52,13 @@ import com.android.inputmethod.latin.words.WordSuggestions;
 import com.android.inputmethod.latin.words.WordlistImporter;
 import com.android.inputmethodcommon.InputMethodSettingsFragment;
 
+import java.io.IOException;
+import java.io.InputStream;
+import java.text.NumberFormat;
 import java.util.Locale;
 import java.util.TreeSet;
+
+import javax.annotation.Nullable;
 
 /**
  * The settings screen of the keyboard.
@@ -63,6 +72,16 @@ public final class SettingsFragment extends InputMethodSettingsFragment
     // The second menu item id and order.
     private static final int MENU_HELP_AND_FEEDBACK = Menu.FIRST + 1;
     private static final int REQUEST_PICK_WORDLIST = 1;
+
+    private static final int NOT_LOADING = Integer.MIN_VALUE;
+    // A word list keeps loading when this screen is closed or rotated, so that the next screen has
+    // to know about it. Only used on the main thread.
+    private static int sWordlistProgress = NOT_LOADING;
+    @Nullable
+    private static SettingsFragment sStartedFragment;
+
+    @Nullable
+    private ProgressDialog mProgressDialog;
 
     @Override
     public void onCreate(final Bundle icicle) {
@@ -98,6 +117,22 @@ public final class SettingsFragment extends InputMethodSettingsFragment
         setupClearLearnedWords();
         getPreferenceManager().getSharedPreferences()
                 .registerOnSharedPreferenceChangeListener(this);
+    }
+
+    @Override
+    public void onStart() {
+        super.onStart();
+        sStartedFragment = this;
+        showWordlistProgress();
+    }
+
+    @Override
+    public void onStop() {
+        if (sStartedFragment == this) {
+            sStartedFragment = null;
+        }
+        dismissProgressDialog();
+        super.onStop();
     }
 
     @Override
@@ -194,7 +229,6 @@ public final class SettingsFragment extends InputMethodSettingsFragment
             startActivityForResult(intent, REQUEST_PICK_WORDLIST);
             return true;
         });
-        updateWordlistSummary();
     }
 
     /** Shows which languages have a word list. */
@@ -221,30 +255,82 @@ public final class SettingsFragment extends InputMethodSettingsFragment
         super.onActivityResult(requestCode, resultCode, data);
         if (requestCode == REQUEST_PICK_WORDLIST && resultCode == Activity.RESULT_OK
                 && data != null && data.getData() != null) {
-            loadWordlist(data.getData());
+            loadWordlist(getActivity().getApplicationContext(), data.getData());
         }
     }
 
-    private void loadWordlist(final Uri uri) {
-        final Context context = getActivity().getApplicationContext();
-        final Preference preference = findPreference(Settings.PREF_WORDLIST);
-        preference.setEnabled(false);
-        preference.setSummary(R.string.wordlist_loading);
-        WordSuggestions.loadWordlist(context,
-                () -> context.getContentResolver().openInputStream(uri), (result, e) -> {
-            if (result != null) {
-                showToast(context, context.getString(R.string.wordlist_loaded,
-                        result.mLocale.getDisplayLanguage(), result.mWordCount));
-            } else if (e instanceof WordlistImporter.InvalidWordlistException) {
-                showToast(context, context.getString(R.string.wordlist_invalid));
-            } else {
-                showToast(context, context.getString(R.string.wordlist_failed));
+    private static void loadWordlist(final Context context, final Uri uri) {
+        final ContentResolver resolver = context.getContentResolver();
+        final WordlistImporter.StreamOpener opener = new WordlistImporter.StreamOpener() {
+            @Override
+            public InputStream open() throws IOException {
+                return resolver.openInputStream(uri);
             }
-            if (isAdded()) {
-                preference.setEnabled(true);
-                updateWordlistSummary();
+
+            @Override
+            public long getSize() {
+                try (Cursor cursor = resolver.query(uri, new String[] { OpenableColumns.SIZE },
+                        null, null, null)) {
+                    return cursor != null && cursor.moveToFirst() ? cursor.getLong(0) : 0;
+                }
+            }
+        };
+        setWordlistProgress(WordlistImporter.UNKNOWN_PROGRESS);
+        WordSuggestions.loadWordlist(context, opener, new WordSuggestions.WordlistCallback() {
+            @Override
+            public void onProgress(final int percent) {
+                setWordlistProgress(percent);
+            }
+
+            @Override
+            public void onWordlistLoaded(@Nullable final WordlistImporter.Result result,
+                    @Nullable final Exception e) {
+                setWordlistProgress(NOT_LOADING);
+                if (result != null) {
+                    showToast(context, context.getString(R.string.wordlist_loaded,
+                            result.mLocale.getDisplayLanguage(), result.mWordCount));
+                } else if (e instanceof WordlistImporter.InvalidWordlistException) {
+                    showToast(context, context.getString(R.string.wordlist_invalid));
+                } else {
+                    showToast(context, context.getString(R.string.wordlist_failed));
+                }
             }
         });
+    }
+
+    private static void setWordlistProgress(final int percent) {
+        sWordlistProgress = percent;
+        if (sStartedFragment != null) {
+            sStartedFragment.showWordlistProgress();
+        }
+    }
+
+    private void showWordlistProgress() {
+        if (sWordlistProgress == NOT_LOADING) {
+            dismissProgressDialog();
+            updateWordlistSummary();
+            return;
+        }
+        if (mProgressDialog == null) {
+            mProgressDialog = new ProgressDialog(getActivity());
+            mProgressDialog.setProgressStyle(ProgressDialog.STYLE_HORIZONTAL);
+            mProgressDialog.setMessage(getString(R.string.wordlist_loading));
+            mProgressDialog.setProgressNumberFormat(null);
+            mProgressDialog.setCancelable(false);
+            mProgressDialog.show();
+        }
+        final boolean isUnknown = sWordlistProgress == WordlistImporter.UNKNOWN_PROGRESS;
+        mProgressDialog.setIndeterminate(isUnknown);
+        mProgressDialog.setProgressPercentFormat(
+                isUnknown ? null : NumberFormat.getPercentInstance());
+        mProgressDialog.setProgress(Math.max(0, sWordlistProgress));
+    }
+
+    private void dismissProgressDialog() {
+        if (mProgressDialog != null) {
+            mProgressDialog.dismiss();
+            mProgressDialog = null;
+        }
     }
 
     private void setupClearLearnedWords() {

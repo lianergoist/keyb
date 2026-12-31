@@ -51,7 +51,8 @@ public final class TestWordlists {
     static WordlistImporter.Result load(final Context context, final String wordlist)
             throws IOException {
         final byte[] bytes = wordlist.getBytes(StandardCharsets.UTF_8);
-        return WordlistImporter.load(context, () -> new ByteArrayInputStream(bytes));
+        return WordlistImporter.load(context, () -> new ByteArrayInputStream(bytes),
+                percent -> {});
     }
 
     public static void clearLearnedWords(final Context context) {

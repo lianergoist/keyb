@@ -163,8 +163,9 @@ public final class WordSuggestions {
         });
     }
 
-    public interface WordlistCallback {
-        /** Called on the main thread with either a result or an exception. */
+    /** Called on the main thread. */
+    public interface WordlistCallback extends WordlistImporter.ProgressListener {
+        /** Called with either a result or an exception. */
         void onWordlistLoaded(@Nullable WordlistImporter.Result result, @Nullable Exception e);
     }
 
@@ -175,7 +176,8 @@ public final class WordSuggestions {
         final Handler mainHandler = new Handler(Looper.getMainLooper());
         sExecutor.execute(() -> {
             try {
-                final WordlistImporter.Result result = WordlistImporter.load(appContext, opener);
+                final WordlistImporter.Result result = WordlistImporter.load(appContext, opener,
+                        percent -> mainHandler.post(() -> callback.onProgress(percent)));
                 mainHandler.post(() -> callback.onWordlistLoaded(result, null));
             } catch (final IOException | RuntimeException e) {
                 Log.e(TAG, "Cannot load the word list", e);

@@ -22,6 +22,7 @@ import com.android.inputmethod.latin.common.LocaleUtils;
 
 import java.io.BufferedInputStream;
 import java.io.BufferedReader;
+import java.io.FilterInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
@@ -38,12 +39,24 @@ import javax.annotation.Nullable;
  * list tells which language it is for.
  */
 public final class WordlistImporter {
+    public static final int UNKNOWN_PROGRESS = -1;
+
     private static final int MAX_FREQUENCY = 255;
     /** Only the most frequent words are kept, so that huge lists stay small and fast. */
     private static final int MAX_IMPORTED_WORDS = 300000;
 
     public interface StreamOpener {
         InputStream open() throws IOException;
+
+        /** @return the number of bytes in the stream, or 0 if it isn't known */
+        default long getSize() {
+            return 0;
+        }
+    }
+
+    public interface ProgressListener {
+        /** @param percent 0 to 100, or {@link #UNKNOWN_PROGRESS} */
+        void onProgress(int percent);
     }
 
     public static final class InvalidWordlistException extends IOException {
@@ -70,9 +83,12 @@ public final class WordlistImporter {
      * Replaces the word list of a language, keeping the learned words. The stream is read twice:
      * once to find the frequency cut-off, once to import. Runs on the calling thread.
      */
-    static Result load(final Context context, final StreamOpener opener) throws IOException {
-        final int minFrequency = findMinFrequency(opener);
-        try (BufferedReader reader = openWordlist(opener)) {
+    static Result load(final Context context, final StreamOpener opener,
+            final ProgressListener listener) throws IOException {
+        final Progress progress = new Progress(opener.getSize(), listener);
+        final int minFrequency = findMinFrequency(opener, progress);
+        progress.startImport();
+        try (BufferedReader reader = openWordlist(opener, progress)) {
             final Locale locale = readHeader(reader);
             final WordDatabase database = WordDatabase.getInstance(context, locale);
             final int[] wordCount = new int[1];
@@ -94,9 +110,10 @@ public final class WordlistImporter {
         }
     }
 
-    private static int findMinFrequency(final StreamOpener opener) throws IOException {
+    private static int findMinFrequency(final StreamOpener opener, final Progress progress)
+            throws IOException {
         final int[] countsByFrequency = new int[MAX_FREQUENCY + 1];
-        try (BufferedReader reader = openWordlist(opener)) {
+        try (BufferedReader reader = openWordlist(opener, progress)) {
             readHeader(reader);
             String line;
             while ((line = reader.readLine()) != null) {
@@ -116,12 +133,13 @@ public final class WordlistImporter {
         return 1;
     }
 
-    private static BufferedReader openWordlist(final StreamOpener opener) throws IOException {
+    private static BufferedReader openWordlist(final StreamOpener opener,
+            final Progress progress) throws IOException {
         final InputStream opened = opener.open();
         if (opened == null) {
             throw new IOException("Cannot open the file");
         }
-        InputStream stream = new BufferedInputStream(opened);
+        InputStream stream = new BufferedInputStream(progress.track(opened));
         try {
             stream.mark(2);
             final int magic = stream.read() | (stream.read() << 8);
@@ -148,6 +166,58 @@ public final class WordlistImporter {
             throw new InvalidWordlistException();
         }
         return LocaleUtils.constructLocaleFromString(locale.replace('-', '_'));
+    }
+
+    /** Tells how much of the file has been read. */
+    private static final class Progress {
+        /** Finding the frequency cut-off is much faster than writing to the database. */
+        private static final int IMPORT_START_PERCENT = 15;
+        private static final int MAX_PERCENT = 100;
+
+        private final long mSize;
+        private final ProgressListener mListener;
+        private long mBytesRead;
+        private int mStartPercent = 0;
+        private int mEndPercent = IMPORT_START_PERCENT;
+        private int mLastPercent = Integer.MIN_VALUE;
+
+        Progress(final long size, final ProgressListener listener) {
+            mSize = size;
+            mListener = listener;
+            update();
+        }
+
+        void startImport() {
+            mBytesRead = 0;
+            mStartPercent = IMPORT_START_PERCENT;
+            mEndPercent = MAX_PERCENT;
+            update();
+        }
+
+        InputStream track(final InputStream stream) {
+            // BufferedInputStream only uses this method to read.
+            return new FilterInputStream(stream) {
+                @Override
+                public int read(final byte[] buffer, final int offset, final int length)
+                        throws IOException {
+                    final int count = super.read(buffer, offset, length);
+                    if (count > 0) {
+                        mBytesRead += count;
+                        update();
+                    }
+                    return count;
+                }
+            };
+        }
+
+        private void update() {
+            final int percent = mSize <= 0 ? UNKNOWN_PROGRESS : mStartPercent
+                    + (int)((mEndPercent - mStartPercent) * Math.min(mBytesRead, mSize) / mSize);
+            if (percent != mLastPercent) {
+                mLastPercent = percent;
+                mListener.onProgress(percent);
+            }
+        }
     }
 
     /** Writes the lines to the database. Bigram lines belong to the word line above them. */

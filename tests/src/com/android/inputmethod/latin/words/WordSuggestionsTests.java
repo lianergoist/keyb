@@ -16,6 +16,7 @@ package com.android.inputmethod.latin.words;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertThrows;
+import static org.junit.Assert.assertTrue;
 
 import android.content.Context;
 
@@ -34,6 +35,7 @@ import java.io.FilterInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
@@ -128,9 +130,41 @@ public class WordSuggestionsTests {
             gzip.write(("dictionary=main:qaa,locale=qaa\n word=\u00e6ble,f=9\n")
                     .getBytes(StandardCharsets.UTF_8));
         }
-        assertEquals(1, WordlistImporter.load(
-                mContext, () -> new ByteArrayInputStream(bytes.toByteArray())).mWordCount);
+        assertEquals(1, WordlistImporter.load(mContext,
+                () -> new ByteArrayInputStream(bytes.toByteArray()), percent -> {}).mWordCount);
         assertSuggestions(null, "\u00c6", "\u00e6ble");
+    }
+
+    @Test
+    public void testProgress() throws Exception {
+        final StringBuilder wordlist = new StringBuilder("dictionary=main:qaa,locale=qaa\n");
+        for (int i = 0; i < 5000; i++) {
+            wordlist.append(" word=").append((char)('a' + i % 26)).append((char)('a' + i / 26 % 26))
+                    .append((char)('a' + i / 676)).append(",f=100\n");
+        }
+        final byte[] bytes = wordlist.toString().getBytes(StandardCharsets.UTF_8);
+        final List<Integer> progress = new ArrayList<>();
+        WordlistImporter.load(mContext, new WordlistImporter.StreamOpener() {
+            @Override
+            public InputStream open() {
+                return new ByteArrayInputStream(bytes);
+            }
+
+            @Override
+            public long getSize() {
+                return bytes.length;
+            }
+        }, progress::add);
+        final List<Integer> sorted = new ArrayList<>(progress);
+        Collections.sort(sorted);
+        assertEquals(sorted, progress);
+        assertEquals(0, (int)progress.get(0));
+        assertTrue(progress.size() > 5);
+        assertEquals(100, (int)progress.get(progress.size() - 1));
+
+        progress.clear();
+        WordlistImporter.load(mContext, () -> new ByteArrayInputStream(bytes), progress::add);
+        assertEquals(Collections.singletonList(WordlistImporter.UNKNOWN_PROGRESS), progress);
     }
 
     @Test
@@ -161,7 +195,7 @@ public class WordSuggestionsTests {
                     return count;
                 }
             };
-        }));
+        }, percent -> {}));
         assertSuggestions(null, "h", "hus");
         assertSuggestions(null, "m");
     }
