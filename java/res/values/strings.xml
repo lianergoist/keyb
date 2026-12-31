@@ -383,4 +383,15 @@ mobile devices. [CHAR LIMIT=25] -->
     <string name="licenses">Licenses</string>
     <!-- Text above the license -->
     <string name="licenses_introduction">Rpix Keyboard is a modified version of LatinIME, the keyboard of the Android Open Source Project. It is not published or endorsed by Google.\n\nThe app and the libraries in it (AndroidX, Kotlin, Guava and JSR 305) are licensed under the Apache License 2.0.</string>
+
+    <!-- Title of the panel that shows the clipboard, and description of the key that opens it -->
+    <string name="clipboard">Clipboard</string>
+    <!-- Text of the clipboard panel when there is nothing to insert -->
+    <string name="clipboard_empty">Text that you copy is shown here. Pin a text to keep it.</string>
+    <!-- Description of the button that keeps the copied text in the clipboard panel -->
+    <string name="clipboard_pin">Pin</string>
+    <!-- Description of the button that removes a kept text from the clipboard panel -->
+    <string name="clipboard_unpin">Unpin</string>
+    <!-- Shown in place of a copied text that is secret, for instance a password -->
+    <string name="clipboard_hidden">Hidden text</string>
 </resources>

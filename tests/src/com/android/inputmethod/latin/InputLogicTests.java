@@ -657,4 +657,12 @@ public class InputLogicTests extends InputTestsBase {
         assertEquals("type word then type space yields predictions for French",
                 EXPECTED_RESULT, suggestedWords.size() > 0 ? suggestedWords.getWord(0) : null);
     }
+
+    public void testInsertClip() {
+        type("abc ");
+        mLatinIME.onTextInput("two words");
+        assertEquals("insert clip", "abc two words", mEditText.getText().toString());
+        type(Constants.CODE_DELETE);
+        assertEquals("delete clip", "abc ", mEditText.getText().toString());
+    }
 }

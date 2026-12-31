@@ -58,6 +58,7 @@ public final class SuggestionStripView extends RelativeLayout implements OnClick
     }
 
     private final ViewGroup mSuggestionsStrip;
+    private final ImageButton mClipboardKey;
     private final ImageButton mVoiceKey;
     private final ImageButton mSettingsKey;
 
@@ -85,6 +86,7 @@ public final class SuggestionStripView extends RelativeLayout implements OnClick
         inflater.inflate(R.layout.suggestions_strip, this);
 
         mSuggestionsStrip = (ViewGroup)findViewById(R.id.suggestions_strip);
+        mClipboardKey = (ImageButton)findViewById(R.id.suggestions_strip_clipboard_key);
         mVoiceKey = (ImageButton)findViewById(R.id.suggestions_strip_voice_key);
         mSettingsKey = (ImageButton)findViewById(R.id.suggestions_strip_settings_key);
 
@@ -109,6 +111,8 @@ public final class SuggestionStripView extends RelativeLayout implements OnClick
         mVoiceKey.setOnClickListener(this);
         mSettingsKey.setImageDrawable(iconSettings);
         mSettingsKey.setOnClickListener(this);
+        mClipboardKey.setImageResource(R.drawable.ic_key_clipboard);
+        mClipboardKey.setOnClickListener(this);
     }
 
     /**
@@ -122,9 +126,11 @@ public final class SuggestionStripView extends RelativeLayout implements OnClick
     public void updateKeys() {
         final SettingsValues currentSettingsValues = Settings.getInstance().getCurrent();
         mVoiceKey.setVisibility(currentSettingsValues.mShowsVoiceInputKey ? VISIBLE : GONE);
-        // The settings can't be opened from the lock screen.
-        mSettingsKey.setVisibility(getContext().getSystemService(KeyguardManager.class)
-                .isDeviceLocked() ? GONE : VISIBLE);
+        // The settings can't be opened from the lock screen, and the clipboard is private.
+        final int visibility = getContext().getSystemService(KeyguardManager.class)
+                .isDeviceLocked() ? GONE : VISIBLE;
+        mSettingsKey.setVisibility(visibility);
+        mClipboardKey.setVisibility(visibility);
     }
 
     public void setSuggestions(final SuggestedWords suggestedWords, final boolean isRtlLanguage) {
@@ -172,6 +178,13 @@ public final class SuggestionStripView extends RelativeLayout implements OnClick
                 Constants.CODE_UNSPECIFIED, this);
         if (view == mVoiceKey) {
             mListener.onCodeInput(Constants.CODE_SHORTCUT,
+                    Constants.SUGGESTION_STRIP_COORDINATE, Constants.SUGGESTION_STRIP_COORDINATE,
+                    false /* isKeyRepeat */);
+            return;
+        }
+
+        if (view == mClipboardKey) {
+            mListener.onCodeInput(Constants.CODE_CLIPBOARD,
                     Constants.SUGGESTION_STRIP_COORDINATE, Constants.SUGGESTION_STRIP_COORDINATE,
                     false /* isKeyRepeat */);
             return;

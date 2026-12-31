@@ -12,6 +12,8 @@
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
  * See the License for the specific language governing permissions and
  * limitations under the License.
+ *
+ * Modified for Rpix Keyboard.
  */
 
 package com.android.inputmethod.keyboard.internal;
@@ -118,6 +120,11 @@ public class MockKeyboardSwitcher implements KeyboardState.SwitchActions {
     @Override
     public void setSymbolsShiftedKeyboard() {
         mLayout = MockConstants.SYMBOLS_SHIFTED;
+    }
+
+    @Override
+    public void setClipboardKeyboard() {
+        // Just ignore.
     }
 
     @Override

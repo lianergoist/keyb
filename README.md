@@ -10,7 +10,10 @@ It is not published, endorsed or supported by Google.
 
 - Rounded keys in a light and a dark theme. The colors follow the system since Android 12.
 - A number row, which can be turned off, and an adjustable keyboard height
-- Emoji, tablet layouts and the languages and layouts of LatinIME
+- An emoji key next to the space bar
+- A clipboard above the keyboard, where texts can be pinned. Pinned texts stay on the device.
+- Tablet layouts
+- The languages of LatinIME, each with its own layout
 - Word suggestions from a word list that you download and load yourself, and from the words you
   type. They are stored on the device only.
 - No internet permission

@@ -12,11 +12,15 @@
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
  * See the License for the specific language governing permissions and
  * limitations under the License.
+ *
+ * Modified for Rpix Keyboard.
  */
 
 package com.android.inputmethod.keyboard.internal;
 
 import androidx.test.filters.SmallTest;
+
+import com.android.inputmethod.latin.common.Constants;
 
 @SmallTest
 public class KeyboardStateSingleTouchTests extends KeyboardStateTestsBase {
@@ -967,5 +971,23 @@ public class KeyboardStateSingleTouchTests extends KeyboardStateTestsBase {
         secondPressAndReleaseKey(CODE_SHIFT, ALPHABET_MANUAL_SHIFTED, ALPHABET_MANUAL_SHIFTED);
         // Rapidly press/release letter key.
         secondPressAndReleaseKey('J', ALPHABET_MANUAL_SHIFTED, ALPHABET_UNSHIFTED);
+    }
+
+    // The clipboard remembers caps lock, also when the keyboard is loaded again.
+    public void testClipboardRemembersCapsLock() {
+        pressAndReleaseKey(Constants.CODE_CAPSLOCK, ALPHABET_UNSHIFTED, ALPHABET_SHIFT_LOCKED);
+        pressAndReleaseKey(Constants.CODE_CLIPBOARD, ALPHABET_SHIFT_LOCKED, ALPHABET_SHIFT_LOCKED);
+        pressAndReleaseKey(Constants.CODE_ALPHA_FROM_EMOJI, ALPHABET_SHIFT_LOCKED,
+                ALPHABET_SHIFT_LOCKED);
+        pressAndReleaseKey(Constants.CODE_CLIPBOARD, ALPHABET_SHIFT_LOCKED, ALPHABET_SHIFT_LOCKED);
+        rotateDevice(ALPHABET_SHIFT_LOCKED);
+    }
+
+    // The clipboard is always left for the letters.
+    public void testClipboardFromSymbols() {
+        pressAndReleaseKey(CODE_SYMBOL, SYMBOLS_UNSHIFTED, SYMBOLS_UNSHIFTED);
+        pressAndReleaseKey(Constants.CODE_CLIPBOARD, SYMBOLS_UNSHIFTED, SYMBOLS_UNSHIFTED);
+        pressAndReleaseKey(Constants.CODE_ALPHA_FROM_EMOJI, SYMBOLS_UNSHIFTED, ALPHABET_UNSHIFTED);
+        pressAndReleaseKey(CODE_SYMBOL, SYMBOLS_UNSHIFTED, SYMBOLS_UNSHIFTED);
     }
 }

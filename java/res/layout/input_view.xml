@@ -15,6 +15,8 @@
 ** WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 ** See the License for the specific language governing permissions and
 ** limitations under the License.
+**
+** Modified for Rpix Keyboard.
 */
 -->
 
@@ -29,4 +31,7 @@
     <include
         android:id="@+id/emoji_palettes_view"
         layout="@layout/emoji_palettes_view" />
+    <include
+        android:id="@+id/clipboard_view"
+        layout="@layout/clipboard_view" />
 </com.android.inputmethod.latin.InputView>
