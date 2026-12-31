@@ -27,25 +27,12 @@
     <string name="sound_on_keypress" msgid="961585885443836044">"Zvuk pri pritisku tipke"</string>
     <string name="popup_on_keypress" msgid="8957173605079893697">"Povećani font na pritisak tipke"</string>
     <string name="settings_screen_preferences" msgid="2651344303433215540">"Postavke"</string>
-    <string name="settings_screen_accounts" msgid="6532292577269658674">"Računi i privatnost"</string>
     <string name="settings_screen_appearance" msgid="5433429477750100471">"Izgled i rasporedi"</string>
     <string name="settings_screen_gesture" msgid="6549199069124022556">"Pisanje kretnjama"</string>
     <string name="settings_screen_correction" msgid="5457740749558200546">"Ispravljanje teksta"</string>
     <string name="settings_screen_advanced" msgid="2905347720063899478">"Napredno"</string>
     <string name="settings_screen_theme" msgid="6744206826660778092">"Tema"</string>
     <string name="enable_split_keyboard" msgid="7299522384075400050">"Omogući razdvojenu tipkovnicu"</string>
-    <string name="cloud_sync_title" msgid="2648120016215337960">"Sink. Googleove tipkovnice"</string>
-    <string name="cloud_sync_summary" msgid="457868413134165923">"Sinkronizacija je uključena"</string>
-    <string name="cloud_sync_summary_disabled" msgid="3437796499578155725">"Sinkronizirajte svoj osobni rječnik na više uređaja"</string>
-    <string name="sync_now_title" msgid="8083126086065968727">"Sinkroniziraj sada"</string>
-    <string name="clear_sync_data_title" msgid="2871211805506563252">"Brisanje podataka iz oblaka"</string>
-    <string name="clear_sync_data_summary" msgid="2737229599235212381">"Brisanje vaših sinkroniziranih podataka s Googlea"</string>
-    <string name="clear_sync_data_confirmation" msgid="6815059501949766995">"Vaši sinkronizirani podaci izbrisat će se iz oblaka. Sigurni ste?"</string>
-    <string name="clear_sync_data_ok" msgid="1809712111627111859">"Izbriši"</string>
-    <string name="cloud_sync_cancel" msgid="3437544314029636750">"Odustani"</string>
-    <string name="cloud_sync_opt_in_text" msgid="5443081647469720267">"Vaš osobni rječnik sinkronizirat će se i sigurnosno kopirati na Googleovim poslužiteljima. Moguće je prikupljanje statističkih podataka o učestalosti riječi radi poboljšanja naših proizvoda. Prikupljanje i upotreba svih podataka odvijat će se u skladu s "<a href="https://www.google.com/policies/privacy">"Googleovim pravilima o privatnosti"</a>"."</string>
-    <string name="add_account_to_enable_sync" msgid="1657487000451860348">"Dodajte Google račun na uređaj da biste omogućili tu značajku"</string>
-    <string name="cloud_sync_summary_disabled_work_profile" msgid="4209488085168720952">"Sinkronizacija nije dostupna za uređaje s računima Google Apps za tvrtke"</string>
     <string name="include_other_imes_in_language_switch_list" msgid="2523063290372613355">"Prebaci na druge unose"</string>
     <string name="include_other_imes_in_language_switch_list_summary" msgid="478140358131075690">"Tipka za prebacivanje jezika pokriva i druge načine unosa"</string>
     <string name="show_language_switch_key" msgid="8756330695904259459">"Tipka za izmjenjivanje jezika"</string>
@@ -58,14 +45,11 @@
     <string name="use_contacts_dict" msgid="1625971825786907643">"Predlaži imena kontakata"</string>
     <string name="use_contacts_dict_summary" msgid="3820744038619192013">"Koristi imena iz Kontakata za prijedloge i ispravke"</string>
     <string name="use_personalized_dicts" msgid="7400413665774169711">"Prilagođeni prijedlozi"</string>
-    <string name="enable_metrics_logging" msgid="5113593293708535701">"Poboljšaj aplikaciju <xliff:g id="APPLICATION_NAME">%s</xliff:g>"</string>
     <string name="use_double_space_period" msgid="7172135098923900609">"Točka s dva razmaka"</string>
     <string name="use_double_space_period_summary" msgid="7812112507596640969">"Dvostrukim dodirivanjem razmaknice umeću se točka i razmak"</string>
     <string name="auto_cap" msgid="525628419128036324">"Autom. veliko početno slovo"</string>
     <string name="auto_cap_summary" msgid="1688974089712873396">"Napiši velikim slovom prvu riječ svake rečenice"</string>
     <string name="edit_personal_dictionary" msgid="7587143150525708396">"Osobni rječnik"</string>
-    <string name="configure_dictionaries_title" msgid="7811017701961083395">"Rječnici kao dodaci"</string>
-    <string name="main_dictionary" msgid="3935990491324466154">"Glavni rječnik"</string>
     <string name="prefs_show_suggestions" msgid="1283142612397683159">"Pokaži prijedloge ispravka"</string>
     <string name="prefs_show_suggestions_summary" msgid="9066941288258400606">"Prikazivanje predloženih riječi prilikom upisivanja"</string>
     <string name="prefs_block_potentially_offensive_title" msgid="4773164613955867072">"Blokiraj uvredljive riječi"</string>
@@ -93,15 +77,7 @@
     <string name="select_language" msgid="3379792010205373078">"Jezici"</string>
     <string name="hint_add_to_dictionary" msgid="7401455990016135640">"Dodirnite ponovo za spremanje"</string>
     <string name="hint_add_to_dictionary_without_word" msgid="899422279733408687">"Dodirnite ovdje za spremanje"</string>
-    <string name="has_dictionary" msgid="1325233223608273869">"Rječnik je dostupan"</string>
     <string name="keyboard_layout" msgid="1709024226955326813">"Tema tipkovnice"</string>
-    <string name="switch_accounts" msgid="1213242182459397913">"Prijelaz na drugi račun"</string>
-    <string name="no_accounts_selected" msgid="5770301395973322552">"Nije odabran nijedan račun"</string>
-    <string name="account_selected" msgid="2929764293361296224">"Trenutačno upotrebljavate <xliff:g id="EMAIL_ADDRESS">%1$s</xliff:g>"</string>
-    <string name="account_select_ok" msgid="2319402914890345072">"U redu"</string>
-    <string name="account_select_cancel" msgid="8877103220502603643">"Odustani"</string>
-    <string name="account_select_sign_out" msgid="9208156165797411519">"Odjava"</string>
-    <string name="account_select_title" msgid="5355659391942386459">"Odaberite račun za upotrebu"</string>
     <string name="subtype_en_GB" msgid="7923165641611861624">"Engleski (UK)"</string>
     <string name="subtype_en_US" msgid="5477258985573018813">"Engleski (SAD)"</string>
     <string name="subtype_es_US" msgid="3224986579031001684">"španjolski (SAD)"</string>
@@ -159,36 +135,9 @@
     <string name="show_setup_wizard_icon" msgid="2985876024078390815">"Prikaži ikonu aplikacije"</string>
     <string name="show_setup_wizard_icon_summary" msgid="714961006007836349">"Prikazivanje ikone aplikacije u pokretaču"</string>
     <string name="app_name" msgid="1388609705083271907">"Davatelj rječnika"</string>
-    <string name="dictionary_provider_name" msgid="6344594004933902577">"Davatelj rječnika"</string>
-    <string name="dictionary_service_name" msgid="5820737302858072775">"Usluga rječnika"</string>
-    <string name="download_description" msgid="7667377256582305064">"Ažurirane informacije rječnika"</string>
-    <string name="dictionary_settings_title" msgid="2110439717145834445">"Rječnici kao dodaci"</string>
-    <string name="dictionary_install_over_metered_network_prompt" msgid="4714309383986503474">"Dostupan je rječnik"</string>
-    <string name="dictionary_settings_summary" msgid="4592894717259325402">"Postavke za rječnike"</string>
-    <string name="user_dictionaries" msgid="4261154182736972314">"Korisnički rječnici"</string>
-    <string name="default_user_dict_pref_name" msgid="6983281585422145165">"Korisnički rječnik"</string>
-    <string name="dictionary_available" msgid="1808541860747006757">"Dostupan je rječnik"</string>
-    <string name="dictionary_downloading" msgid="196314208594985478">"Trenutačno se preuzima"</string>
-    <string name="dictionary_installed" msgid="7840532191933912708">"Instalirano"</string>
-    <string name="dictionary_disabled" msgid="3991458948275777795">"Instalirano, onemogućeno"</string>
-    <string name="cannot_connect_to_dict_service" msgid="2343267566673179104">"Nema usluge rječnika"</string>
-    <string name="no_dictionaries_available" msgid="4187305901152592110">"Rječnici nedostupni"</string>
-    <string name="check_for_updates_now" msgid="5375846376242975290">"Osvježavanje"</string>
-    <string name="last_update" msgid="2377094521844654156">"Zadnje ažuriranje"</string>
     <string name="message_updating" msgid="7158989361989504143">"Provjera ažuriranja"</string>
-    <string name="message_loading" msgid="9151934303930222809">"Učitavanje…"</string>
-    <string name="main_dict_description" msgid="695289288722079926">"Glavni rječnik"</string>
     <string name="cancel" msgid="5611033781118852820">"Odustani"</string>
     <string name="go_to_settings" msgid="3019191145506686424">"Postavke"</string>
-    <string name="install_dict" msgid="8963966683066463555">"Instaliraj"</string>
-    <string name="cancel_download_dict" msgid="8877923127773611502">"Odustani"</string>
-    <string name="delete_dict" msgid="293286833341025636">"Izbriši"</string>
-    <string name="should_download_over_metered_prompt" msgid="2055970799464394373">"Dostupan je rječnik za jezik odabran na vašem mobilnom uređaju.&lt;br/&gt; Preporučujemo da &lt;b&gt;preuzmete&lt;/b&gt; <xliff:g id="LANGUAGE_NAME">%1$s</xliff:g> rječnik radi lakšeg unosa teksta.&lt;br/&gt; &lt;br/&gt; Preuzimanje može potrajati minutu-dvije putem 3G-a. Možda će se naplatiti dodatna naknada ako nemate &lt;b&gt;neograničen podatkovni paket&lt;/b&gt;.&lt;br/&gt; Ako niste sigurni koji paket imate, preporučujemo da pronađete Wi-Fi vezu kako bi se preuzimanje pokrenulo automatski.&lt;br/&gt; &lt;br/&gt; Savjet: rječnike možete preuzeti i ukloniti u odjeljku &lt;b&gt;Jezici i unos&lt;/b&gt; u izborniku &lt;b&gt;Postavke&lt;/b&gt; na mobilnom uređaju."</string>
-    <string name="download_over_metered" msgid="4261625913263960556">"Preuzmi sada (<xliff:g id="SIZE_IN_MEGABYTES">%1$.1f</xliff:g> MB)"</string>
-    <string name="do_not_download_over_metered" msgid="3581560726170361477">"Preuzmi putem Wi-Fi mreže"</string>
-    <string name="dict_available_notification_title" msgid="4601321236641174590">"Dostupan je rječnik za <xliff:g id="LANGUAGE_NAME">%1$s</xliff:g> jezik"</string>
-    <string name="dict_available_notification_description" msgid="5360056805680595057">"Pritisnite za pregled i preuzimanje"</string>
-    <string name="toast_downloading_suggestions" msgid="8611681981781082223">"Preuzimanje: prijedlozi za <xliff:g id="LANGUAGE_NAME">%1$s</xliff:g> bit će spremni uskoro."</string>
     <string name="version_text" msgid="3213200439763585436">"Verzija <xliff:g id="VERSION_NUMBER">%1$s</xliff:g>"</string>
     <string name="user_dict_settings_add_menu_title" msgid="2094235623352820667">"Dodavanje"</string>
     <string name="user_dict_settings_add_dialog_title" msgid="2721075588858235712">"Dodaj u rječnik"</string>

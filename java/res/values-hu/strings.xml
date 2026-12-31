@@ -27,25 +27,12 @@
     <string name="sound_on_keypress" msgid="961585885443836044">"Hangjelzés gombnyomásra"</string>
     <string name="popup_on_keypress" msgid="8957173605079893697">"Nagyobb billentyű gombnyomásra"</string>
     <string name="settings_screen_preferences" msgid="2651344303433215540">"Beállítások"</string>
-    <string name="settings_screen_accounts" msgid="6532292577269658674">"Fiókok és adatvédelem"</string>
     <string name="settings_screen_appearance" msgid="5433429477750100471">"Megjelenés és elrendezés"</string>
     <string name="settings_screen_gesture" msgid="6549199069124022556">"Kézmozdulatokkal történő gépelés"</string>
     <string name="settings_screen_correction" msgid="5457740749558200546">"Szövegjavítás"</string>
     <string name="settings_screen_advanced" msgid="2905347720063899478">"Speciális"</string>
     <string name="settings_screen_theme" msgid="6744206826660778092">"Téma"</string>
     <string name="enable_split_keyboard" msgid="7299522384075400050">"Megosztott billentyűzet bekapcsolása"</string>
-    <string name="cloud_sync_title" msgid="2648120016215337960">"Google-billentyűzet szinkronizálása"</string>
-    <string name="cloud_sync_summary" msgid="457868413134165923">"A szinkronizálás be van kapcsolva"</string>
-    <string name="cloud_sync_summary_disabled" msgid="3437796499578155725">"Szinkronizálja személyes szótárát eszközei között"</string>
-    <string name="sync_now_title" msgid="8083126086065968727">"Szinkronizálás most"</string>
-    <string name="clear_sync_data_title" msgid="2871211805506563252">"Adatok törlése a felhőből"</string>
-    <string name="clear_sync_data_summary" msgid="2737229599235212381">"Törli a Google rendszeréből a szinkronizált adatokat"</string>
-    <string name="clear_sync_data_confirmation" msgid="6815059501949766995">"A szinkronizált adatok törlődnek a felhőből. Biztosan folytatja?"</string>
-    <string name="clear_sync_data_ok" msgid="1809712111627111859">"Törlés"</string>
-    <string name="cloud_sync_cancel" msgid="3437544314029636750">"Mégse"</string>
-    <string name="cloud_sync_opt_in_text" msgid="5443081647469720267">"A rendszer szinkronizálni fogja az Ön személyes szótárát, és biztonsági mentést készít róla a Google szerverein. Termékeink továbbfejlesztése érdekében a rendszer a szavak előfordulási gyakoriságára vonatkozó statisztikai adatokat gyűjthet. Ezen információkat a "<a href="https://www.google.com/policies/privacy">"Google adatvédelmi irányelveivel"</a>" összhangban gyűjtjük és használjuk fel."</string>
-    <string name="add_account_to_enable_sync" msgid="1657487000451860348">"A funkció engedélyezéséhez adjon egy Google-fiókot az eszközhöz"</string>
-    <string name="cloud_sync_summary_disabled_work_profile" msgid="4209488085168720952">"A Google Apps cégeknek-fiókkal rendelkező eszközökön nem érhető el a szinkronizálás"</string>
     <string name="include_other_imes_in_language_switch_list" msgid="2523063290372613355">"Váltás más beviteli módra"</string>
     <string name="include_other_imes_in_language_switch_list_summary" msgid="478140358131075690">"A nyelvkapcsoló gomb egyéb beviteli módokat is tartalmaz"</string>
     <string name="show_language_switch_key" msgid="8756330695904259459">"A nyelvkapcsoló"</string>
@@ -58,14 +45,11 @@
     <string name="use_contacts_dict" msgid="1625971825786907643">"Javasolt névjegyek"</string>
     <string name="use_contacts_dict_summary" msgid="3820744038619192013">"A névjegyek használata a javaslatokhoz és javításokhoz"</string>
     <string name="use_personalized_dicts" msgid="7400413665774169711">"Testreszabott javaslatok"</string>
-    <string name="enable_metrics_logging" msgid="5113593293708535701">"<xliff:g id="APPLICATION_NAME">%s</xliff:g> javítása"</string>
     <string name="use_double_space_period" msgid="7172135098923900609">"Dupla szóköz: pont"</string>
     <string name="use_double_space_period_summary" msgid="7812112507596640969">"A szóköz kétszeri megérintése beszúr egy pontot, majd egy szóközt"</string>
     <string name="auto_cap" msgid="525628419128036324">"Automatikusan nagy kezdőbetű"</string>
     <string name="auto_cap_summary" msgid="1688974089712873396">"Minden mondat első szava nagybetűvel"</string>
     <string name="edit_personal_dictionary" msgid="7587143150525708396">"Személyes szótár"</string>
-    <string name="configure_dictionaries_title" msgid="7811017701961083395">"Bővítmények: szótárak"</string>
-    <string name="main_dictionary" msgid="3935990491324466154">"Fő szótár"</string>
     <string name="prefs_show_suggestions" msgid="1283142612397683159">"Javítási ajánlások megjelenítése"</string>
     <string name="prefs_show_suggestions_summary" msgid="9066941288258400606">"A javasolt szavak megjelenítése gépelés közben"</string>
     <string name="prefs_block_potentially_offensive_title" msgid="4773164613955867072">"Sértő szavak kizárása"</string>
@@ -93,15 +77,7 @@
     <string name="select_language" msgid="3379792010205373078">"Nyelvek"</string>
     <string name="hint_add_to_dictionary" msgid="7401455990016135640">"A mentéshez koppintson újra"</string>
     <string name="hint_add_to_dictionary_without_word" msgid="899422279733408687">"Koppintson ide a mentéshez"</string>
-    <string name="has_dictionary" msgid="1325233223608273869">"Van elérhető szótár"</string>
     <string name="keyboard_layout" msgid="1709024226955326813">"Billentyűzettéma"</string>
-    <string name="switch_accounts" msgid="1213242182459397913">"Fiókváltás"</string>
-    <string name="no_accounts_selected" msgid="5770301395973322552">"Nem választott fiókot"</string>
-    <string name="account_selected" msgid="2929764293361296224">"Jelenleg használt fiók: <xliff:g id="EMAIL_ADDRESS">%1$s</xliff:g>"</string>
-    <string name="account_select_ok" msgid="2319402914890345072">"OK"</string>
-    <string name="account_select_cancel" msgid="8877103220502603643">"Mégse"</string>
-    <string name="account_select_sign_out" msgid="9208156165797411519">"Kijelentkezés"</string>
-    <string name="account_select_title" msgid="5355659391942386459">"Válassza ki a használni kívánt fiókot"</string>
     <string name="subtype_en_GB" msgid="7923165641611861624">"angol (brit)"</string>
     <string name="subtype_en_US" msgid="5477258985573018813">"angol (amerikai)"</string>
     <string name="subtype_es_US" msgid="3224986579031001684">"spanyol (USA)"</string>
@@ -159,36 +135,9 @@
     <string name="show_setup_wizard_icon" msgid="2985876024078390815">"Alkalmazásikon megjelenítése"</string>
     <string name="show_setup_wizard_icon_summary" msgid="714961006007836349">"Alkalmazásikon megjelenítése az indítóban"</string>
     <string name="app_name" msgid="1388609705083271907">"Szótárszolgáltató"</string>
-    <string name="dictionary_provider_name" msgid="6344594004933902577">"Szótárszolgáltató"</string>
-    <string name="dictionary_service_name" msgid="5820737302858072775">"Szótárszolgáltatás"</string>
-    <string name="download_description" msgid="7667377256582305064">"Szótárfrissítéssel kapcsolatos információk"</string>
-    <string name="dictionary_settings_title" msgid="2110439717145834445">"Bővítmények: szótárak"</string>
-    <string name="dictionary_install_over_metered_network_prompt" msgid="4714309383986503474">"Van rendelkezésre álló szótár"</string>
-    <string name="dictionary_settings_summary" msgid="4592894717259325402">"Szótárak beállításai"</string>
-    <string name="user_dictionaries" msgid="4261154182736972314">"Felhasználói szótárak"</string>
-    <string name="default_user_dict_pref_name" msgid="6983281585422145165">"Felhasználói szótár"</string>
-    <string name="dictionary_available" msgid="1808541860747006757">"Van rendelkezésre álló szótár"</string>
-    <string name="dictionary_downloading" msgid="196314208594985478">"Jelenlegi letöltések"</string>
-    <string name="dictionary_installed" msgid="7840532191933912708">"Telepítve"</string>
-    <string name="dictionary_disabled" msgid="3991458948275777795">"Telepítve, kikapcsolva"</string>
-    <string name="cannot_connect_to_dict_service" msgid="2343267566673179104">"Csatlakozási hiba"</string>
-    <string name="no_dictionaries_available" msgid="4187305901152592110">"Nincs szótár"</string>
-    <string name="check_for_updates_now" msgid="5375846376242975290">"Frissítés"</string>
-    <string name="last_update" msgid="2377094521844654156">"Legutóbb frissítve"</string>
     <string name="message_updating" msgid="7158989361989504143">"Frissítések keresése"</string>
-    <string name="message_loading" msgid="9151934303930222809">"Betöltés…"</string>
-    <string name="main_dict_description" msgid="695289288722079926">"Fő szótár"</string>
     <string name="cancel" msgid="5611033781118852820">"Mégse"</string>
     <string name="go_to_settings" msgid="3019191145506686424">"Beállítások"</string>
-    <string name="install_dict" msgid="8963966683066463555">"Telepítés"</string>
-    <string name="cancel_download_dict" msgid="8877923127773611502">"Mégse"</string>
-    <string name="delete_dict" msgid="293286833341025636">"Törlés"</string>
-    <string name="should_download_over_metered_prompt" msgid="2055970799464394373">"A mobileszközön kiválasztott nyelvhez szótár áll rendelkezésre.&lt;br/&gt; A gépelési élmény javításához javasoljuk a(z) <xliff:g id="LANGUAGE_NAME">%1$s</xliff:g> szótár &lt;b&gt;letöltését&lt;/b&gt;.&lt;br/&gt; &lt;br/&gt; A letöltés 3G hálózaton keresztül néhány percig tart. Ha &lt;b&gt;előfizetése nem tartalmaz korlátlan adatforgalmat&lt;/b&gt;, a letöltés költségekkel járhat.&lt;br/&gt; Ha nem biztos abban, hogy milyen adatcsomagot használ, javasoljuk, hogy keressen Wi-Fi-kapcsolatot a letöltés automatikus elindításához.&lt;br/&gt; &lt;br/&gt; Tipp: Szótárakat a mobileszköz <b>Beállítások</b> menüjének &lt;b&gt;Nyelvek és bevitel&lt;/b&gt; szakaszában tölthet le és távolíthat el."</string>
-    <string name="download_over_metered" msgid="4261625913263960556">"Töltse le most (<xliff:g id="SIZE_IN_MEGABYTES">%1$.1f</xliff:g> MB)"</string>
-    <string name="do_not_download_over_metered" msgid="3581560726170361477">"Letöltés Wi-Fivel"</string>
-    <string name="dict_available_notification_title" msgid="4601321236641174590">"<xliff:g id="LANGUAGE_NAME">%1$s</xliff:g> nyelvhez van rendelkezésre álló szótár"</string>
-    <string name="dict_available_notification_description" msgid="5360056805680595057">"Nyomja meg az áttekintéshez és letöltéshez"</string>
-    <string name="toast_downloading_suggestions" msgid="8611681981781082223">"Letöltés: a(z) <xliff:g id="LANGUAGE_NAME">%1$s</xliff:g> nyelvvel kapcsolatos javaslatok hamarosan elérhetők lesznek."</string>
     <string name="version_text" msgid="3213200439763585436">"Verzió: <xliff:g id="VERSION_NUMBER">%1$s</xliff:g>"</string>
     <string name="user_dict_settings_add_menu_title" msgid="2094235623352820667">"Hozzáadás"</string>
     <string name="user_dict_settings_add_dialog_title" msgid="2721075588858235712">"Hozzáadás a szótárhoz"</string>

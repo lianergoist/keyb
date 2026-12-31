@@ -54,7 +54,7 @@ import javax.annotation.Nullable;
 
 /**
  * Facilitates interaction with different kinds of dictionaries. Provides APIs
- * to instantiate and select the correct dictionaries (based on language or account),
+ * to instantiate and select the correct dictionaries (based on language),
  * update entries and fetch suggestions.
  *
  * Currently AndroidSpellCheckerService and LatinIME both use DictionaryFacilitator as
@@ -84,7 +84,7 @@ public class DictionaryFacilitatorImpl implements DictionaryFacilitator {
 
     private static final String DICT_FACTORY_METHOD_NAME = "getDictionary";
     private static final Class<?>[] DICT_FACTORY_METHOD_ARG_TYPES =
-            new Class[] { Context.class, Locale.class, File.class, String.class, String.class };
+            new Class[] { Context.class, Locale.class, File.class, String.class };
 
     private LruCache<String, Boolean> mValidSpellingWordReadCache;
     private LruCache<String, Boolean> mValidSpellingWordWriteCache;
@@ -105,15 +105,6 @@ public class DictionaryFacilitatorImpl implements DictionaryFacilitator {
     }
 
     /**
-     * Returns whether this facilitator is exactly for this account.
-     *
-     * @param account the account to test against.
-     */
-    public boolean isForAccount(@Nullable final String account) {
-        return TextUtils.equals(mDictionaryGroup.mAccount, account);
-    }
-
-    /**
      * A group of dictionaries that work together for a single language.
      */
     private static class DictionaryGroup {
@@ -129,11 +120,6 @@ public class DictionaryFacilitatorImpl implements DictionaryFacilitator {
          */
         @Nullable public final Locale mLocale;
 
-        /**
-         * The user account associated with the dictionary group.
-         */
-        @Nullable public final String mAccount;
-
         @Nullable private Dictionary mMainDict;
         // Confidence that the most probable language is actually the language the user is
         // typing in. For now, this is simply the number of times a word from this language
@@ -146,16 +132,14 @@ public class DictionaryFacilitatorImpl implements DictionaryFacilitator {
                 new ConcurrentHashMap<>();
 
         public DictionaryGroup() {
-            this(null /* locale */, null /* mainDict */, null /* account */,
+            this(null /* locale */, null /* mainDict */,
                     Collections.<String, ExpandableBinaryDictionary>emptyMap() /* subDicts */);
         }
 
         public DictionaryGroup(@Nullable final Locale locale,
                 @Nullable final Dictionary mainDict,
-                @Nullable final String account,
                 final Map<String, ExpandableBinaryDictionary> subDicts) {
             mLocale = locale;
-            mAccount = account;
             // The main dictionary can be asynchronously loaded.
             setMainDict(mainDict);
             for (final Map.Entry<String, ExpandableBinaryDictionary> entry : subDicts.entrySet()) {
@@ -189,16 +173,9 @@ public class DictionaryFacilitatorImpl implements DictionaryFacilitator {
             return mSubDictMap.get(dictType);
         }
 
-        public boolean hasDict(final String dictType, @Nullable final String account) {
+        public boolean hasDict(final String dictType) {
             if (Dictionary.TYPE_MAIN.equals(dictType)) {
                 return mMainDict != null;
-            }
-            if (Dictionary.TYPE_USER_HISTORY.equals(dictType) &&
-                    !TextUtils.equals(account, mAccount)) {
-                // If the dictionary type is user history, & if the account doesn't match,
-                // return immediately. If the account matches, continue looking it up in the
-                // sub dictionary map.
-                return false;
             }
             return mSubDictMap.containsKey(dictType);
         }
@@ -242,15 +219,10 @@ public class DictionaryFacilitatorImpl implements DictionaryFacilitator {
         return mDictionaryGroup.getSubDict(Dictionary.TYPE_CONTACTS) != null;
     }
 
-    @Override
-    public String getAccount() {
-        return null;
-    }
-
     @Nullable
     private static ExpandableBinaryDictionary getSubDict(final String dictType,
             final Context context, final Locale locale, final File dictFile,
-            final String dictNamePrefix, @Nullable final String account) {
+            final String dictNamePrefix) {
         final Class<? extends ExpandableBinaryDictionary> dictClass =
                 DICT_TYPE_TO_CLASS.get(dictType);
         if (dictClass == null) {
@@ -260,7 +232,7 @@ public class DictionaryFacilitatorImpl implements DictionaryFacilitator {
             final Method factoryMethod = dictClass.getMethod(DICT_FACTORY_METHOD_NAME,
                     DICT_FACTORY_METHOD_ARG_TYPES);
             final Object dict = factoryMethod.invoke(null /* obj */,
-                    new Object[] { context, locale, dictFile, dictNamePrefix, account });
+                    new Object[] { context, locale, dictFile, dictNamePrefix });
             return (ExpandableBinaryDictionary) dict;
         } catch (final NoSuchMethodException | SecurityException | IllegalAccessException
                 | IllegalArgumentException | InvocationTargetException e) {
@@ -282,7 +254,6 @@ public class DictionaryFacilitatorImpl implements DictionaryFacilitator {
             final boolean useContactsDict,
             final boolean usePersonalizedDicts,
             final boolean forceReloadMainDictionary,
-            @Nullable final String account,
             final String dictNamePrefix,
             @Nullable final DictionaryInitializationListener listener) {
         final HashMap<Locale, ArrayList<String>> existingDictionariesToCleanup = new HashMap<>();
@@ -307,11 +278,11 @@ public class DictionaryFacilitatorImpl implements DictionaryFacilitator {
                 findDictionaryGroupWithLocale(mDictionaryGroup, newLocale);
         if (currentDictionaryGroupForLocale != null) {
             for (final String dictType : DYNAMIC_DICTIONARY_TYPES) {
-                if (currentDictionaryGroupForLocale.hasDict(dictType, account)) {
+                if (currentDictionaryGroupForLocale.hasDict(dictType)) {
                     dictTypeForLocale.add(dictType);
                 }
             }
-            if (currentDictionaryGroupForLocale.hasDict(Dictionary.TYPE_MAIN, account)) {
+            if (currentDictionaryGroupForLocale.hasDict(Dictionary.TYPE_MAIN)) {
                 dictTypeForLocale.add(Dictionary.TYPE_MAIN);
             }
         }
@@ -324,7 +295,7 @@ public class DictionaryFacilitatorImpl implements DictionaryFacilitator {
 
         final Dictionary mainDict;
         if (forceReloadMainDictionary || noExistingDictsForThisLocale
-                || !dictionaryGroupForLocale.hasDict(Dictionary.TYPE_MAIN, account)) {
+                || !dictionaryGroupForLocale.hasDict(Dictionary.TYPE_MAIN)) {
             mainDict = null;
         } else {
             mainDict = dictionaryGroupForLocale.getDict(Dictionary.TYPE_MAIN);
@@ -335,10 +306,10 @@ public class DictionaryFacilitatorImpl implements DictionaryFacilitator {
         for (final String subDictType : subDictTypesToUse) {
             final ExpandableBinaryDictionary subDict;
             if (noExistingDictsForThisLocale
-                    || !dictionaryGroupForLocale.hasDict(subDictType, account)) {
+                    || !dictionaryGroupForLocale.hasDict(subDictType)) {
                 // Create a new dictionary.
                 subDict = getSubDict(subDictType, context, newLocale, null /* dictFile */,
-                        dictNamePrefix, account);
+                        dictNamePrefix);
             } else {
                 // Reuse the existing dictionary, and don't close it at the end
                 subDict = dictionaryGroupForLocale.getSubDict(subDictType);
@@ -347,7 +318,7 @@ public class DictionaryFacilitatorImpl implements DictionaryFacilitator {
             subDicts.put(subDictType, subDict);
         }
         DictionaryGroup newDictionaryGroup =
-                new DictionaryGroup(newLocale, mainDict, account, subDicts);
+                new DictionaryGroup(newLocale, mainDict, subDicts);
 
         // Replace Dictionaries.
         final DictionaryGroup oldDictionaryGroup;
@@ -402,7 +373,7 @@ public class DictionaryFacilitatorImpl implements DictionaryFacilitator {
             return;
         }
         final Dictionary mainDict =
-                DictionaryFactory.createMainDictionaryFromManager(context, locale);
+                DictionaryFactory.createMainDictionary(context, locale);
         synchronized (mLock) {
             if (locale.equals(dictionaryGroup.mLocale)) {
                 dictionaryGroup.setMainDict(mainDict);
@@ -420,19 +391,18 @@ public class DictionaryFacilitatorImpl implements DictionaryFacilitator {
     @UsedForTesting
     public void resetDictionariesForTesting(final Context context, final Locale locale,
             final ArrayList<String> dictionaryTypes, final HashMap<String, File> dictionaryFiles,
-            final Map<String, Map<String, String>> additionalDictAttributes,
-            @Nullable final String account) {
+            final Map<String, Map<String, String>> additionalDictAttributes) {
         Dictionary mainDictionary = null;
         final Map<String, ExpandableBinaryDictionary> subDicts = new HashMap<>();
 
         for (final String dictType : dictionaryTypes) {
             if (dictType.equals(Dictionary.TYPE_MAIN)) {
-                mainDictionary = DictionaryFactory.createMainDictionaryFromManager(context,
+                mainDictionary = DictionaryFactory.createMainDictionary(context,
                         locale);
             } else {
                 final File dictFile = dictionaryFiles.get(dictType);
                 final ExpandableBinaryDictionary dict = getSubDict(
-                        dictType, context, locale, dictFile, "" /* dictNamePrefix */, account);
+                        dictType, context, locale, dictFile, "" /* dictNamePrefix */);
                 if (additionalDictAttributes.containsKey(dictType)) {
                     dict.clearAndFlushDictionaryWithAdditionalAttributes(
                             additionalDictAttributes.get(dictType));
@@ -445,7 +415,7 @@ public class DictionaryFacilitatorImpl implements DictionaryFacilitator {
                 subDicts.put(dictType, dict);
             }
         }
-        mDictionaryGroup = new DictionaryGroup(locale, mainDictionary, account, subDicts);
+        mDictionaryGroup = new DictionaryGroup(locale, mainDictionary, subDicts);
     }
 
     public void closeDictionaries() {
@@ -571,8 +541,7 @@ public class DictionaryFacilitatorImpl implements DictionaryFacilitator {
             // History dictionary in order to avoid suggesting them until the dictionary
             // consolidation is done.
             // TODO: Remove this hack when ready.
-            final int lowerCaseFreqInMainDict = dictionaryGroup.hasDict(Dictionary.TYPE_MAIN,
-                    null /* account */) ?
+            final int lowerCaseFreqInMainDict = dictionaryGroup.hasDict(Dictionary.TYPE_MAIN) ?
                     dictionaryGroup.getDict(Dictionary.TYPE_MAIN).getFrequency(lowerCasedWord) :
                     Dictionary.NOT_A_PROBABILITY;
             if (maxFreq < lowerCaseFreqInMainDict

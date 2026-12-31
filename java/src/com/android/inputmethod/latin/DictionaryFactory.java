@@ -16,17 +16,19 @@
 
 package com.android.inputmethod.latin;
 
-import android.content.ContentProviderClient;
 import android.content.Context;
 import android.content.res.AssetFileDescriptor;
+import android.content.res.Resources;
 import android.util.Log;
 
 import com.android.inputmethod.latin.utils.DictionaryInfoUtils;
 
 import java.io.File;
-import java.util.ArrayList;
-import java.util.LinkedList;
+import java.io.IOException;
 import java.util.Locale;
+
+import javax.annotation.Nonnull;
+import javax.annotation.Nullable;
 
 /**
  * Factory for dictionary instances.
@@ -34,128 +36,48 @@ import java.util.Locale;
 public final class DictionaryFactory {
     private static final String TAG = DictionaryFactory.class.getSimpleName();
 
+    private DictionaryFactory() {
+        // This utility class is not publicly instantiable.
+    }
+
     /**
-     * Initializes a main dictionary collection from a dictionary pack, with explicit flags.
+     * Initializes the main dictionary from the dictionaries built into the app.
      *
-     * This searches for a content provider providing a dictionary pack for the specified
-     * locale. If none is found, it falls back to the built-in dictionary - if any.
      * @param context application context for reading resources
      * @param locale the locale for which to create the dictionary
-     * @return an initialized instance of DictionaryCollection
+     * @return a collection holding the dictionary, or an empty one if there is none to use
      */
-    public static DictionaryCollection createMainDictionaryFromManager(final Context context,
-            final Locale locale) {
-        if (null == locale) {
-            Log.e(TAG, "No locale defined for dictionary");
-            return new DictionaryCollection(Dictionary.TYPE_MAIN, locale,
-                    createReadOnlyBinaryDictionary(context, locale));
+    public static DictionaryCollection createMainDictionary(final Context context,
+            @Nonnull final Locale locale) {
+        final ReadOnlyBinaryDictionary dictionary =
+                createReadOnlyBinaryDictionary(context, locale);
+        if (dictionary != null && !dictionary.isValidDictionary()) {
+            dictionary.close();
+            return new DictionaryCollection(Dictionary.TYPE_MAIN, locale);
         }
-
-        final LinkedList<Dictionary> dictList = new LinkedList<>();
-        final ArrayList<AssetFileAddress> assetFileList =
-                BinaryDictionaryGetter.getDictionaryFiles(locale, context, true);
-        if (null != assetFileList) {
-            for (final AssetFileAddress f : assetFileList) {
-                final ReadOnlyBinaryDictionary readOnlyBinaryDictionary =
-                        new ReadOnlyBinaryDictionary(f.mFilename, f.mOffset, f.mLength,
-                                false /* useFullEditDistance */, locale, Dictionary.TYPE_MAIN);
-                if (readOnlyBinaryDictionary.isValidDictionary()) {
-                    dictList.add(readOnlyBinaryDictionary);
-                } else {
-                    readOnlyBinaryDictionary.close();
-                    // Prevent this dictionary to do any further harm.
-                    killDictionary(context, f);
-                }
-            }
-        }
-
-        // If the list is empty, that means we should not use any dictionary (for example, the user
-        // explicitly disabled the main dictionary), so the following is okay. dictList is never
-        // null, but if for some reason it is, DictionaryCollection handles it gracefully.
-        return new DictionaryCollection(Dictionary.TYPE_MAIN, locale, dictList);
+        return new DictionaryCollection(Dictionary.TYPE_MAIN, locale, dictionary);
     }
 
-    /**
-     * Kills a dictionary so that it is never used again, if possible.
-     * @param context The context to contact the dictionary provider, if possible.
-     * @param f A file address to the dictionary to kill.
-     */
-    public static void killDictionary(final Context context, final AssetFileAddress f) {
-        if (f.pointsToPhysicalFile()) {
-            f.deleteUnderlyingFile();
-            // Warn the dictionary provider if the dictionary came from there.
-            final ContentProviderClient providerClient;
-            try {
-                providerClient = context.getContentResolver().acquireContentProviderClient(
-                        BinaryDictionaryFileDumper.getProviderUriBuilder("").build());
-            } catch (final SecurityException e) {
-                Log.e(TAG, "No permission to communicate with the dictionary provider", e);
-                return;
-            }
-            if (null == providerClient) {
-                Log.e(TAG, "Can't establish communication with the dictionary provider");
-                return;
-            }
-            final String wordlistId =
-                    DictionaryInfoUtils.getWordListIdFromFileName(new File(f.mFilename).getName());
-            // TODO: this is a reasonable last resort, but it is suboptimal.
-            // The following will remove the entry for this dictionary with the dictionary
-            // provider. When the metadata is downloaded again, we will try downloading it
-            // again.
-            // However, in the practice that will mean the user will find themselves without
-            // the new dictionary. That's fine for languages where it's included in the APK,
-            // but for other languages it will leave the user without a dictionary at all until
-            // the next update, which may be a few days away.
-            // Ideally, we would trigger a new download right away, and use increasing retry
-            // delays for this particular id/version combination.
-            // Then again, this is expected to only ever happen in case of human mistake. If
-            // the wrong file is on the server, the following is still doing the right thing.
-            // If it's a file left over from the last version however, it's not great.
-            BinaryDictionaryFileDumper.reportBrokenFileToDictionaryProvider(
-                    providerClient,
-                    context.getString(R.string.dictionary_pack_client_id),
-                    wordlistId);
-        }
-    }
-
-    /**
-     * Initializes a read-only binary dictionary from a raw resource file
-     * @param context application context for reading resources
-     * @param locale the locale to use for the resource
-     * @return an initialized instance of ReadOnlyBinaryDictionary
-     */
+    @Nullable
     private static ReadOnlyBinaryDictionary createReadOnlyBinaryDictionary(final Context context,
             final Locale locale) {
-        AssetFileDescriptor afd = null;
-        try {
-            final int resId = DictionaryInfoUtils.getMainDictionaryResourceIdIfAvailableForLocale(
-                    context.getResources(), locale);
-            if (0 == resId) return null;
-            afd = context.getResources().openRawResourceFd(resId);
+        final Resources res = context.getResources();
+        final int resId = DictionaryInfoUtils.getMainDictionaryResourceId(res, locale);
+        try (final AssetFileDescriptor afd = res.openRawResourceFd(resId)) {
             if (afd == null) {
                 Log.e(TAG, "Found the resource but it is compressed. resId=" + resId);
                 return null;
             }
             final String sourceDir = context.getApplicationInfo().sourceDir;
-            final File packagePath = new File(sourceDir);
-            // TODO: Come up with a way to handle a directory.
-            if (!packagePath.isFile()) {
+            if (!new File(sourceDir).isFile()) {
                 Log.e(TAG, "sourceDir is not a file: " + sourceDir);
                 return null;
             }
             return new ReadOnlyBinaryDictionary(sourceDir, afd.getStartOffset(), afd.getLength(),
                     false /* useFullEditDistance */, locale, Dictionary.TYPE_MAIN);
-        } catch (android.content.res.Resources.NotFoundException e) {
-            Log.e(TAG, "Could not find the resource");
+        } catch (final Resources.NotFoundException | IOException e) {
+            Log.e(TAG, "Could not open the dictionary resource. resId=" + resId, e);
             return null;
-        } finally {
-            if (null != afd) {
-                try {
-                    afd.close();
-                } catch (java.io.IOException e) {
-                    /* IOException on close ? What am I supposed to do ? */
-                }
-            }
         }
     }
 }

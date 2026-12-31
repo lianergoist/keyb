@@ -38,8 +38,6 @@
 
     <!-- Settings screen title for preferences [CHAR LIMIT=33]-->
     <string name="settings_screen_preferences">Preferences</string>
-    <!-- Settings screen title for accounts and privacy preferences [CHAR LIMIT=33]-->
-    <string name="settings_screen_accounts">Accounts &amp; Privacy</string>
     <!-- Settings screen title for appearance & layouts preferences [CHAR LIMIT=33] -->
     <string name="settings_screen_appearance">Appearance &amp; Layouts</string>
     <!-- Settings screen title for gesture typing preferences [CHAR_LIMIT=33] -->
@@ -53,39 +51,6 @@
 
     <!--  Option for enabling or disabling the split keyboard layout. [CHAR LIMIT=65]-->
     <string name="enable_split_keyboard">Enable split keyboard</string>
-
-    <!-- Option title for enabling cloud sync feature [CHAR LIMIT=33]-->
-    <string name="cloud_sync_title">Google Keyboard Sync</string>
-    <!-- Option summary when cloud sync feature is enabled  [CHAR LIMIT=65] -->
-    <string name="cloud_sync_summary">Sync is turned on</string>
-    <!-- Option summary when cloud sync feature is disabled  [CHAR LIMIT=65] -->
-    <string name="cloud_sync_summary_disabled">Sync your personal dictionary across devices</string>
-    <!-- Option title for starting the sync cycle now. [CHAR LIMIT=33]-->
-    <string name="sync_now_title">Sync now</string>
-    <!-- Option title for letting user delete synced google keyboard data from Google servers.  [CHAR LIMIT=35] -->
-    <string name="clear_sync_data_title">Delete cloud data</string>
-    <!-- Option summary for letting user delete synced google keyboard data from Google servers. [CHAR LIMIT=65] -->
-    <string name="clear_sync_data_summary">Deletes your synced data from Google</string>
-    <!-- Text for confirmation dialog box asking user to confirm deletion of cloud data. [CHAR LIMIT=65] -->
-    <string name="clear_sync_data_confirmation">Your synced data will be deleted from the cloud. Are you sure?</string>
-    <!-- Option to confirm deleting of user data from cloud [CHAR LIMIT=20] -->
-    <string name="clear_sync_data_ok">Delete</string>
-    <!-- Option to cancel the deletion of user data from cloud [CHAR LIMIT=20] -->
-    <string name="cloud_sync_cancel">Cancel</string>
-    <!-- Option to agree to terms and conditions for enabling cloud sync feature. -->
-    <string name="cloud_sync_opt_in_text">Your personal dictionary will be synced and backed up to
-        Google servers. The statistical information of word frequency may be collected to help
-        improve our products. The collection and usage of all the information will be compliant with
-        <a href="https://www.google.com/policies/privacy">Google\'s Privacy Policy</a>.
-    </string>
-    <!-- Text to tell the user to add a Google account to the device to enable the cloud sync feature. [CHAR LIMIT=65]-->
-    <string name="add_account_to_enable_sync">
-        Please add a Google account to this device to enable this feature
-    </string>
-    <!-- Text to tell the user that sync feature is disabled because they have Google Apps for Business account(s) on their device. [CHAR LIMIT=80]-->
-    <string name="cloud_sync_summary_disabled_work_profile">
-        Sync is not available for devices with Google Apps for Business accounts
-    </string>
 
     <!-- Option name for including other IMEs in the language switch list [CHAR LIMIT=30] -->
     <string name="include_other_imes_in_language_switch_list">Switch to other input methods</string>
@@ -116,9 +81,6 @@
     <!-- Option name for enabling the use by the keyboards of sent/received messages, e-mail and typing history to improve suggestion accuracy [CHAR LIMIT=25] -->
     <string name="use_personalized_dicts">Personalized suggestions</string>
 
-    <!-- Option to enable sending usage statistics -->
-    <string name="enable_metrics_logging">"Improve <xliff:g id="APPLICATION_NAME" example="Android Keyboard">%s</xliff:g>"</string>
-
     <!-- Option name for enabling or disabling the double-space period feature that lets double tap on spacebar insert a period followed by a space [CHAR LIMIT=30] -->
     <string name="use_double_space_period">Double-space period</string>
     <!-- Description for option enabling or disabling the double-space period feature that lets double tap on spacebar insert a period followed by a space [CHAR LIMIT=65] -->
@@ -131,11 +93,6 @@
 
     <!-- Option to edit personal dictionary. [CHAR_LIMIT=30]-->
     <string name="edit_personal_dictionary">Personal dictionary</string>
-
-    <!-- Option to configure dictionaries -->
-    <string name="configure_dictionaries_title">Add-on dictionaries</string>
-    <!-- Name of the main dictionary, as opposed to auxiliary dictionaries (medical/entertainment/sports...) -->
-    <string name="main_dictionary">Main dictionary</string>
 
     <!-- Option to enable showing suggestions -->
     <string name="prefs_show_suggestions">Show correction suggestions</string>
@@ -204,28 +161,8 @@
     <!-- Add to dictionary hint -->
     <string name="hint_add_to_dictionary_without_word">Tap here to save</string>
 
-    <!-- Inform the user that a particular language has an available dictionary -->
-    <string name="has_dictionary">Dictionary available</string>
-
     <!-- Title of the item to change the keyboard theme [CHAR LIMIT=20]-->
     <string name="keyboard_layout">Keyboard theme</string>
-
-    <!-- Title of the preference item for switching accounts [CHAR LIMIT=30] -->
-    <string name="switch_accounts">Switch accounts</string>
-    <!-- Summary of the preference item for switching accounts when no accounts
-         are selected [CHAR LIMIT=65] -->
-    <string name="no_accounts_selected">No accounts selected</string>
-    <!-- Summary of the preference item for switching accounts when an account
-         is selected [CHAR LIMIT=65] -->
-    <string name="account_selected">Currently using <xliff:g id="EMAIL_ADDRESS" example="someone@example.com">%1$s</xliff:g></string>
-    <!-- Positive text for selecting an account -->
-    <string name="account_select_ok">OK</string>
-    <!-- Negative text for selecting an account -->
-    <string name="account_select_cancel">Cancel</string>
-    <!-- Text for signing out of an account -->
-    <string name="account_select_sign_out">Sign out</string>
-    <!-- Title of the account picker dialog for selecting an account [CHAR LIMIT=40] -->
-    <string name="account_select_title">Select an account to use</string>
 
     <!-- Description for English (UK) keyboard subtype [CHAR LIMIT=25]
          (UK) should be an abbreviation of United Kingdom to fit in the CHAR LIMIT. -->
@@ -438,79 +375,14 @@ mobile devices. [CHAR LIMIT=25] -->
 
     <!-- The dictionary provider application name. Visible in Settings/Applications/Manage applications. -->
     <string name="app_name">Dictionary Provider</string>
-    <!-- The dictionary provider ContentProvider name. Visible in Settings/Applications/Running services. -->
-    <string name="dictionary_provider_name">Dictionary Provider</string>
-    <!-- The dictionary provider Service name. Visible in Settings/Applications/Running services. -->
-    <string name="dictionary_service_name">Dictionary Service</string>
-
-    <!-- Downloadable dictionaries will get update information through the network. This describes the associated download. -->
-    <string name="download_description">Dictionary update information</string>
-
-    <!-- Title and summary of the dictionary settings screen -->
-    <string name="dictionary_settings_title">Add-on dictionaries</string>
-    <!-- Title for the prompt dialog which informs the user that a dictionary is available for the current language and asks to decide whether to download it over 3g -->
-    <string name="dictionary_install_over_metered_network_prompt">Dictionary available</string>
-    <string name="dictionary_settings_summary">Settings for dictionaries</string>
-    <!-- Name of the user dictionaries settings category -->
-    <string name="user_dictionaries">User dictionaries</string>
-    <!-- Name for the "user dictionary" preference item when there is only one -->
-    <string name="default_user_dict_pref_name">User dictionary</string>
-    <!-- Message about some dictionary indicating it can be downloaded, but hasn't been yet -->
-    <string name="dictionary_available">Dictionary available</string>
-    <!-- Message about some dictionary indicating it is downloading and should be available soon -->
-    <string name="dictionary_downloading">Currently downloading</string>
-    <!-- Message about some dictionary indicating it is already installed -->
-    <string name="dictionary_installed">Installed</string>
-    <!-- Message about some dictionary indicating the file is installed, but the dictionary is disabled -->
-    <string name="dictionary_disabled">Installed, disabled</string>
-
-    <!-- Message to display in the dictionaries setting screen when some error prevented us to list installed dictionaries [CHAR LIMIT=20] -->
-    <string name="cannot_connect_to_dict_service">Problem connecting to dictionary service</string>
-    <!-- Message to display in the dictionaries setting screen when we found that no dictionaries are available [CHAR LIMIT=20]-->
-    <string name="no_dictionaries_available">No dictionaries available</string>
-
-    <!-- Title of the options to press to refresh the list (as in, check for updates now) [CHAR_LIMIT=50] -->
-    <string name="check_for_updates_now">Refresh</string>
-    <!-- Hint to tell when the data was last updated. Usage : "Last updated [date]", may contain a : or so. [CHAR LIMIT=45] -->
-    <string name="last_update">Last updated</string>
 
     <!-- Message to display in a dialog box while we are actively updating the word list [CHAR LIMIT=60] -->
     <string name="message_updating">Checking for updates</string>
-    <!-- Message to display while the add-on dictionary list is updating [no space constraints on this, there is plenty of space but shorter is better because it's only on the screen for a second] -->
-    <string name="message_loading">Loading&#x2026;</string>
-
-    <!-- String to explain this dictionary is the main dictionary for this language [CHAR_LIMIT=30] -->
-    <string name="main_dict_description">Main dictionary</string>
 
     <!-- Standard message to dismiss a dialog box -->
     <string name="cancel">Cancel</string>
     <!-- Title of the button in a dialog box. The button takes the user to the keyboard settings. [CHAR LIMIT=15] -->
     <string name="go_to_settings">Settings</string>
-
-    <!-- Action to download and install a dictionary [CHAR_LIMIT=15] -->
-    <string name="install_dict">Install</string>
-    <!-- Action to cancel the ongoing download of a dictionary file [CHAR_LIMIT=25] -->
-    <string name="cancel_download_dict">Cancel</string>
-    <!-- Action to delete a dictionary file [CHAR_LIMIT=15] -->
-    <string name="delete_dict">Delete</string>
-
-    <!-- Message in the popup informing the user a dictionary is available for their language, and asking for a decision to download over their mobile data plan or not. The reason we ask for this is, the data is large and may be downloaded over a paid-per-megabyte connection but a dictionary is also essential to type comfortably, so we ask the user. This only pops in selected cases, when there is no dictionary at all currently, and the only available network seems to be metered. The "Languages & input" part should be set to the actual name of the option (message ID 5292716747264442359 in the translation console). [CHAR_LIMIT=700] -->
-    <string name="should_download_over_metered_prompt">The selected language on your mobile device has an available dictionary.&lt;br/>
-We recommend &lt;b>downloading&lt;/b> the <xliff:g id="LANGUAGE_NAME" example="English">%1$s</xliff:g> dictionary to improve your typing experience.&lt;br/>
-&lt;br/>
-The download could take a minute or two over 3G. Charges may apply if you don\'t have an &lt;b>unlimited data plan&lt;/b>.&lt;br/>
-If you are not sure which data plan you have, we recommend finding a Wi-Fi connection to start the download automatically.&lt;br/>
-&lt;br/>
-Tip: You can download and remove dictionaries by going to &lt;b>Languages&#160;&amp; input&lt;/b> in the &lt;b>Settings&lt;/b> menu of your mobile device.</string>
-    <string name="download_over_metered">Download now (<xliff:g id="SIZE_IN_MEGABYTES" example="0.7">%1$.1f</xliff:g>MB)</string>
-    <string name="do_not_download_over_metered">Download over Wi-Fi</string>
-    <!-- The text of the "dictionary available" notification. -->
-    <string name="dict_available_notification_title">A dictionary is available for <xliff:g id="LANGUAGE_NAME" example="English">%1$s</xliff:g></string>
-    <!-- The small subtext in the "dictionary available" notification. -->
-    <string name="dict_available_notification_description">Press to review and download</string>
-
-    <!-- The text of the toast warning a download is starting automatically to enable suggestions for the selected language [CHAR LIMIT=100] -->
-    <string name="toast_downloading_suggestions">Downloading: suggestions for <xliff:g id="LANGUAGE_NAME" example="English">%1$s</xliff:g> will be ready soon.</string>
 
     <!-- Version text [CHAR LIMIT=30]-->
     <string name="version_text">Version <xliff:g id="VERSION_NUMBER" example="1.0.1864.643521">%1$s</xliff:g></string>

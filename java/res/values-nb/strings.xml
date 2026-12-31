@@ -27,25 +27,12 @@
     <string name="sound_on_keypress" msgid="961585885443836044">"Lyd ved tastetrykk"</string>
     <string name="popup_on_keypress" msgid="8957173605079893697">"Forgrunnsvindu ved tastetrykk"</string>
     <string name="settings_screen_preferences" msgid="2651344303433215540">"Innstillinger"</string>
-    <string name="settings_screen_accounts" msgid="6532292577269658674">"Kontoer og personvern"</string>
     <string name="settings_screen_appearance" msgid="5433429477750100471">"Utseende og utforming"</string>
     <string name="settings_screen_gesture" msgid="6549199069124022556">"Ordføring"</string>
     <string name="settings_screen_correction" msgid="5457740749558200546">"Tekstkorrigering"</string>
     <string name="settings_screen_advanced" msgid="2905347720063899478">"Avansert"</string>
     <string name="settings_screen_theme" msgid="6744206826660778092">"Tema"</string>
     <string name="enable_split_keyboard" msgid="7299522384075400050">"Aktivér delt tastatur"</string>
-    <string name="cloud_sync_title" msgid="2648120016215337960">"Synkroniser Google-tastatur"</string>
-    <string name="cloud_sync_summary" msgid="457868413134165923">"Synkronisering er slått på"</string>
-    <string name="cloud_sync_summary_disabled" msgid="3437796499578155725">"Synkroniser den personlige ordboken din på alle enheter"</string>
-    <string name="sync_now_title" msgid="8083126086065968727">"Synkroniser nå"</string>
-    <string name="clear_sync_data_title" msgid="2871211805506563252">"Slett nettskydata"</string>
-    <string name="clear_sync_data_summary" msgid="2737229599235212381">"Sletter de synkroniserte dataene dine fra Google"</string>
-    <string name="clear_sync_data_confirmation" msgid="6815059501949766995">"De synkroniserte dataene blir slettet fra skyen. Er du sikker?"</string>
-    <string name="clear_sync_data_ok" msgid="1809712111627111859">"Slett"</string>
-    <string name="cloud_sync_cancel" msgid="3437544314029636750">"Avbryt"</string>
-    <string name="cloud_sync_opt_in_text" msgid="5443081647469720267">"Den personlige ordlisten din blir synkronisert og sikkerhetskopiert til Google-tjenere. For å bidra til å forbedre produktene våre, kan det hende vi samler inn informasjon om ordfrekvens. Innsamling og bruk av all informasjon skjer i henhold til "<a href="https://www.google.com/policies/privacy">"Googles personvernregler"</a>"."</string>
-    <string name="add_account_to_enable_sync" msgid="1657487000451860348">"Legg en Google-konto til enheten for å aktivere denne funksjonen"</string>
-    <string name="cloud_sync_summary_disabled_work_profile" msgid="4209488085168720952">"Synkronisering er ikke tilgjengelig for enheter med Google Apps for Business-kontoer"</string>
     <string name="include_other_imes_in_language_switch_list" msgid="2523063290372613355">"Bytt inndatametode"</string>
     <string name="include_other_imes_in_language_switch_list_summary" msgid="478140358131075690">"Tasten for språkbytte dekker også andre inndatametoder"</string>
     <string name="show_language_switch_key" msgid="8756330695904259459">"Nøkkel for språkskifte"</string>
@@ -58,14 +45,11 @@
     <string name="use_contacts_dict" msgid="1625971825786907643">"Foreslå kontaktnavn"</string>
     <string name="use_contacts_dict_summary" msgid="3820744038619192013">"Bruk navn fra Kontakter til forslag og korrigeringer"</string>
     <string name="use_personalized_dicts" msgid="7400413665774169711">"Spesialtilpassede forslag"</string>
-    <string name="enable_metrics_logging" msgid="5113593293708535701">"Forbedre <xliff:g id="APPLICATION_NAME">%s</xliff:g>"</string>
     <string name="use_double_space_period" msgid="7172135098923900609">"Punktum ved doble mellomrom"</string>
     <string name="use_double_space_period_summary" msgid="7812112507596640969">"Dobbeltrykk på mellomromstasten for punktum etterfulgt av mellomrom"</string>
     <string name="auto_cap" msgid="525628419128036324">"Stor forbokstav"</string>
     <string name="auto_cap_summary" msgid="1688974089712873396">"Bruk stor forbokstav i det første ordet i hver setning"</string>
     <string name="edit_personal_dictionary" msgid="7587143150525708396">"Personlig ordliste"</string>
-    <string name="configure_dictionaries_title" msgid="7811017701961083395">"Tilleggsordbøker"</string>
-    <string name="main_dictionary" msgid="3935990491324466154">"Hovedordliste"</string>
     <string name="prefs_show_suggestions" msgid="1283142612397683159">"Vis rettingsforslag"</string>
     <string name="prefs_show_suggestions_summary" msgid="9066941288258400606">"Vis ordforslag under skriving"</string>
     <string name="prefs_block_potentially_offensive_title" msgid="4773164613955867072">"Blokkér støtende ord"</string>
@@ -93,15 +77,7 @@
     <string name="select_language" msgid="3379792010205373078">"Språk"</string>
     <string name="hint_add_to_dictionary" msgid="7401455990016135640">"Trykk på nytt for å lagre"</string>
     <string name="hint_add_to_dictionary_without_word" msgid="899422279733408687">"Trykk her for å lagre"</string>
-    <string name="has_dictionary" msgid="1325233223608273869">"Ordbok tilgjengelig"</string>
     <string name="keyboard_layout" msgid="1709024226955326813">"Tastaturtema"</string>
-    <string name="switch_accounts" msgid="1213242182459397913">"Bytt konto"</string>
-    <string name="no_accounts_selected" msgid="5770301395973322552">"Ingen kontoer er valgt"</string>
-    <string name="account_selected" msgid="2929764293361296224">"Du bruker for øyeblikket <xliff:g id="EMAIL_ADDRESS">%1$s</xliff:g>"</string>
-    <string name="account_select_ok" msgid="2319402914890345072">"OK"</string>
-    <string name="account_select_cancel" msgid="8877103220502603643">"Avbryt"</string>
-    <string name="account_select_sign_out" msgid="9208156165797411519">"Logg av"</string>
-    <string name="account_select_title" msgid="5355659391942386459">"Velg kontoen du vil bruke"</string>
     <string name="subtype_en_GB" msgid="7923165641611861624">"Engelsk (Storbritannia)"</string>
     <string name="subtype_en_US" msgid="5477258985573018813">"Engelsk (USA)"</string>
     <string name="subtype_es_US" msgid="3224986579031001684">"spansk (USA)"</string>
@@ -159,36 +135,9 @@
     <string name="show_setup_wizard_icon" msgid="2985876024078390815">"Vis app-ikonet"</string>
     <string name="show_setup_wizard_icon_summary" msgid="714961006007836349">"Vis app-ikonet i appoversikten"</string>
     <string name="app_name" msgid="1388609705083271907">"Ordlisteleverandør"</string>
-    <string name="dictionary_provider_name" msgid="6344594004933902577">"Ordlisteleverandør"</string>
-    <string name="dictionary_service_name" msgid="5820737302858072775">"Ordlistetjeneste"</string>
-    <string name="download_description" msgid="7667377256582305064">"Oppdateringsinformasjon for ordliste"</string>
-    <string name="dictionary_settings_title" msgid="2110439717145834445">"Tilleggsordlister"</string>
-    <string name="dictionary_install_over_metered_network_prompt" msgid="4714309383986503474">"Ordliste tilgjengelig"</string>
-    <string name="dictionary_settings_summary" msgid="4592894717259325402">"Innstillinger for ordlister"</string>
-    <string name="user_dictionaries" msgid="4261154182736972314">"Brukerordlister"</string>
-    <string name="default_user_dict_pref_name" msgid="6983281585422145165">"Brukerordbok"</string>
-    <string name="dictionary_available" msgid="1808541860747006757">"Ordliste tilgjengelig"</string>
-    <string name="dictionary_downloading" msgid="196314208594985478">"Laster ned nå"</string>
-    <string name="dictionary_installed" msgid="7840532191933912708">"Installert"</string>
-    <string name="dictionary_disabled" msgid="3991458948275777795">"Installert, deaktivert"</string>
-    <string name="cannot_connect_to_dict_service" msgid="2343267566673179104">"Kan ikke koble til ordlistetjenesten"</string>
-    <string name="no_dictionaries_available" msgid="4187305901152592110">"Fant ingen ordlister"</string>
-    <string name="check_for_updates_now" msgid="5375846376242975290">"Last inn på nytt"</string>
-    <string name="last_update" msgid="2377094521844654156">"Sist oppdatert"</string>
     <string name="message_updating" msgid="7158989361989504143">"Ser etter oppdateringer ..."</string>
-    <string name="message_loading" msgid="9151934303930222809">"Laster inn …"</string>
-    <string name="main_dict_description" msgid="695289288722079926">"Hovedordliste"</string>
     <string name="cancel" msgid="5611033781118852820">"Avbryt"</string>
     <string name="go_to_settings" msgid="3019191145506686424">"Innstillinger"</string>
-    <string name="install_dict" msgid="8963966683066463555">"Installer"</string>
-    <string name="cancel_download_dict" msgid="8877923127773611502">"Avbryt"</string>
-    <string name="delete_dict" msgid="293286833341025636">"Slett"</string>
-    <string name="should_download_over_metered_prompt" msgid="2055970799464394373">"Det valgte språket på mobilenheten din har en tilgjengelig ordliste.&lt;br/&gt; Vi anbefaler at du &lt;b&gt;laster ned&lt;/b&gt; ordlisten for <xliff:g id="LANGUAGE_NAME">%1$s</xliff:g>. Da går skrivingen lettere og smidigere.&lt;br/&gt; &lt;br/&gt; Nedlastingen kan ta noen få minutter via 3G. Belastninger kan påløpe hvis du ikke har abonnement med &lt;b&gt;ubegrenset databruk&lt;/b&gt;.&lt;br/&gt; Hvis du ikke er sikker på hvilken abonnementstype du har, anbefaler vi at du finner en Wi-Fi-tilkobling for å starte nedlastingen automatisk.&lt;br/&gt; &lt;br/&gt; Tips: Du kan laste ned og fjerne ordlister ved å gå til&lt;b&gt;Språk og inndata&lt;/b&gt; i menyen for &lt;b&gt;Innstillinger&lt;/b&gt; på mobilenheten."</string>
-    <string name="download_over_metered" msgid="4261625913263960556">"Last ned nå (<xliff:g id="SIZE_IN_MEGABYTES">%1$.1f</xliff:g> MB)"</string>
-    <string name="do_not_download_over_metered" msgid="3581560726170361477">"Last ned via Wi-Fi"</string>
-    <string name="dict_available_notification_title" msgid="4601321236641174590">"En ordliste er tilgjengelig for <xliff:g id="LANGUAGE_NAME">%1$s</xliff:g>"</string>
-    <string name="dict_available_notification_description" msgid="5360056805680595057">"Trykk for å se gjennom og laste ned"</string>
-    <string name="toast_downloading_suggestions" msgid="8611681981781082223">"Laster ned: forslag til <xliff:g id="LANGUAGE_NAME">%1$s</xliff:g> er snart klare"</string>
     <string name="version_text" msgid="3213200439763585436">"Versjon <xliff:g id="VERSION_NUMBER">%1$s</xliff:g>"</string>
     <string name="user_dict_settings_add_menu_title" msgid="2094235623352820667">"Legg til"</string>
     <string name="user_dict_settings_add_dialog_title" msgid="2721075588858235712">"Legg til i ordlisten"</string>

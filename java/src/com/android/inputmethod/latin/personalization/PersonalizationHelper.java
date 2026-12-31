@@ -28,7 +28,6 @@ import java.util.Locale;
 import java.util.concurrent.ConcurrentHashMap;
 
 import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
 
 /**
  * Helps handle and manage personalized dictionaries such as {@link UserHistoryDictionary}.
@@ -42,11 +41,8 @@ public class PersonalizationHelper {
 
     @Nonnull
     public static UserHistoryDictionary getUserHistoryDictionary(
-            final Context context, final Locale locale, @Nullable final String accountName) {
-        String lookupStr = locale.toString();
-        if (accountName != null) {
-            lookupStr += "." + accountName;
-        }
+            final Context context, final Locale locale) {
+        final String lookupStr = locale.toString();
         synchronized (sLangUserHistoryDictCache) {
             if (sLangUserHistoryDictCache.containsKey(lookupStr)) {
                 final SoftReference<UserHistoryDictionary> ref =
@@ -60,8 +56,7 @@ public class PersonalizationHelper {
                     return dict;
                 }
             }
-            final UserHistoryDictionary dict = new UserHistoryDictionary(
-                    context, locale, accountName);
+            final UserHistoryDictionary dict = new UserHistoryDictionary(context, locale);
             sLangUserHistoryDictCache.put(lookupStr, new SoftReference<>(dict));
             return dict;
         }

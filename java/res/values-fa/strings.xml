@@ -27,25 +27,12 @@
     <string name="sound_on_keypress" msgid="961585885443836044">"صدا با فشار کلید"</string>
     <string name="popup_on_keypress" msgid="8957173605079893697">"بازشدن با فشار کلید"</string>
     <string name="settings_screen_preferences" msgid="2651344303433215540">"تنظیمات برگزیده"</string>
-    <string name="settings_screen_accounts" msgid="6532292577269658674">"حساب‌ها و حریم خصوصی"</string>
     <string name="settings_screen_appearance" msgid="5433429477750100471">"شکل ظاهری و چیدمان"</string>
     <string name="settings_screen_gesture" msgid="6549199069124022556">"ورودی اشاره‌ای"</string>
     <string name="settings_screen_correction" msgid="5457740749558200546">"اصلاح نوشتار"</string>
     <string name="settings_screen_advanced" msgid="2905347720063899478">"پیشرفته"</string>
     <string name="settings_screen_theme" msgid="6744206826660778092">"طرح‌زمینه"</string>
     <string name="enable_split_keyboard" msgid="7299522384075400050">"فعال کردن دونیم‌کردن صفحه‌کلید"</string>
-    <string name="cloud_sync_title" msgid="2648120016215337960">"‏همگام‌سازی صفحه‌کلید Google"</string>
-    <string name="cloud_sync_summary" msgid="457868413134165923">"همگام‌سازی روشن است"</string>
-    <string name="cloud_sync_summary_disabled" msgid="3437796499578155725">"همگام‌سازی واژه‌نامه شخصی‌تان در همه دستگاه‌ها"</string>
-    <string name="sync_now_title" msgid="8083126086065968727">"اکنون همگام‌سازی شود"</string>
-    <string name="clear_sync_data_title" msgid="2871211805506563252">"‏حذف داده‌های cloud"</string>
-    <string name="clear_sync_data_summary" msgid="2737229599235212381">"‏اطلاعات همگام‌سازی شده شما را از Google حذف می‌کند"</string>
-    <string name="clear_sync_data_confirmation" msgid="6815059501949766995">"‏داده‌های همگام‌سازی شده شما از cloud حذف می‌شوند. مطمئنید؟"</string>
-    <string name="clear_sync_data_ok" msgid="1809712111627111859">"حذف"</string>
-    <string name="cloud_sync_cancel" msgid="3437544314029636750">"لغو"</string>
-    <string name="cloud_sync_opt_in_text" msgid="5443081647469720267">"‏واژه‌نامه شخصی شما با سرورهای Google همگام‌سازی و در آنها پشتیبان‌گیری می‌شود. ممکن است برای کمک به بهبود محصولات ما، اطلاعات آماری از فراوانی کلمه جمع‌آوری شود. جمع‌آوری و استفاده از همه اطلاعات مطابق با "<a href="https://www.google.com/policies/privacy">"خط‌مشی رازداری Google"</a>" خواهد بود."</string>
-    <string name="add_account_to_enable_sync" msgid="1657487000451860348">"‏برای فعال کردن این ویژگی، یک حساب Google به این دستگاه اضافه کنید"</string>
-    <string name="cloud_sync_summary_disabled_work_profile" msgid="4209488085168720952">"‏همگام‌سازی برای دستگاه‌های دارای حساب Google Apps for Business در دسترس نیست"</string>
     <string name="include_other_imes_in_language_switch_list" msgid="2523063290372613355">"تغییر به دیگر روش‌های ورودی"</string>
     <string name="include_other_imes_in_language_switch_list_summary" msgid="478140358131075690">"کلید تغییر زبان، سایر ورودی‌های زبان را نیز پوشش می‌دهد"</string>
     <string name="show_language_switch_key" msgid="8756330695904259459">"کلید تغییر زبان"</string>
@@ -58,14 +45,11 @@
     <string name="use_contacts_dict" msgid="1625971825786907643">"پیشنهاد نام‌های مخاطب"</string>
     <string name="use_contacts_dict_summary" msgid="3820744038619192013">"برای پیشنهاد و تصحیح از نام مخاطبین استفاده شود"</string>
     <string name="use_personalized_dicts" msgid="7400413665774169711">"پیشنهادات شخصی شده"</string>
-    <string name="enable_metrics_logging" msgid="5113593293708535701">"بهبود <xliff:g id="APPLICATION_NAME">%s</xliff:g>"</string>
     <string name="use_double_space_period" msgid="7172135098923900609">"نقطه با دو فاصله"</string>
     <string name="use_double_space_period_summary" msgid="7812112507596640969">"با دو بار ضربه روی دکمه فاصله، نقطه بعلاوه فاصله‌ای بعد آن درج می‌شود"</string>
     <string name="auto_cap" msgid="525628419128036324">"بزرگ‌کردن خودکار حروف"</string>
     <string name="auto_cap_summary" msgid="1688974089712873396">"بزرگ‌نویسی کلمه اول هر جمله"</string>
     <string name="edit_personal_dictionary" msgid="7587143150525708396">"واژه‌نامه شخصی"</string>
-    <string name="configure_dictionaries_title" msgid="7811017701961083395">"واژه‌نامه‌های برافزا"</string>
-    <string name="main_dictionary" msgid="3935990491324466154">"واژه‌نامه اصلی"</string>
     <string name="prefs_show_suggestions" msgid="1283142612397683159">"نمایش پیشنهادات تصحیح"</string>
     <string name="prefs_show_suggestions_summary" msgid="9066941288258400606">"نمایش واژه‌های پیشنهادی در حین تایپ"</string>
     <string name="prefs_block_potentially_offensive_title" msgid="4773164613955867072">"عدم نمایش کلمات توهین‌آمیز"</string>
@@ -93,15 +77,7 @@
     <string name="select_language" msgid="3379792010205373078">"زبان‌ها"</string>
     <string name="hint_add_to_dictionary" msgid="7401455990016135640">"برای ذخیره شدن، دوباره ضربه بزنید"</string>
     <string name="hint_add_to_dictionary_without_word" msgid="899422279733408687">"برای ذخیره شدن، اینجا را ضربه بزنید"</string>
-    <string name="has_dictionary" msgid="1325233223608273869">"واژه‌نامه در دسترس است"</string>
     <string name="keyboard_layout" msgid="1709024226955326813">"طرح زمینه صفحه‌کلید"</string>
-    <string name="switch_accounts" msgid="1213242182459397913">"رفتن به حساب دیگر"</string>
-    <string name="no_accounts_selected" msgid="5770301395973322552">"هیچ حسابی انتخاب نشده است"</string>
-    <string name="account_selected" msgid="2929764293361296224">"در حال حاضر در حال استفاده از <xliff:g id="EMAIL_ADDRESS">%1$s</xliff:g>"</string>
-    <string name="account_select_ok" msgid="2319402914890345072">"تأیید"</string>
-    <string name="account_select_cancel" msgid="8877103220502603643">"لغو"</string>
-    <string name="account_select_sign_out" msgid="9208156165797411519">"خروج از سیستم"</string>
-    <string name="account_select_title" msgid="5355659391942386459">"انتخاب یک حساب برای استفاده"</string>
     <string name="subtype_en_GB" msgid="7923165641611861624">"انگلیسی (بریتانیا)"</string>
     <string name="subtype_en_US" msgid="5477258985573018813">"انگلیسی (امریکا)"</string>
     <string name="subtype_es_US" msgid="3224986579031001684">"اسپانیایی (امریکا)"</string>
@@ -159,36 +135,9 @@
     <string name="show_setup_wizard_icon" msgid="2985876024078390815">"نمایش نماد برنامه"</string>
     <string name="show_setup_wizard_icon_summary" msgid="714961006007836349">"نمایش نماد برنامه در راه‌انداز"</string>
     <string name="app_name" msgid="1388609705083271907">"ارائه‌دهنده واژه‌نامه"</string>
-    <string name="dictionary_provider_name" msgid="6344594004933902577">"ارائه‌دهنده واژه‌نامه"</string>
-    <string name="dictionary_service_name" msgid="5820737302858072775">"خدمات واژه‌نامه"</string>
-    <string name="download_description" msgid="7667377256582305064">"اطلاعات به‌روزرسانی واژه‌نامه"</string>
-    <string name="dictionary_settings_title" msgid="2110439717145834445">"واژه‌نامه‌های برافزا"</string>
-    <string name="dictionary_install_over_metered_network_prompt" msgid="4714309383986503474">"واژه‌نامه موجود است"</string>
-    <string name="dictionary_settings_summary" msgid="4592894717259325402">"تنظیمات برای فرهنگ‌ لغت‌ها"</string>
-    <string name="user_dictionaries" msgid="4261154182736972314">"فرهنگ‌های لغت کاربر"</string>
-    <string name="default_user_dict_pref_name" msgid="6983281585422145165">"واژه‌نامه کاربر"</string>
-    <string name="dictionary_available" msgid="1808541860747006757">"واژه‌نامه موجود است"</string>
-    <string name="dictionary_downloading" msgid="196314208594985478">"موارد در حال بارگیری فعلی"</string>
-    <string name="dictionary_installed" msgid="7840532191933912708">"نصب شده"</string>
-    <string name="dictionary_disabled" msgid="3991458948275777795">"نصب‌شده، غیرفعال شد"</string>
-    <string name="cannot_connect_to_dict_service" msgid="2343267566673179104">"مشکل اتصال به سرویس واژه‌نامه"</string>
-    <string name="no_dictionaries_available" msgid="4187305901152592110">"هیچ فرهنگ لغتی موجود نیست"</string>
-    <string name="check_for_updates_now" msgid="5375846376242975290">"بازخوانی"</string>
-    <string name="last_update" msgid="2377094521844654156">"آخرین به‌روزرسانی"</string>
     <string name="message_updating" msgid="7158989361989504143">"در حال بررسی به‌روزرسانی‌ها"</string>
-    <string name="message_loading" msgid="9151934303930222809">"در حال بارگیری…"</string>
-    <string name="main_dict_description" msgid="695289288722079926">"واژه‌نامه اصلی"</string>
     <string name="cancel" msgid="5611033781118852820">"لغو"</string>
     <string name="go_to_settings" msgid="3019191145506686424">"تنظیمات"</string>
-    <string name="install_dict" msgid="8963966683066463555">"نصب"</string>
-    <string name="cancel_download_dict" msgid="8877923127773611502">"لغو"</string>
-    <string name="delete_dict" msgid="293286833341025636">"حذف"</string>
-    <string name="should_download_over_metered_prompt" msgid="2055970799464394373">"‏زبان انتخاب‌شده واژه‌نامه در دسترسی در دستگاه همراهتان دارد.&lt;br/&gt; برای بهبود تجربه تایپ کردن توصیه می‌کنیم واژه‌نامه <xliff:g id="LANGUAGE_NAME">%1$s</xliff:g> را &lt;b&gt;بارگیری کنید&lt;/b&gt; .&lt;br/&gt; &lt;br/&gt; بارگیری از طریق ‎3G حدود یک تا دو دقیقه طول می‌کشد. اگر &lt;b&gt;طرح داده نامحدود&lt;/b&gt;نداشته باشید، ممکن است هزینه‌هایی اعمال شود.&lt;br/&gt; اگر نمی‌دانید چه طرح داده‌ای دارید، توصیه می‌کنیم برای شروع بارگیری خودکار، اتصال Wi-Fi  پیدا کنید.&lt;br/&gt; &lt;br/&gt; نکته: می‌توانید با رفتن به &lt;b&gt;زبان‌ها و ورودی&lt;/b&gt; در منوی &lt;b&gt;تنظیمات&lt;/b&gt; دستگاه همراهتان، واژه‌نامه را بارگیری و حذف کنید."</string>
-    <string name="download_over_metered" msgid="4261625913263960556">"هم‌اکنون بارگیری شود (<xliff:g id="SIZE_IN_MEGABYTES">%1$.1f</xliff:g> مگابایت)"</string>
-    <string name="do_not_download_over_metered" msgid="3581560726170361477">"‏بارگیری ازطریق Wi-Fi"</string>
-    <string name="dict_available_notification_title" msgid="4601321236641174590">"یک واژه‌نامه برای <xliff:g id="LANGUAGE_NAME">%1$s</xliff:g> در دسترس است"</string>
-    <string name="dict_available_notification_description" msgid="5360056805680595057">"برای مرور و بارگیری فشار دهید"</string>
-    <string name="toast_downloading_suggestions" msgid="8611681981781082223">"بارگیری پیشنهادات برای <xliff:g id="LANGUAGE_NAME">%1$s</xliff:g> به زودی شروع می‌شود."</string>
     <string name="version_text" msgid="3213200439763585436">"نسخه <xliff:g id="VERSION_NUMBER">%1$s</xliff:g>"</string>
     <string name="user_dict_settings_add_menu_title" msgid="2094235623352820667">"افرودن"</string>
     <string name="user_dict_settings_add_dialog_title" msgid="2721075588858235712">"افزودن به واژه‌نامه"</string>

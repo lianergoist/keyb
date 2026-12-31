@@ -27,14 +27,10 @@ import com.android.inputmethod.annotations.ExternallyReferenced;
 import com.android.inputmethod.latin.ContactsManager.ContactsChangedListener;
 import com.android.inputmethod.latin.common.StringUtils;
 import com.android.inputmethod.latin.permissions.PermissionsUtil;
-import com.android.inputmethod.latin.personalization.AccountUtils;
 
 import java.io.File;
 import java.util.ArrayList;
-import java.util.List;
 import java.util.Locale;
-
-import javax.annotation.Nullable;
 
 public class ContactsBinaryDictionary extends ExpandableBinaryDictionary
         implements ContactsChangedListener {
@@ -63,7 +59,7 @@ public class ContactsBinaryDictionary extends ExpandableBinaryDictionary
     // Note: This method is called by {@link DictionaryFacilitator} using Java reflection.
     @ExternallyReferenced
     public static ContactsBinaryDictionary getDictionary(final Context context, final Locale locale,
-            final File dictFile, final String dictNamePrefix, @Nullable final String account) {
+            final File dictFile, final String dictNamePrefix) {
         return new ContactsBinaryDictionary(context, locale, dictFile, dictNamePrefix + NAME);
     }
 
@@ -80,30 +76,9 @@ public class ContactsBinaryDictionary extends ExpandableBinaryDictionary
      */
     @Override
     public void loadInitialContentsLocked() {
-        loadDeviceAccountsEmailAddressesLocked();
         loadDictionaryForUriLocked(ContactsContract.Profile.CONTENT_URI);
         // TODO: Switch this URL to the newer ContactsContract too
         loadDictionaryForUriLocked(Contacts.CONTENT_URI);
-    }
-
-    /**
-     * Loads device accounts to the dictionary.
-     */
-    private void loadDeviceAccountsEmailAddressesLocked() {
-        final List<String> accountVocabulary =
-                AccountUtils.getDeviceAccountsEmailAddresses(mContext);
-        if (accountVocabulary == null || accountVocabulary.isEmpty()) {
-            return;
-        }
-        for (String word : accountVocabulary) {
-            if (DEBUG) {
-                Log.d(TAG, "loadAccountVocabulary: " + word);
-            }
-            runGCIfRequiredLocked(true /* mindsBlockByGC */);
-            addUnigramLocked(word, ContactsDictionaryConstants.FREQUENCY_FOR_CONTACTS,
-                    false /* isNotAWord */, false /* isPossiblyOffensive */,
-                    BinaryDictionary.NOT_A_VALID_TIMESTAMP);
-        }
     }
 
     /**

@@ -27,25 +27,12 @@
     <string name="sound_on_keypress" msgid="961585885443836044">"விசையழுத்தத்தின்போது ஒலியெழுப்பு"</string>
     <string name="popup_on_keypress" msgid="8957173605079893697">"விழை அழுத்தத்தின்போது பாப்அப் செய்"</string>
     <string name="settings_screen_preferences" msgid="2651344303433215540">"விருப்பங்கள்"</string>
-    <string name="settings_screen_accounts" msgid="6532292577269658674">"கணக்குகள் &amp; தனியுரிமை"</string>
     <string name="settings_screen_appearance" msgid="5433429477750100471">"தோற்றம் &amp; தளவமைப்புகள்"</string>
     <string name="settings_screen_gesture" msgid="6549199069124022556">"ஸ்வைப் தட்டச்சு"</string>
     <string name="settings_screen_correction" msgid="5457740749558200546">"உரை திருத்தம்"</string>
     <string name="settings_screen_advanced" msgid="2905347720063899478">"மேம்பட்டவை"</string>
     <string name="settings_screen_theme" msgid="6744206826660778092">"தீம்"</string>
     <string name="enable_split_keyboard" msgid="7299522384075400050">"பிரிக்கப்பட்ட விசைப்பலகையை இயக்கு"</string>
-    <string name="cloud_sync_title" msgid="2648120016215337960">"Google விசைப்பலகை ஒத்திசைவு"</string>
-    <string name="cloud_sync_summary" msgid="457868413134165923">"ஒத்திசைவு இயக்கப்பட்டது"</string>
-    <string name="cloud_sync_summary_disabled" msgid="3437796499578155725">"எல்லா சாதனங்களிலும் தனிப்பட்ட அகராதியை ஒத்திசைக்கவும்"</string>
-    <string name="sync_now_title" msgid="8083126086065968727">"இப்போது ஒத்திசைத்தல்"</string>
-    <string name="clear_sync_data_title" msgid="2871211805506563252">"கிளவுடு தரவை நீக்கவும்"</string>
-    <string name="clear_sync_data_summary" msgid="2737229599235212381">"Google இலிருந்து ஒத்திசைத்த தரவை நீக்கும்"</string>
-    <string name="clear_sync_data_confirmation" msgid="6815059501949766995">"ஒத்திசைத்தத் தரவு மேகக்கணியிலிருந்து நீக்கப்படும். நிச்சயமாக நீக்கவா?"</string>
-    <string name="clear_sync_data_ok" msgid="1809712111627111859">"நீக்கு"</string>
-    <string name="cloud_sync_cancel" msgid="3437544314029636750">"ரத்துசெய்"</string>
-    <string name="cloud_sync_opt_in_text" msgid="5443081647469720267">"உங்கள் தனிப்பட்ட அகராதி ஒத்திசைக்கப்பட்டு, Google சேவையகங்களில் காப்புப் பிரதி எடுக்கப்படும். எங்கள் தயாரிப்புகளை மேம்படுத்த உதவ, சொல் உபயோகத்தின் புள்ளிவிவரத் தகவல் சேகரிக்கப்படலாம். எல்லா தகவல்களின் சேகரிப்பும், உபயோகமும் "<a href="https://www.google.com/policies/privacy">"Google இன் தனியுரிமைக் கொள்கைக்கு"</a>" இணங்கியபடியே இருக்கும்."</string>
-    <string name="add_account_to_enable_sync" msgid="1657487000451860348">"இந்த அம்சத்தை இயக்க, சாதனத்தில் Google கணக்கைச் சேர்க்கவும்"</string>
-    <string name="cloud_sync_summary_disabled_work_profile" msgid="4209488085168720952">"வணிகத்திற்கான Google Apps கணக்குகள் இயங்கும் சாதனங்களில் ஒத்திசைக்க முடியாது."</string>
     <string name="include_other_imes_in_language_switch_list" msgid="2523063290372613355">"பிற உள்ளீட்டு முறைகளுக்கு மாறு"</string>
     <string name="include_other_imes_in_language_switch_list_summary" msgid="478140358131075690">"மொழி மாற்றல் விசை பிற உள்ளீட்டு முறைகளையும் கட்டுப்படுத்துகிறது"</string>
     <string name="show_language_switch_key" msgid="8756330695904259459">"மொழி மாற்ற விசை"</string>
@@ -58,14 +45,11 @@
     <string name="use_contacts_dict" msgid="1625971825786907643">"தொடர்பு பெயர்களைப் பரிந்துரை"</string>
     <string name="use_contacts_dict_summary" msgid="3820744038619192013">"பரிந்துரைகள், திருத்தங்கள் ஆகியவற்றிற்கு தொடர்புகளிலிருந்து பெயர்களை பயன்படுத்து"</string>
     <string name="use_personalized_dicts" msgid="7400413665774169711">"தனிப்பட்ட பரிந்துரைகள்"</string>
-    <string name="enable_metrics_logging" msgid="5113593293708535701">"<xliff:g id="APPLICATION_NAME">%s</xliff:g> ஐ மேம்படுத்து"</string>
     <string name="use_double_space_period" msgid="7172135098923900609">"புள்ளியைத் தொடர்ந்து இடைவெளியை உள்ளிடு"</string>
     <string name="use_double_space_period_summary" msgid="7812112507596640969">"ஸ்பேஸ் பட்டியை இருமுறை தட்டுவது, புள்ளியை தொடர்ந்து இடைவெளியை உள்ளிடும்"</string>
     <string name="auto_cap" msgid="525628419128036324">"தன்னியக்க பேரெழுத்தாக்கல்"</string>
     <string name="auto_cap_summary" msgid="1688974089712873396">"வரியின் முதல் எழுத்தை பேரெழுத்தாக்கும்"</string>
     <string name="edit_personal_dictionary" msgid="7587143150525708396">"தனிப்பட்ட அகராதி"</string>
-    <string name="configure_dictionaries_title" msgid="7811017701961083395">"துணை அகராதிகள்"</string>
-    <string name="main_dictionary" msgid="3935990491324466154">"முதன்மை அகராதி"</string>
     <string name="prefs_show_suggestions" msgid="1283142612397683159">"திருத்துதல் விருப்பங்களைக் காட்டு"</string>
     <string name="prefs_show_suggestions_summary" msgid="9066941288258400606">"உள்ளிடும்போது பரிந்துரைக்கப்பட்ட வார்த்தைகளைக் காட்டும்"</string>
     <string name="prefs_block_potentially_offensive_title" msgid="4773164613955867072">"புண்படுத்தும் சொற்களைத் தடு"</string>
@@ -93,15 +77,7 @@
     <string name="select_language" msgid="3379792010205373078">"மொழிகள்"</string>
     <string name="hint_add_to_dictionary" msgid="7401455990016135640">"சேமிக்க, மீண்டும் தட்டவும்"</string>
     <string name="hint_add_to_dictionary_without_word" msgid="899422279733408687">"சேமிக்க, இங்கே தட்டவும்"</string>
-    <string name="has_dictionary" msgid="1325233223608273869">"அகராதி உள்ளது"</string>
     <string name="keyboard_layout" msgid="1709024226955326813">"விசைப்பலகை தீம்"</string>
-    <string name="switch_accounts" msgid="1213242182459397913">"கணக்குகளை மாற்று"</string>
-    <string name="no_accounts_selected" msgid="5770301395973322552">"கணக்குகள் எதையும் தேர்வுசெய்யவில்லை"</string>
-    <string name="account_selected" msgid="2929764293361296224">"இப்போது <xliff:g id="EMAIL_ADDRESS">%1$s</xliff:g>ஐப் பயன்படுத்துகிறீர்கள்"</string>
-    <string name="account_select_ok" msgid="2319402914890345072">"சரி"</string>
-    <string name="account_select_cancel" msgid="8877103220502603643">"ரத்துசெய்"</string>
-    <string name="account_select_sign_out" msgid="9208156165797411519">"வெளியேறு"</string>
-    <string name="account_select_title" msgid="5355659391942386459">"பயன்படுத்த, கணக்கைத் தேர்ந்தெடு"</string>
     <string name="subtype_en_GB" msgid="7923165641611861624">"ஆங்கிலம் (யூகே)"</string>
     <string name="subtype_en_US" msgid="5477258985573018813">"ஆங்கிலம் (யூஎஸ்)"</string>
     <string name="subtype_es_US" msgid="3224986579031001684">"ஸ்பானிஷ் (யூஎஸ்)"</string>
@@ -159,36 +135,9 @@
     <string name="show_setup_wizard_icon" msgid="2985876024078390815">"ஆப்ஸ் ஐகானைக் காட்டு"</string>
     <string name="show_setup_wizard_icon_summary" msgid="714961006007836349">"துவக்கியில் ஆப்ஸ் ஐகானைக் காட்டும்"</string>
     <string name="app_name" msgid="1388609705083271907">"அகராதி வழங்கி"</string>
-    <string name="dictionary_provider_name" msgid="6344594004933902577">"அகராதி வழங்கி"</string>
-    <string name="dictionary_service_name" msgid="5820737302858072775">"அகராதி சேவை"</string>
-    <string name="download_description" msgid="7667377256582305064">"அகராதியின் புதுப்பிப்பு தகவல்"</string>
-    <string name="dictionary_settings_title" msgid="2110439717145834445">"துணை அகராதிகள்"</string>
-    <string name="dictionary_install_over_metered_network_prompt" msgid="4714309383986503474">"அகராதி கிடைக்கிறது"</string>
-    <string name="dictionary_settings_summary" msgid="4592894717259325402">"அகராதிகளுக்கான அமைப்பு"</string>
-    <string name="user_dictionaries" msgid="4261154182736972314">"பயனர் அகராதிகள்"</string>
-    <string name="default_user_dict_pref_name" msgid="6983281585422145165">"பயனர் அகராதி"</string>
-    <string name="dictionary_available" msgid="1808541860747006757">"அகராதி கிடைக்கிறது"</string>
-    <string name="dictionary_downloading" msgid="196314208594985478">"தற்போது பதிவிறக்குகிறது"</string>
-    <string name="dictionary_installed" msgid="7840532191933912708">"நிறுவப்பட்டது"</string>
-    <string name="dictionary_disabled" msgid="3991458948275777795">"நிறுவப்பட்டது, முடக்கப்பட்டது"</string>
-    <string name="cannot_connect_to_dict_service" msgid="2343267566673179104">"அகராதி சேவையில் இணைப்பதில் பிரச்சனை ஏற்பட்டது"</string>
-    <string name="no_dictionaries_available" msgid="4187305901152592110">"அகராதிகள் எதுவும் இல்லை"</string>
-    <string name="check_for_updates_now" msgid="5375846376242975290">"புதுப்பி"</string>
-    <string name="last_update" msgid="2377094521844654156">"இறுதியாகப் புதுப்பித்தது"</string>
     <string name="message_updating" msgid="7158989361989504143">"புதுப்பிப்புகளுக்காக சரிபார்கிறது"</string>
-    <string name="message_loading" msgid="9151934303930222809">"ஏற்றுகிறது..."</string>
-    <string name="main_dict_description" msgid="695289288722079926">"முதன்மை அகராதி"</string>
     <string name="cancel" msgid="5611033781118852820">"ரத்துசெய்"</string>
     <string name="go_to_settings" msgid="3019191145506686424">"அமைப்பு"</string>
-    <string name="install_dict" msgid="8963966683066463555">"நிறுவு"</string>
-    <string name="cancel_download_dict" msgid="8877923127773611502">"ரத்துசெய்"</string>
-    <string name="delete_dict" msgid="293286833341025636">"நீக்கு"</string>
-    <string name="should_download_over_metered_prompt" msgid="2055970799464394373">"உங்கள் மொபைலில் தேர்ந்தெடுத்துள்ள மொழிக்கான அகராதி கிடைக்கிறது.&lt;br/&gt; உள்ளிடும் அனுபவத்தை மேம்படுத்த, <xliff:g id="LANGUAGE_NAME">%1$s</xliff:g> அகராதியை &lt;b&gt;இறக்கும்படி&lt;/b&gt; பரிந்துரைக்கிறோம்.&lt;br/&gt; &lt;br/&gt; 3G இல் இறக்க, ஒன்று அல்லது இரண்டு நிமிடங்கள் ஆகலாம். உங்களிடம் &lt;b&gt;வரம்பற்ற தரவுத் திட்டம்&lt;/b&gt; இல்லையெனில், கட்டணம் விதிக்கப்படலாம்.&lt;br/&gt; எந்தத் தரவு திட்டத்தைப் பயன்படுத்துகிறீர்கள் என்பது உறுதியாகத் தெரியவில்லை எனில், இறக்குவதைத் தானாகத் தொடங்குவதற்கு வைஃபை இணைப்பைக் கண்டறியும்படி பரிந்துரைக்கிறோம்.&lt;br/&gt; &lt;br/&gt; உதவிக்குறிப்பு: மொபைலில் &lt;b&gt;அமைப்புகள்&lt;/b&gt; மெனுவில், &lt;b&gt;மொழி &amp; உள்ளீடு&lt;/b&gt; என்பதற்குச் சென்று அகராதிகளை இறக்கலாம், அகற்றலாம்."</string>
-    <string name="download_over_metered" msgid="4261625913263960556">"இப்போது பதிவிறக்கு (<xliff:g id="SIZE_IN_MEGABYTES">%1$.1f</xliff:g>மெ.பை.)"</string>
-    <string name="do_not_download_over_metered" msgid="3581560726170361477">"வைஃபை வழியாகப் பதிவிறக்கு"</string>
-    <string name="dict_available_notification_title" msgid="4601321236641174590">"<xliff:g id="LANGUAGE_NAME">%1$s</xliff:g> மொழிக்கு அகராதி கிடைக்கிறது"</string>
-    <string name="dict_available_notification_description" msgid="5360056805680595057">"மதிப்பாய்வு செய்து பதிவிறக்க அழுத்தவும்"</string>
-    <string name="toast_downloading_suggestions" msgid="8611681981781082223">"பதிவிறக்குகிறது: <xliff:g id="LANGUAGE_NAME">%1$s</xliff:g> க்கான பரிந்துரைகள் விரைவில் தயாராகிவிடும்."</string>
     <string name="version_text" msgid="3213200439763585436">"<xliff:g id="VERSION_NUMBER">%1$s</xliff:g> பதிப்பு"</string>
     <string name="user_dict_settings_add_menu_title" msgid="2094235623352820667">"சேர்"</string>
     <string name="user_dict_settings_add_dialog_title" msgid="2721075588858235712">"அகராதியில் சேர்"</string>

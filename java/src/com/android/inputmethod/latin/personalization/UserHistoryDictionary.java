@@ -19,13 +19,10 @@ package com.android.inputmethod.latin.personalization;
 import android.content.Context;
 
 import com.android.inputmethod.annotations.ExternallyReferenced;
-import com.android.inputmethod.annotations.UsedForTesting;
 import com.android.inputmethod.latin.BinaryDictionary;
 import com.android.inputmethod.latin.Dictionary;
 import com.android.inputmethod.latin.ExpandableBinaryDictionary;
 import com.android.inputmethod.latin.NgramContext;
-import com.android.inputmethod.latin.define.DecoderSpecificConstants;
-import com.android.inputmethod.latin.define.ProductionFlags;
 import com.android.inputmethod.latin.makedict.DictionaryHeader;
 
 import java.io.File;
@@ -33,7 +30,6 @@ import java.util.Locale;
 import java.util.Map;
 
 import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
 
 /**
  * Locally gathers statistics about the words user types and various other signals like
@@ -44,47 +40,20 @@ public class UserHistoryDictionary extends ExpandableBinaryDictionary {
     static final String NAME = UserHistoryDictionary.class.getSimpleName();
 
     // TODO: Make this constructor private
-    UserHistoryDictionary(final Context context, final Locale locale,
-            @Nullable final String account) {
-        super(context, getUserHistoryDictName(NAME, locale, null /* dictFile */, account), locale, Dictionary.TYPE_USER_HISTORY, null);
+    UserHistoryDictionary(final Context context, final Locale locale) {
+        super(context, getDictName(NAME, locale, null /* dictFile */), locale,
+                Dictionary.TYPE_USER_HISTORY, null /* dictFile */);
         if (mLocale != null && mLocale.toString().length() > 1) {
             reloadDictionaryIfRequired();
         }
-    }
-
-    /**
-     * @returns the name of the {@link UserHistoryDictionary}.
-     */
-    @UsedForTesting
-    static String getUserHistoryDictName(final String name, final Locale locale,
-            @Nullable final File dictFile, @Nullable final String account) {
-        if (!ProductionFlags.ENABLE_PER_ACCOUNT_USER_HISTORY_DICTIONARY) {
-            return getDictName(name, locale, dictFile);
-        }
-        return getUserHistoryDictNamePerAccount(name, locale, dictFile, account);
-    }
-
-    /**
-     * Uses the currently signed in account to determine the dictionary name.
-     */
-    private static String getUserHistoryDictNamePerAccount(final String name, final Locale locale,
-            @Nullable final File dictFile, @Nullable final String account) {
-        if (dictFile != null) {
-            return dictFile.getName();
-        }
-        String dictName = name + "." + locale.toString();
-        if (account != null) {
-            dictName += "." + account;
-        }
-        return dictName;
     }
 
     // Note: This method is called by {@link DictionaryFacilitator} using Java reflection.
     @SuppressWarnings("unused")
     @ExternallyReferenced
     public static UserHistoryDictionary getDictionary(final Context context, final Locale locale,
-            final File dictFile, final String dictNamePrefix, @Nullable final String account) {
-        return PersonalizationHelper.getUserHistoryDictionary(context, locale, account);
+            final File dictFile, final String dictNamePrefix) {
+        return PersonalizationHelper.getUserHistoryDictionary(context, locale);
     }
 
     /**

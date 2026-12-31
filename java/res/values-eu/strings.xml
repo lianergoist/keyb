@@ -27,25 +27,12 @@
     <string name="sound_on_keypress" msgid="961585885443836044">"Soinua teklak sakatzean"</string>
     <string name="popup_on_keypress" msgid="8957173605079893697">"Handitu teklak, sakatzean"</string>
     <string name="settings_screen_preferences" msgid="2651344303433215540">"Hobespenak"</string>
-    <string name="settings_screen_accounts" msgid="6532292577269658674">"Kontuak eta pribatutasuna"</string>
     <string name="settings_screen_appearance" msgid="5433429477750100471">"Itxura eta diseinuak"</string>
     <string name="settings_screen_gesture" msgid="6549199069124022556">"Idazketa lerrakorra"</string>
     <string name="settings_screen_correction" msgid="5457740749558200546">"Testu-zuzenketa"</string>
     <string name="settings_screen_advanced" msgid="2905347720063899478">"Aurreratuak"</string>
     <string name="settings_screen_theme" msgid="6744206826660778092">"Gaia"</string>
     <string name="enable_split_keyboard" msgid="7299522384075400050">"Gaitu teklatu banatua"</string>
-    <string name="cloud_sync_title" msgid="2648120016215337960">"Google-ren teklatuaren sinkronizazioa"</string>
-    <string name="cloud_sync_summary" msgid="457868413134165923">"Sinkronizazioa aktibatuta dago"</string>
-    <string name="cloud_sync_summary_disabled" msgid="3437796499578155725">"Izan hiztegi pertsonala sinkronizatuta gailu guztietan"</string>
-    <string name="sync_now_title" msgid="8083126086065968727">"Sinkronizatu"</string>
-    <string name="clear_sync_data_title" msgid="2871211805506563252">"Ezabatu hodeiko datuak"</string>
-    <string name="clear_sync_data_summary" msgid="2737229599235212381">"Sinkronizatutako datuak ezabatzen ditu Google-tik"</string>
-    <string name="clear_sync_data_confirmation" msgid="6815059501949766995">"Datuak hodeitik ezabatuko dira. Ziur hori egin nahi duzula?"</string>
-    <string name="clear_sync_data_ok" msgid="1809712111627111859">"Ezabatu"</string>
-    <string name="cloud_sync_cancel" msgid="3437544314029636750">"Utzi"</string>
-    <string name="cloud_sync_opt_in_text" msgid="5443081647469720267">"Hiztegi pertsonalizatua sinkronizatu egingo da eta Google-ren zerbitzarietan gordeko da babeskopia gisa. Hitzak erabiltzeko maiztasunari buruzko estatistikak bil daitezke produktuak hobetzen laguntzeko. Informazioaren bilketak eta erabilerak "<a href="https://www.google.com/policies/privacy">"Google-ren Pribatutasun-gidalerroak"</a>" gordeko ditu une oro."</string>
-    <string name="add_account_to_enable_sync" msgid="1657487000451860348">"Eginbidea gaitzeko, gehitu Google-ko kontua gailuan"</string>
-    <string name="cloud_sync_summary_disabled_work_profile" msgid="4209488085168720952">"Sinkronizazioa ez dago erabilgarri Google Apps for Business kontuak dituzten gailuetan"</string>
     <string name="include_other_imes_in_language_switch_list" msgid="2523063290372613355">"Aldatu idazketa-metodoa"</string>
     <string name="include_other_imes_in_language_switch_list_summary" msgid="478140358131075690">"Hizkuntza aldatzeko teklak beste idazketa-metodoetarako ere balio du"</string>
     <string name="show_language_switch_key" msgid="8756330695904259459">"Hizkuntza aldatzeko tekla"</string>
@@ -58,14 +45,11 @@
     <string name="use_contacts_dict" msgid="1625971825786907643">"Iradoki kontaktu-izenak"</string>
     <string name="use_contacts_dict_summary" msgid="3820744038619192013">"Erabili kontaktuetako izenak iradokizunak eta zuzenketak egiteko"</string>
     <string name="use_personalized_dicts" msgid="7400413665774169711">"Iradokizun pertsonalizatuak"</string>
-    <string name="enable_metrics_logging" msgid="5113593293708535701">"Hobetu <xliff:g id="APPLICATION_NAME">%s</xliff:g>"</string>
     <string name="use_double_space_period" msgid="7172135098923900609">"Zuriune bikoitzarekin puntu"</string>
     <string name="use_double_space_period_summary" msgid="7812112507596640969">"Zuriune-tekla bi aldiz sakatuta, puntua eta zuriunea txertatzen dira"</string>
     <string name="auto_cap" msgid="525628419128036324">"Maiuskula automatikoak"</string>
     <string name="auto_cap_summary" msgid="1688974089712873396">"Ezarri esaldi bakoitzaren lehenengo hizkia maiuskulaz"</string>
     <string name="edit_personal_dictionary" msgid="7587143150525708396">"Hiztegi pertsonala"</string>
-    <string name="configure_dictionaries_title" msgid="7811017701961083395">"Hiztegi gehigarriak"</string>
-    <string name="main_dictionary" msgid="3935990491324466154">"Hiztegi nagusia"</string>
     <string name="prefs_show_suggestions" msgid="1283142612397683159">"Erakutsi zuzenketa-iradokizunak"</string>
     <string name="prefs_show_suggestions_summary" msgid="9066941288258400606">"Bistaratu iradokitako hitzak idatzi bitartean"</string>
     <string name="prefs_block_potentially_offensive_title" msgid="4773164613955867072">"Blokeatu hitz iraingarriak"</string>
@@ -93,15 +77,7 @@
     <string name="select_language" msgid="3379792010205373078">"Hizkuntzak"</string>
     <string name="hint_add_to_dictionary" msgid="7401455990016135640">"Gordetzeko, sakatu berriro"</string>
     <string name="hint_add_to_dictionary_without_word" msgid="899422279733408687">"Gordetzeko, sakatu hau"</string>
-    <string name="has_dictionary" msgid="1325233223608273869">"Hiztegia erabilgarri"</string>
     <string name="keyboard_layout" msgid="1709024226955326813">"Teklatuaren gaia"</string>
-    <string name="switch_accounts" msgid="1213242182459397913">"Aldatu beste kontu batera"</string>
-    <string name="no_accounts_selected" msgid="5770301395973322552">"Ez da konturik hautatu"</string>
-    <string name="account_selected" msgid="2929764293361296224">"<xliff:g id="EMAIL_ADDRESS">%1$s</xliff:g> helbidea ari zara erabiltzen"</string>
-    <string name="account_select_ok" msgid="2319402914890345072">"Ados"</string>
-    <string name="account_select_cancel" msgid="8877103220502603643">"Utzi"</string>
-    <string name="account_select_sign_out" msgid="9208156165797411519">"Amaitu saioa"</string>
-    <string name="account_select_title" msgid="5355659391942386459">"Hautatu erabili nahi duzun kontua"</string>
     <string name="subtype_en_GB" msgid="7923165641611861624">"Ingelesa (Erresuma Batua)"</string>
     <string name="subtype_en_US" msgid="5477258985573018813">"Ingelesa (AEB)"</string>
     <string name="subtype_es_US" msgid="3224986579031001684">"Gaztelania (AEB)"</string>
@@ -159,36 +135,9 @@
     <string name="show_setup_wizard_icon" msgid="2985876024078390815">"Erakutsi aplikazioaren ikonoa"</string>
     <string name="show_setup_wizard_icon_summary" msgid="714961006007836349">"Bistaratu aplikazioaren ikonoa abiarazlean"</string>
     <string name="app_name" msgid="1388609705083271907">"Hiztegi-hornitzailea"</string>
-    <string name="dictionary_provider_name" msgid="6344594004933902577">"Hiztegi-hornitzailea"</string>
-    <string name="dictionary_service_name" msgid="5820737302858072775">"Hiztegi-zerbitzua"</string>
-    <string name="download_description" msgid="7667377256582305064">"Hiztegia eguneratzeko informazioa"</string>
-    <string name="dictionary_settings_title" msgid="2110439717145834445">"Hiztegi gehigarriak"</string>
-    <string name="dictionary_install_over_metered_network_prompt" msgid="4714309383986503474">"Hiztegia erabilgarri"</string>
-    <string name="dictionary_settings_summary" msgid="4592894717259325402">"Hiztegien ezarpenak"</string>
-    <string name="user_dictionaries" msgid="4261154182736972314">"Erabiltzailearen hiztegiak"</string>
-    <string name="default_user_dict_pref_name" msgid="6983281585422145165">"Erabiltzailearen hiztegia"</string>
-    <string name="dictionary_available" msgid="1808541860747006757">"Hiztegia erabilgarri"</string>
-    <string name="dictionary_downloading" msgid="196314208594985478">"Une honetan deskargatzen"</string>
-    <string name="dictionary_installed" msgid="7840532191933912708">"Instalatuta"</string>
-    <string name="dictionary_disabled" msgid="3991458948275777795">"Instalatuta, desgaituta"</string>
-    <string name="cannot_connect_to_dict_service" msgid="2343267566673179104">"Arazoa gertatu da hiztegi-zerbitzuarekin konektatzean"</string>
-    <string name="no_dictionaries_available" msgid="4187305901152592110">"Ez dago hiztegirik erabilgarri"</string>
-    <string name="check_for_updates_now" msgid="5375846376242975290">"Freskatu"</string>
-    <string name="last_update" msgid="2377094521844654156">"Azken eguneratzea"</string>
     <string name="message_updating" msgid="7158989361989504143">"Eguneratzeak bilatzen"</string>
-    <string name="message_loading" msgid="9151934303930222809">"Kargatzen…"</string>
-    <string name="main_dict_description" msgid="695289288722079926">"Hiztegi nagusia"</string>
     <string name="cancel" msgid="5611033781118852820">"Utzi"</string>
     <string name="go_to_settings" msgid="3019191145506686424">"Ezarpenak"</string>
-    <string name="install_dict" msgid="8963966683066463555">"Instalatu"</string>
-    <string name="cancel_download_dict" msgid="8877923127773611502">"Utzi"</string>
-    <string name="delete_dict" msgid="293286833341025636">"Ezabatu"</string>
-    <string name="should_download_over_metered_prompt" msgid="2055970799464394373">"Gailu mugikorrean hautatutako hizkuntzak hiztegi bat du erabilgarri.&lt;br/&gt;<xliff:g id="LANGUAGE_NAME">%1$s</xliff:g> erabiltzeko, hiztegia &lt;b&gt;deskargatzea&lt;/b&gt; gomendatzen dugu, idaztea erosoagoa izan dadin.&lt;br/&gt; &lt;br/&gt; 3G sarearen bidez deskargatzeko minutu pare bat behar izan dezakezu. Ez baduzu &lt;b&gt;datu-plan mugagaberik&lt;/b&gt;, baliteke gastu gehigarriak kobratzea.&lt;br/&gt;Ez badakizu ziur nolako datu-plana duzun, Wi-Fi konexio bat bilatzea gomendatzen dizugu automatikoki deskarga dadin.&lt;br/&gt; &lt;br/&gt; Aholkua: gailu mugikorreko &lt;b&gt;Ezarpenak&lt;/b&gt; menuan dagoen &lt;b&gt;Hizkuntza eta idazketa&lt;/b&gt; atalean deskarga eta ken ditzakezu hiztegiak."</string>
-    <string name="download_over_metered" msgid="4261625913263960556">"Deskargatu (<xliff:g id="SIZE_IN_MEGABYTES">%1$.1f</xliff:g> MB)"</string>
-    <string name="do_not_download_over_metered" msgid="3581560726170361477">"Deskargatu Wi-Fi bidez"</string>
-    <string name="dict_available_notification_title" msgid="4601321236641174590">"<xliff:g id="LANGUAGE_NAME">%1$s</xliff:g> hizkuntzaren hiztegi bat erabilgarri dago"</string>
-    <string name="dict_available_notification_description" msgid="5360056805680595057">"Berrikusteko eta deskargatzeko, sakatu hau"</string>
-    <string name="toast_downloading_suggestions" msgid="8611681981781082223">"Deskargatzen: <xliff:g id="LANGUAGE_NAME">%1$s</xliff:g> hizkuntzaren iradokizunak laster egongo dira prest."</string>
     <string name="version_text" msgid="3213200439763585436">"<xliff:g id="VERSION_NUMBER">%1$s</xliff:g> bertsioa"</string>
     <string name="user_dict_settings_add_menu_title" msgid="2094235623352820667">"Gehitu"</string>
     <string name="user_dict_settings_add_dialog_title" msgid="2721075588858235712">"Gehitu hiztegian"</string>

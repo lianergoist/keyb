@@ -38,7 +38,7 @@ import javax.annotation.Nullable;
 
 /**
  * Interface that facilitates interaction with different kinds of dictionaries. Provides APIs to
- * instantiate and select the correct dictionaries (based on language or account), update entries
+ * instantiate and select the correct dictionaries (based on language), update entries
  * and fetch suggestions. Currently AndroidSpellCheckerService and LatinIME both use
  * DictionaryFacilitator as a client for interacting with dictionaries.
  */
@@ -74,13 +74,6 @@ public interface DictionaryFacilitator {
      */
     boolean isForLocale(final Locale locale);
 
-    /**
-     * Returns whether this facilitator is exactly for this account.
-     *
-     * @param account the account to test against.
-     */
-    boolean isForAccount(@Nullable final String account);
-
     interface DictionaryInitializationListener {
         void onUpdateMainDictionaryAvailability(boolean isMainDictionaryAvailable);
     }
@@ -109,15 +102,12 @@ public interface DictionaryFacilitator {
 
     boolean usesContacts();
 
-    String getAccount();
-
     void resetDictionaries(
             final Context context,
             final Locale newLocale,
             final boolean useContactsDict,
             final boolean usePersonalizedDicts,
             final boolean forceReloadMainDictionary,
-            @Nullable final String account,
             final String dictNamePrefix,
             @Nullable final DictionaryInitializationListener listener);
 
@@ -127,8 +117,7 @@ public interface DictionaryFacilitator {
             final Locale locale,
             final ArrayList<String> dictionaryTypes,
             final HashMap<String, File> dictionaryFiles,
-            final Map<String, Map<String, String>> additionalDictAttributes,
-            @Nullable final String account);
+            final Map<String, Map<String, String>> additionalDictAttributes);
 
     void closeDictionaries();
 

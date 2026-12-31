@@ -27,25 +27,12 @@
     <string name="sound_on_keypress" msgid="961585885443836044">"Tumunog sa keypress"</string>
     <string name="popup_on_keypress" msgid="8957173605079893697">"Mag-popup sa keypress"</string>
     <string name="settings_screen_preferences" msgid="2651344303433215540">"Mga Kagustuhan"</string>
-    <string name="settings_screen_accounts" msgid="6532292577269658674">"Mga Account at Privacy"</string>
     <string name="settings_screen_appearance" msgid="5433429477750100471">"Hitsura at Mga Layout"</string>
     <string name="settings_screen_gesture" msgid="6549199069124022556">"Gesture na Pagta-type"</string>
     <string name="settings_screen_correction" msgid="5457740749558200546">"Pagwawasto ng text"</string>
     <string name="settings_screen_advanced" msgid="2905347720063899478">"Advanced"</string>
     <string name="settings_screen_theme" msgid="6744206826660778092">"Tema"</string>
     <string name="enable_split_keyboard" msgid="7299522384075400050">"I-enable ang split keyboard"</string>
-    <string name="cloud_sync_title" msgid="2648120016215337960">"Pag-sync ng Google Keyboard"</string>
-    <string name="cloud_sync_summary" msgid="457868413134165923">"Naka-on ang pag-sync"</string>
-    <string name="cloud_sync_summary_disabled" msgid="3437796499578155725">"I-sync ang iyong personal na diksyunaryo sa mga device"</string>
-    <string name="sync_now_title" msgid="8083126086065968727">"I-sync ngayon"</string>
-    <string name="clear_sync_data_title" msgid="2871211805506563252">"I-delete ang cloud data"</string>
-    <string name="clear_sync_data_summary" msgid="2737229599235212381">"Dine-delete ang iyong naka-sync na data sa Google"</string>
-    <string name="clear_sync_data_confirmation" msgid="6815059501949766995">"Idi-delete sa cloud ang iyong na-sync na data. Sigurado ka ba?"</string>
-    <string name="clear_sync_data_ok" msgid="1809712111627111859">"I-delete"</string>
-    <string name="cloud_sync_cancel" msgid="3437544314029636750">"Kanselahin"</string>
-    <string name="cloud_sync_opt_in_text" msgid="5443081647469720267">"Masi-sync at maba-back up ang iyong personal na dictionary sa mga server ng Google. Maaaring kolektahin ang istatistikal na impormasyon ng dalas ng salita upang makatulong na pahusayin ang aming mga produkto. Susunod ang pagkolekta at paggamit ng lahat ng impormasyon sa "<a href="https://www.google.com/policies/privacy">"Patakaran sa Privacy ng Google"</a>"."</string>
-    <string name="add_account_to_enable_sync" msgid="1657487000451860348">"Mangyaring magdagdag ng Google account sa device na ito upang i-enable ang feature na ito"</string>
-    <string name="cloud_sync_summary_disabled_work_profile" msgid="4209488085168720952">"Pag-sync, hindi available sa device na may Google Apps for Business account"</string>
     <string name="include_other_imes_in_language_switch_list" msgid="2523063290372613355">"Lipat iba paraan ng input"</string>
     <string name="include_other_imes_in_language_switch_list_summary" msgid="478140358131075690">"Saklaw din ng key ng pagpalit ng wika ang ibang paraan ng input"</string>
     <string name="show_language_switch_key" msgid="8756330695904259459">"Key ng panlipat ng wika"</string>
@@ -58,14 +45,11 @@
     <string name="use_contacts_dict" msgid="1625971825786907643">"Magmungkahi ng Contact"</string>
     <string name="use_contacts_dict_summary" msgid="3820744038619192013">"Gamitin ang pangalan mula sa Contact para sa mungkahi/pagtatama."</string>
     <string name="use_personalized_dicts" msgid="7400413665774169711">"Personalized na mungkahi"</string>
-    <string name="enable_metrics_logging" msgid="5113593293708535701">"Pahusayin ang <xliff:g id="APPLICATION_NAME">%s</xliff:g>"</string>
     <string name="use_double_space_period" msgid="7172135098923900609">"Double-space period"</string>
     <string name="use_double_space_period_summary" msgid="7812112507596640969">"Naglalagay ng tuldok na may puwang ang pag-double tap sa spacebar"</string>
     <string name="auto_cap" msgid="525628419128036324">"Auto-capitalization"</string>
     <string name="auto_cap_summary" msgid="1688974089712873396">"I-capitalize ang unang salita ng bawat pangungusap"</string>
     <string name="edit_personal_dictionary" msgid="7587143150525708396">"Personal na diksyunaryo"</string>
-    <string name="configure_dictionaries_title" msgid="7811017701961083395">"Mga add-on na diksyunaryo"</string>
-    <string name="main_dictionary" msgid="3935990491324466154">"Pangunahing diksyunaryo"</string>
     <string name="prefs_show_suggestions" msgid="1283142612397683159">"Ipakita ang mga suhestiyon sa pagwawasto"</string>
     <string name="prefs_show_suggestions_summary" msgid="9066941288258400606">"Ipakita ang mga iminumungkahing salita habang nagta-type"</string>
     <string name="prefs_block_potentially_offensive_title" msgid="4773164613955867072">"I-block ang masakit na salita"</string>
@@ -93,15 +77,7 @@
     <string name="select_language" msgid="3379792010205373078">"Mga Wika"</string>
     <string name="hint_add_to_dictionary" msgid="7401455990016135640">"I-tap muli upang i-save"</string>
     <string name="hint_add_to_dictionary_without_word" msgid="899422279733408687">"Mag-tap dito upang i-save"</string>
-    <string name="has_dictionary" msgid="1325233223608273869">"Available ang diksyunaryo"</string>
     <string name="keyboard_layout" msgid="1709024226955326813">"Tema ng keyboard"</string>
-    <string name="switch_accounts" msgid="1213242182459397913">"Lumipat ng account"</string>
-    <string name="no_accounts_selected" msgid="5770301395973322552">"Walang mga account na pinili"</string>
-    <string name="account_selected" msgid="2929764293361296224">"Kasalukuyang ginagamit ang <xliff:g id="EMAIL_ADDRESS">%1$s</xliff:g>"</string>
-    <string name="account_select_ok" msgid="2319402914890345072">"OK"</string>
-    <string name="account_select_cancel" msgid="8877103220502603643">"Kanselahin"</string>
-    <string name="account_select_sign_out" msgid="9208156165797411519">"Mag-sign out"</string>
-    <string name="account_select_title" msgid="5355659391942386459">"Pumili ng account na gagamitin"</string>
     <string name="subtype_en_GB" msgid="7923165641611861624">"English (UK)"</string>
     <string name="subtype_en_US" msgid="5477258985573018813">"English (United States)"</string>
     <string name="subtype_es_US" msgid="3224986579031001684">"Spanish (US)"</string>
@@ -159,36 +135,9 @@
     <string name="show_setup_wizard_icon" msgid="2985876024078390815">"Ipakita ang icon ng app"</string>
     <string name="show_setup_wizard_icon_summary" msgid="714961006007836349">"Ipakita ang icon ng application sa launcher"</string>
     <string name="app_name" msgid="1388609705083271907">"Provider ng Diksyunaryo"</string>
-    <string name="dictionary_provider_name" msgid="6344594004933902577">"Provider ng Diksyunaryo"</string>
-    <string name="dictionary_service_name" msgid="5820737302858072775">"Serbisyo ng Diksyunaryo"</string>
-    <string name="download_description" msgid="7667377256582305064">"Impormasyon ng update sa diksyunaryo"</string>
-    <string name="dictionary_settings_title" msgid="2110439717145834445">"Mga add-on na diksyunaryo"</string>
-    <string name="dictionary_install_over_metered_network_prompt" msgid="4714309383986503474">"Available ang diksyunaryo"</string>
-    <string name="dictionary_settings_summary" msgid="4592894717259325402">"Mga setting para sa mga diksyunaryo"</string>
-    <string name="user_dictionaries" msgid="4261154182736972314">"Mga diksyunaryo ng user"</string>
-    <string name="default_user_dict_pref_name" msgid="6983281585422145165">"Diksyunaryo ng user"</string>
-    <string name="dictionary_available" msgid="1808541860747006757">"Available ang diksyunaryo"</string>
-    <string name="dictionary_downloading" msgid="196314208594985478">"Kasalukuyang dina-download"</string>
-    <string name="dictionary_installed" msgid="7840532191933912708">"Na-install na"</string>
-    <string name="dictionary_disabled" msgid="3991458948275777795">"Naka-install, naka-disable"</string>
-    <string name="cannot_connect_to_dict_service" msgid="2343267566673179104">"Di makakonekta sa serbisyong diksyunaryo"</string>
-    <string name="no_dictionaries_available" msgid="4187305901152592110">"Walang mga diksyunaryo"</string>
-    <string name="check_for_updates_now" msgid="5375846376242975290">"I-refresh"</string>
-    <string name="last_update" msgid="2377094521844654156">"Huling na-update"</string>
     <string name="message_updating" msgid="7158989361989504143">"Tumitingin ng mga update"</string>
-    <string name="message_loading" msgid="9151934303930222809">"Naglo-load…"</string>
-    <string name="main_dict_description" msgid="695289288722079926">"Pangunahing diksyunaryo"</string>
     <string name="cancel" msgid="5611033781118852820">"Kanselahin"</string>
     <string name="go_to_settings" msgid="3019191145506686424">"Mga Setting"</string>
-    <string name="install_dict" msgid="8963966683066463555">"I-install"</string>
-    <string name="cancel_download_dict" msgid="8877923127773611502">"Kanselahin"</string>
-    <string name="delete_dict" msgid="293286833341025636">"I-delete"</string>
-    <string name="should_download_over_metered_prompt" msgid="2055970799464394373">"May available na diksyunaryo ang piniling wika sa mobile device mo.&lt;br/&gt; Inirerekomendang &lt;b&gt;i-download&lt;/b&gt; ang <xliff:g id="LANGUAGE_NAME">%1$s</xliff:g> na diksyunaryo para mapaganda ang iyong karanasan sa pagta-type.&lt;br/&gt; &lt;br/&gt; Maaaring abutin nang 1 o 2 minuto ang pagda-download sa pamamagitan ng 3G. Maaaring magkaroon ng mga singil kung wala kang &lt;b&gt;plan na walang limitasyong data&lt;/b&gt;.&lt;br/&gt; Kung hindi mo tiyak kung aling plan ng data ang mayroon ka, kumonekta sa Wi-Fi upang awtomatikong mag-download.&lt;br/&gt; &lt;br/&gt; Tip: Maaari kang mag-download at mag-alis ng mga diksyunaryo sa pamamagitan ng pagpunta sa &lt;b&gt;Mga wika at input&lt;/b&gt; sa menu ng &lt;b&gt;Mga Setting&lt;/b&gt; ng iyong mobile device."</string>
-    <string name="download_over_metered" msgid="4261625913263960556">"I-download ngayon (<xliff:g id="SIZE_IN_MEGABYTES">%1$.1f</xliff:g>MB)"</string>
-    <string name="do_not_download_over_metered" msgid="3581560726170361477">"I-download gamit ang Wi-Fi"</string>
-    <string name="dict_available_notification_title" msgid="4601321236641174590">"May available na diksyunaryo para sa <xliff:g id="LANGUAGE_NAME">%1$s</xliff:g>"</string>
-    <string name="dict_available_notification_description" msgid="5360056805680595057">"Pindutin upang suriin at i-download"</string>
-    <string name="toast_downloading_suggestions" msgid="8611681981781082223">"Nagda-download: magkakaron ng mga suhestiyon para sa <xliff:g id="LANGUAGE_NAME">%1$s</xliff:g> sa lalong madaling panahon."</string>
     <string name="version_text" msgid="3213200439763585436">"Bersyon <xliff:g id="VERSION_NUMBER">%1$s</xliff:g>"</string>
     <string name="user_dict_settings_add_menu_title" msgid="2094235623352820667">"Idagdag"</string>
     <string name="user_dict_settings_add_dialog_title" msgid="2721075588858235712">"Idagdag sa diksyunaryo"</string>

@@ -45,7 +45,6 @@ import java.util.Random;
 public class UserHistoryDictionaryTests {
     private static final String TAG = UserHistoryDictionaryTests.class.getSimpleName();
     private static final int WAIT_FOR_WRITING_FILE_IN_MILLISECONDS = 3000;
-    private static final String TEST_ACCOUNT = "account@example.com";
 
     private int mCurrentTime = 0;
 
@@ -115,18 +114,17 @@ public class UserHistoryDictionaryTests {
         dict.waitAllTasksForTests();
     }
 
-    private void doTestRandomWords(final String testAccount) {
+    @Test
+    public void testRandomWords() {
         Log.d(TAG, "This test can be used for profiling.");
         Log.d(TAG, "Usage: please set UserHistoryDictionary.PROFILE_SAVE_RESTORE to true.");
         final Locale fakeLocale = UserHistoryDictionaryTestsHelper.getFakeLocale("random_words");
-        final String dictName = UserHistoryDictionary.getUserHistoryDictName(
-                UserHistoryDictionary.NAME, fakeLocale,
-                null /* dictFile */,
-                testAccount /* account */);
+        final String dictName = ExpandableBinaryDictionary.getDictName(
+                UserHistoryDictionary.NAME, fakeLocale, null /* dictFile */);
         final File dictFile = ExpandableBinaryDictionary.getDictFile(
                 getContext(), dictName, null /* dictFile */);
         final UserHistoryDictionary dict = PersonalizationHelper.getUserHistoryDictionary(
-                getContext(), fakeLocale, testAccount);
+                getContext(), fakeLocale);
         clearHistory(dict);
 
         final int numberOfWords = 1000;
@@ -137,26 +135,7 @@ public class UserHistoryDictionaryTests {
     }
 
     @Test
-    public void testRandomWords_NullAccount() {
-        doTestRandomWords(null /* testAccount */);
-    }
-
-    @Test
-    public void testRandomWords() {
-        doTestRandomWords(TEST_ACCOUNT);
-    }
-
-    @Test
     public void testStressTestForSwitchingLanguagesAndAddingWords() {
-        doTestStressTestForSwitchingLanguagesAndAddingWords(TEST_ACCOUNT);
-    }
-
-    @Test
-    public void testStressTestForSwitchingLanguagesAndAddingWords_NullAccount() {
-        doTestStressTestForSwitchingLanguagesAndAddingWords(null /* testAccount */);
-    }
-
-    private void doTestStressTestForSwitchingLanguagesAndAddingWords(final String testAccount) {
         final int numberOfLanguages = 2;
         final int numberOfLanguageSwitching = 80;
         final int numberOfWordsInsertedForEachLanguageSwitch = 100;
@@ -171,13 +150,12 @@ public class UserHistoryDictionaryTests {
             for (int i = 0; i < numberOfLanguages; i++) {
                 final Locale fakeLocale =
                         UserHistoryDictionaryTestsHelper.getFakeLocale("switching_languages" + i);
-                final String dictName = UserHistoryDictionary.getUserHistoryDictName(
-                        UserHistoryDictionary.NAME, fakeLocale, null /* dictFile */,
-                        testAccount /* account */);
+                final String dictName = ExpandableBinaryDictionary.getDictName(
+                        UserHistoryDictionary.NAME, fakeLocale, null /* dictFile */);
                 dictFiles[i] = ExpandableBinaryDictionary.getDictFile(
                         getContext(), dictName, null /* dictFile */);
                 dicts[i] = PersonalizationHelper.getUserHistoryDictionary(getContext(),
-                        fakeLocale, testAccount);
+                        fakeLocale);
                 clearHistory(dicts[i]);
             }
 
@@ -205,25 +183,16 @@ public class UserHistoryDictionaryTests {
 
     @Test
     public void testAddManyWords() {
-        doTestAddManyWords(TEST_ACCOUNT);
-    }
-
-    @Test
-    public void testAddManyWords_NullAccount() {
-        doTestAddManyWords(null /* testAccount */);
-    }
-
-    private void doTestAddManyWords(final String testAccount) {
         final Locale fakeLocale =
                 UserHistoryDictionaryTestsHelper.getFakeLocale("many_random_words");
-        final String dictName = UserHistoryDictionary.getUserHistoryDictName(
-                UserHistoryDictionary.NAME, fakeLocale, null /* dictFile */, testAccount);
+        final String dictName = ExpandableBinaryDictionary.getDictName(
+                UserHistoryDictionary.NAME, fakeLocale, null /* dictFile */);
         final File dictFile = ExpandableBinaryDictionary.getDictFile(
                 getContext(), dictName, null /* dictFile */);
         final int numberOfWords = 10000;
         final Random random = new Random(123456);
         final UserHistoryDictionary dict = PersonalizationHelper.getUserHistoryDictionary(
-                getContext(), fakeLocale, testAccount);
+                getContext(), fakeLocale);
         clearHistory(dict);
         assertTrue(UserHistoryDictionaryTestsHelper.addAndWriteRandomWords(dict,
                 numberOfWords, random, true /* checksContents */, mCurrentTime));

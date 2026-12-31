@@ -27,25 +27,12 @@
     <string name="sound_on_keypress" msgid="961585885443836044">"Som ao tocar a tecla"</string>
     <string name="popup_on_keypress" msgid="8957173605079893697">"Mostrar letra em pop-up ao digitar"</string>
     <string name="settings_screen_preferences" msgid="2651344303433215540">"Preferências"</string>
-    <string name="settings_screen_accounts" msgid="6532292577269658674">"Contas e privacidade"</string>
     <string name="settings_screen_appearance" msgid="5433429477750100471">"Aparência e layouts"</string>
     <string name="settings_screen_gesture" msgid="6549199069124022556">"Escrita com gestos"</string>
     <string name="settings_screen_correction" msgid="5457740749558200546">"Correção de texto"</string>
     <string name="settings_screen_advanced" msgid="2905347720063899478">"Avançado"</string>
     <string name="settings_screen_theme" msgid="6744206826660778092">"Tema"</string>
     <string name="enable_split_keyboard" msgid="7299522384075400050">"Ativar teclado dividido"</string>
-    <string name="cloud_sync_title" msgid="2648120016215337960">"Sincronização Teclado do Google"</string>
-    <string name="cloud_sync_summary" msgid="457868413134165923">"A sincronização está ativada"</string>
-    <string name="cloud_sync_summary_disabled" msgid="3437796499578155725">"Sincronizar seu dicionário pessoal nos dispositivos"</string>
-    <string name="sync_now_title" msgid="8083126086065968727">"Sincronizar agora"</string>
-    <string name="clear_sync_data_title" msgid="2871211805506563252">"Excluir dados na nuvem"</string>
-    <string name="clear_sync_data_summary" msgid="2737229599235212381">"Exclui seus dados sincronizados do Google"</string>
-    <string name="clear_sync_data_confirmation" msgid="6815059501949766995">"Seus dados sincronizados serão excluídos da nuvem. Tem certeza?"</string>
-    <string name="clear_sync_data_ok" msgid="1809712111627111859">"Excluir"</string>
-    <string name="cloud_sync_cancel" msgid="3437544314029636750">"Cancelar"</string>
-    <string name="cloud_sync_opt_in_text" msgid="5443081647469720267">"Seu dicionário pessoal será sincronizado, e será feito backup dele nos servidores do Google. As informações estatísticas de frequência de palavras podem ser coletadas para ajudar a melhorar nossos produtos. A coleta e o uso de todas as informações cumprirão a "<a href="https://www.google.com/policies/privacy">"Política de Privacidade do Google"</a>"."</string>
-    <string name="add_account_to_enable_sync" msgid="1657487000451860348">"Adicione uma Conta do Google ao dispositivo para ativar recurso"</string>
-    <string name="cloud_sync_summary_disabled_work_profile" msgid="4209488085168720952">"Sincron. indisponível a dispositivos com contas do Google Apps for Business"</string>
     <string name="include_other_imes_in_language_switch_list" msgid="2523063290372613355">"Outros métodos de entrada"</string>
     <string name="include_other_imes_in_language_switch_list_summary" msgid="478140358131075690">"A tecla p/ mudar o idioma também cobre outros métodos de entrada"</string>
     <string name="show_language_switch_key" msgid="8756330695904259459">"Tecla de seleção de idioma"</string>
@@ -58,14 +45,11 @@
     <string name="use_contacts_dict" msgid="1625971825786907643">"Sugerir nomes de contato"</string>
     <string name="use_contacts_dict_summary" msgid="3820744038619192013">"Usa nomes dos Contatos para sugestões e correções"</string>
     <string name="use_personalized_dicts" msgid="7400413665774169711">"Sugestões personalizadas"</string>
-    <string name="enable_metrics_logging" msgid="5113593293708535701">"Melhorar <xliff:g id="APPLICATION_NAME">%s</xliff:g>"</string>
     <string name="use_double_space_period" msgid="7172135098923900609">"Duplo espaço para ponto"</string>
     <string name="use_double_space_period_summary" msgid="7812112507596640969">"Tocar duas vezes na barra de espaço insere um ponto seguido de espaço"</string>
     <string name="auto_cap" msgid="525628419128036324">"Capitalização automática"</string>
     <string name="auto_cap_summary" msgid="1688974089712873396">"Iniciar a primeira palavra de cada frase com letra maiúscula"</string>
     <string name="edit_personal_dictionary" msgid="7587143150525708396">"Dicionário pessoal"</string>
-    <string name="configure_dictionaries_title" msgid="7811017701961083395">"Dicionários complementares"</string>
-    <string name="main_dictionary" msgid="3935990491324466154">"Dicionário principal"</string>
     <string name="prefs_show_suggestions" msgid="1283142612397683159">"Mostrar sugestões de correção"</string>
     <string name="prefs_show_suggestions_summary" msgid="9066941288258400606">"Exibir sugestões de palavras durante a digitação"</string>
     <string name="prefs_block_potentially_offensive_title" msgid="4773164613955867072">"Bloquear palavras ofensivas"</string>
@@ -93,15 +77,7 @@
     <string name="select_language" msgid="3379792010205373078">"Idiomas"</string>
     <string name="hint_add_to_dictionary" msgid="7401455990016135640">"Tocar novamente para salvar"</string>
     <string name="hint_add_to_dictionary_without_word" msgid="899422279733408687">"Tocar aqui para salvar"</string>
-    <string name="has_dictionary" msgid="1325233223608273869">"Dicionário disponível"</string>
     <string name="keyboard_layout" msgid="1709024226955326813">"Tema do teclado"</string>
-    <string name="switch_accounts" msgid="1213242182459397913">"Alternar contas"</string>
-    <string name="no_accounts_selected" msgid="5770301395973322552">"Nenhuma conta selecionada"</string>
-    <string name="account_selected" msgid="2929764293361296224">"Atualmente usando <xliff:g id="EMAIL_ADDRESS">%1$s</xliff:g>"</string>
-    <string name="account_select_ok" msgid="2319402914890345072">"OK"</string>
-    <string name="account_select_cancel" msgid="8877103220502603643">"Cancelar"</string>
-    <string name="account_select_sign_out" msgid="9208156165797411519">"Sair"</string>
-    <string name="account_select_title" msgid="5355659391942386459">"Selecionar uma conta para usar"</string>
     <string name="subtype_en_GB" msgid="7923165641611861624">"inglês (Reino Unido)"</string>
     <string name="subtype_en_US" msgid="5477258985573018813">"inglês (EUA)"</string>
     <string name="subtype_es_US" msgid="3224986579031001684">"espanhol (EUA)"</string>
@@ -159,36 +135,9 @@
     <string name="show_setup_wizard_icon" msgid="2985876024078390815">"Mostrar ícone do app"</string>
     <string name="show_setup_wizard_icon_summary" msgid="714961006007836349">"Mostrar ícone do app no iniciador"</string>
     <string name="app_name" msgid="1388609705083271907">"Provedor de dicionário"</string>
-    <string name="dictionary_provider_name" msgid="6344594004933902577">"Provedor de dicionário"</string>
-    <string name="dictionary_service_name" msgid="5820737302858072775">"Serviço de dicionário"</string>
-    <string name="download_description" msgid="7667377256582305064">"Informações de atualização do dicionário"</string>
-    <string name="dictionary_settings_title" msgid="2110439717145834445">"Dicionários complementares"</string>
-    <string name="dictionary_install_over_metered_network_prompt" msgid="4714309383986503474">"Dicionário disponível"</string>
-    <string name="dictionary_settings_summary" msgid="4592894717259325402">"Configurações dos dicionários"</string>
-    <string name="user_dictionaries" msgid="4261154182736972314">"Dicionários do usuário"</string>
-    <string name="default_user_dict_pref_name" msgid="6983281585422145165">"Dicionário do usuário"</string>
-    <string name="dictionary_available" msgid="1808541860747006757">"Dicionário disponível"</string>
-    <string name="dictionary_downloading" msgid="196314208594985478">"Fazendo download..."</string>
-    <string name="dictionary_installed" msgid="7840532191933912708">"Instalado"</string>
-    <string name="dictionary_disabled" msgid="3991458948275777795">"Instalado, desativado"</string>
-    <string name="cannot_connect_to_dict_service" msgid="2343267566673179104">"Prob. conexão dic."</string>
-    <string name="no_dictionaries_available" msgid="4187305901152592110">"Nenhum dicionário disponível"</string>
-    <string name="check_for_updates_now" msgid="5375846376242975290">"Atualizar"</string>
-    <string name="last_update" msgid="2377094521844654156">"Última atualização"</string>
     <string name="message_updating" msgid="7158989361989504143">"Verificando atualizações"</string>
-    <string name="message_loading" msgid="9151934303930222809">"Carregando…"</string>
-    <string name="main_dict_description" msgid="695289288722079926">"Dicionário principal"</string>
     <string name="cancel" msgid="5611033781118852820">"Cancelar"</string>
     <string name="go_to_settings" msgid="3019191145506686424">"Configurações"</string>
-    <string name="install_dict" msgid="8963966683066463555">"Instalar"</string>
-    <string name="cancel_download_dict" msgid="8877923127773611502">"Cancelar"</string>
-    <string name="delete_dict" msgid="293286833341025636">"Excluir"</string>
-    <string name="should_download_over_metered_prompt" msgid="2055970799464394373">"Há um dicionário disponível para o idioma selecionado no dispositivo móvel.&lt;br/&gt; &lt;b&gt;Faça o download&lt;/b&gt; do dicionário de <xliff:g id="LANGUAGE_NAME">%1$s</xliff:g> para melhorar sua experiência de digitação.&lt;br/&gt; &lt;br/&gt; O download pode demorar um ou dois minutos por conexão 3G. Tarifas podem ser aplicáveis se você não tem um &lt;b&gt;plano de dados ilimitado&lt;/b&gt;.&lt;br/&gt; Se você não tem certeza sobre seu plano de dados, encontre uma conexão Wi-Fi para iniciar o download automaticamente.&lt;br/&gt; &lt;br/&gt; Dica: faça o download de dicionários e remova-os, acessando &lt;b&gt;Idiomas e entrada&lt;/b&gt; no menu &lt;b&gt;Config.&lt;/b&gt; do dispositivo móvel."</string>
-    <string name="download_over_metered" msgid="4261625913263960556">"Fazer o download agora (<xliff:g id="SIZE_IN_MEGABYTES">%1$.1f</xliff:g> MB)"</string>
-    <string name="do_not_download_over_metered" msgid="3581560726170361477">"Fazer o download por Wi-Fi"</string>
-    <string name="dict_available_notification_title" msgid="4601321236641174590">"Há um dicionário disponível para <xliff:g id="LANGUAGE_NAME">%1$s</xliff:g>"</string>
-    <string name="dict_available_notification_description" msgid="5360056805680595057">"Pressione para consultar e fazer o download"</string>
-    <string name="toast_downloading_suggestions" msgid="8611681981781082223">"Fazendo download...: as sugestões para <xliff:g id="LANGUAGE_NAME">%1$s</xliff:g> estarão disponíveis em breve."</string>
     <string name="version_text" msgid="3213200439763585436">"Versão <xliff:g id="VERSION_NUMBER">%1$s</xliff:g>"</string>
     <string name="user_dict_settings_add_menu_title" msgid="2094235623352820667">"Adicionar"</string>
     <string name="user_dict_settings_add_dialog_title" msgid="2721075588858235712">"Adicionar ao dicionário"</string>
