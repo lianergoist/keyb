@@ -1603,14 +1603,16 @@ public class LatinIME extends InputMethodService implements KeyboardActionListen
     private void setNavigationBarVisibility(final boolean visible) {
         // IMEs can specify Color.TRANSPARENT to make the navigation bar transparent. For other
         // colors the system uses the default color.
-        // Has no effect since Android 15, where {@link InputView} draws the background instead.
         final Window window = getWindow().getWindow();
         if (!visible || !(mInputView instanceof InputView)) {
             window.setNavigationBarColor(Color.TRANSPARENT);
             return;
         }
         final int color = ((InputView)mInputView).getNavigationBarColor();
-        window.setNavigationBarColor(color);
+        // Since Android 15 {@link InputView} draws the background instead. The color has to be
+        // transparent there, otherwise Lenovo tablets ignore the appearance that is set below.
+        window.setNavigationBarColor(Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM
+                ? Color.TRANSPARENT : color);
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             window.setNavigationBarContrastEnforced(false);
         }
