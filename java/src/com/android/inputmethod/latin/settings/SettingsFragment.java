@@ -56,6 +56,8 @@ import com.android.inputmethodcommon.InputMethodSettingsFragment;
 import java.io.IOException;
 import java.io.InputStream;
 import java.text.NumberFormat;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 import java.util.TreeSet;
 
@@ -86,6 +88,10 @@ public final class SettingsFragment extends InputMethodSettingsFragment
 
     private Preference mVoiceInputKeyPreference;
     private PreferenceGroup mVoiceInputKeyParent;
+    private Preference mWordlistPreference;
+    private PreferenceGroup mSuggestionsParent;
+    // The options that only matter when suggestions are shown.
+    private final List<Preference> mSuggestionsPreferences = new ArrayList<>();
 
     @Override
     public void onCreate(final Bundle icicle) {
@@ -118,6 +124,7 @@ public final class SettingsFragment extends InputMethodSettingsFragment
         setupPersonalDictionary();
         setupWordlist();
         setupClearLearnedWords();
+        setupSuggestionsPreferences();
         getPreferenceManager().getSharedPreferences()
                 .registerOnSharedPreferenceChangeListener(this);
     }
@@ -164,10 +171,38 @@ public final class SettingsFragment extends InputMethodSettingsFragment
     public void onSharedPreferenceChanged(final SharedPreferences prefs, final String key) {
         final Context context = getActivity();
         if (context != null) {
+            if (Settings.PREF_SHOW_SUGGESTIONS.equals(key)) {
+                updateSuggestionsPreferences();
+            }
             if (Settings.PREF_KEY_USE_PERSONALIZED_DICTS.equals(key) && !prefs.getBoolean(key, true)) {
                 WordSuggestions.clearLearnedWords(context);
             }
             new BackupManager(context).dataChanged();
+        }
+    }
+
+    /** Has to be called after the preferences that are not available have been removed. */
+    private void setupSuggestionsPreferences() {
+        final Preference showSuggestions = findPreference(Settings.PREF_SHOW_SUGGESTIONS);
+        mSuggestionsParent = showSuggestions.getParent();
+        for (int i = 0; i < mSuggestionsParent.getPreferenceCount(); i++) {
+            final Preference preference = mSuggestionsParent.getPreference(i);
+            if (preference != showSuggestions) {
+                mSuggestionsPreferences.add(preference);
+            }
+        }
+        updateSuggestionsPreferences();
+    }
+
+    private void updateSuggestionsPreferences() {
+        final boolean showsSuggestions = getPreferenceManager().getSharedPreferences()
+                .getBoolean(Settings.PREF_SHOW_SUGGESTIONS, true);
+        for (final Preference preference : mSuggestionsPreferences) {
+            if (showsSuggestions) {
+                mSuggestionsParent.addPreference(preference);
+            } else {
+                mSuggestionsParent.removePreference(preference);
+            }
         }
     }
 
@@ -240,7 +275,8 @@ public final class SettingsFragment extends InputMethodSettingsFragment
     }
 
     private void setupWordlist() {
-        findPreference(Settings.PREF_WORDLIST).setOnPreferenceClickListener(preference -> {
+        mWordlistPreference = findPreference(Settings.PREF_WORDLIST);
+        mWordlistPreference.setOnPreferenceClickListener(preference -> {
             final Uri website = Uri.parse(getString(R.string.wordlists_url));
             final String[] options = {
                 getString(R.string.wordlist_download, website.getHost()),
@@ -282,7 +318,7 @@ public final class SettingsFragment extends InputMethodSettingsFragment
                 summary.append(getString(
                         R.string.wordlist_summary, language.getDisplayLanguage(), wordCount));
             });
-            findPreference(Settings.PREF_WORDLIST).setSummary(
+            mWordlistPreference.setSummary(
                     summary.length() > 0 ? summary : getString(R.string.wordlist_none));
         });
     }
