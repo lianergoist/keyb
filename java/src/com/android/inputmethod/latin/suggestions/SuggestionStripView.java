@@ -38,6 +38,7 @@ import android.widget.TextView;
 import com.android.inputmethod.keyboard.Keyboard;
 import com.android.inputmethod.latin.AudioAndHapticFeedbackManager;
 import com.android.inputmethod.latin.R;
+import com.android.inputmethod.latin.RichInputMethodManager;
 import com.android.inputmethod.latin.SuggestedWords;
 import com.android.inputmethod.latin.SuggestedWords.SuggestedWordInfo;
 import com.android.inputmethod.latin.common.Constants;
@@ -125,7 +126,8 @@ public final class SuggestionStripView extends RelativeLayout implements OnClick
 
     public void updateKeys() {
         final SettingsValues currentSettingsValues = Settings.getInstance().getCurrent();
-        mVoiceKey.setVisibility(currentSettingsValues.mShowsVoiceInputKey ? VISIBLE : GONE);
+        mVoiceKey.setVisibility(currentSettingsValues.mShowsVoiceInputKey
+                && RichInputMethodManager.getInstance().isShortcutImeReady() ? VISIBLE : GONE);
         // The settings can't be opened from the lock screen, and the clipboard is private.
         final int visibility = getContext().getSystemService(KeyguardManager.class)
                 .isDeviceLocked() ? GONE : VISIBLE;

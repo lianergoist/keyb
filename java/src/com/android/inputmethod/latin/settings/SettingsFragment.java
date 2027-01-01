@@ -33,6 +33,7 @@ import android.database.Cursor;
 import android.net.Uri;
 import android.os.Bundle;
 import android.preference.Preference;
+import android.preference.PreferenceGroup;
 import android.preference.PreferenceScreen;
 import android.provider.OpenableColumns;
 import android.provider.Settings.Secure;
@@ -83,6 +84,9 @@ public final class SettingsFragment extends InputMethodSettingsFragment
     @Nullable
     private ProgressDialog mProgressDialog;
 
+    private Preference mVoiceInputKeyPreference;
+    private PreferenceGroup mVoiceInputKeyParent;
+
     @Override
     public void onCreate(final Bundle icicle) {
         super.onCreate(icicle);
@@ -102,9 +106,8 @@ public final class SettingsFragment extends InputMethodSettingsFragment
         AudioAndHapticFeedbackManager.init(context);
 
         final Resources res = getResources();
-        if (!res.getBoolean(R.bool.config_enable_show_voice_key_option)) {
-            removePreference(Settings.PREF_VOICE_INPUT_KEY);
-        }
+        mVoiceInputKeyPreference = findPreference(Settings.PREF_VOICE_INPUT_KEY);
+        mVoiceInputKeyParent = mVoiceInputKeyPreference.getParent();
         if (!AudioAndHapticFeedbackManager.getInstance().hasVibrator()) {
             removePreference(Settings.PREF_VIBRATE_ON);
         }
@@ -124,6 +127,21 @@ public final class SettingsFragment extends InputMethodSettingsFragment
         super.onStart();
         sStartedFragment = this;
         showWordlistProgress();
+        updateVoiceInputKeyPreference();
+    }
+
+    /**
+     * Shows the option only if there is a voice input method to switch to. It may have been turned
+     * on or off in the system settings since the last time.
+     */
+    private void updateVoiceInputKeyPreference() {
+        final RichInputMethodManager richImm = RichInputMethodManager.getInstance();
+        richImm.refreshSubtypeCaches();
+        if (richImm.isShortcutImeReady()) {
+            mVoiceInputKeyParent.addPreference(mVoiceInputKeyPreference);
+        } else {
+            mVoiceInputKeyParent.removePreference(mVoiceInputKeyPreference);
+        }
     }
 
     @Override
