@@ -5,3 +5,6 @@
 LatinIME.iml
 build/
 local.properties
+
+# The word lists, their sources and the scripts that build them
+/ordlister/
