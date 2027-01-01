@@ -352,10 +352,10 @@ mobile devices. [CHAR LIMIT=25] -->
 
     <!-- Preference that shows the loaded word lists, and title of the dialog to add one -->
     <string name="wordlists">Word lists</string>
-    <!-- Dialog option that opens a web page with word lists. Example: "Download from keyb.rpix.dk" -->
-    <string name="wordlist_download">Download from %s</string>
-    <!-- Dialog option that loads a word list from a file on the device -->
-    <string name="wordlist_open_file">Open a file on the device</string>
+    <!-- Button that opens the website with the word lists -->
+    <string name="wordlist_download">Download word list</string>
+    <!-- Button that lets the user choose the file of a word list on the device -->
+    <string name="wordlist_load">Load word list</string>
     <!-- Dialog option to choose word lists to delete, and title of the dialog that it opens -->
     <string name="wordlist_delete">Delete word lists</string>
     <!-- Summary when there is no word list -->

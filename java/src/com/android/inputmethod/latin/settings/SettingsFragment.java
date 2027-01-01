@@ -40,7 +40,6 @@ import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
-import android.widget.Button;
 import android.widget.Toast;
 
 import com.android.inputmethod.latin.AudioAndHapticFeedbackManager;
@@ -278,22 +277,20 @@ public final class SettingsFragment extends InputMethodSettingsFragment
     }
 
     private void showWordlistsDialog() {
-        final Uri website = Uri.parse(getString(R.string.wordlists_url));
         final AlertDialog wordlistsDialog = new AlertDialog.Builder(getActivity())
                 .setTitle(R.string.wordlists)
                 .setView(R.layout.wordlists_dialog)
                 .show();
-        final Button download = wordlistsDialog.findViewById(R.id.wordlist_download);
-        download.setText(getString(R.string.wordlist_download, website.getHost()));
-        download.setOnClickListener(view -> {
+        wordlistsDialog.findViewById(R.id.wordlist_download).setOnClickListener(view -> {
             wordlistsDialog.dismiss();
-            startActivity(new Intent(Intent.ACTION_VIEW, website));
+            startActivity(new Intent(Intent.ACTION_VIEW,
+                    Uri.parse(getString(R.string.wordlists_url))));
         });
-        wordlistsDialog.findViewById(R.id.wordlist_open_file).setOnClickListener(view -> {
+        wordlistsDialog.findViewById(R.id.wordlist_load).setOnClickListener(view -> {
             wordlistsDialog.dismiss();
             pickWordlistFile();
         });
-        final Button delete = wordlistsDialog.findViewById(R.id.wordlist_delete);
+        final View delete = wordlistsDialog.findViewById(R.id.wordlist_delete);
         delete.setVisibility(mWordlists.isEmpty() ? View.GONE : View.VISIBLE);
         delete.setOnClickListener(view -> {
             wordlistsDialog.dismiss();
