@@ -22,6 +22,8 @@ import android.provider.UserDictionary.Words;
 import android.text.TextUtils;
 import android.util.Log;
 
+import com.android.inputmethod.latin.userdictionary.UserDictionarySettingsUtils;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -78,10 +80,11 @@ final class UserDictionaryWords {
 
     private void load() {
         final ArrayList<Entry> entries = new ArrayList<>();
-        // Words for "da" also apply to "da_DK", and words without a locale to all languages.
-        final String selection = Words.LOCALE + " IS NULL OR " + Words.LOCALE + " = ''"
-                + " OR " + Words.LOCALE + " = ? OR " + Words.LOCALE + " = ?";
-        final String[] selectionArgs = { mLocale.getLanguage(), mLocale.toString() };
+        // All words of the language, whatever the country, and words for all languages.
+        final String language = mLocale.getLanguage();
+        final String selection = UserDictionarySettingsUtils.getSelection("") + " OR "
+                + UserDictionarySettingsUtils.getSelection(language);
+        final String[] selectionArgs = UserDictionarySettingsUtils.getSelectionArgs(language);
         try (Cursor cursor = mResolver.query(
                 Words.CONTENT_URI, PROJECTION, selection, selectionArgs, null)) {
             while (cursor != null && cursor.moveToNext()) {

@@ -20,12 +20,17 @@ package com.android.inputmethod.latin.userdictionary;
 
 import com.android.inputmethod.latin.R;
 
+import android.app.AlertDialog;
 import android.app.ListFragment;
 import android.content.ContentResolver;
 import android.content.Context;
 import android.content.Intent;
+import android.database.ContentObserver;
 import android.database.Cursor;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Parcelable;
 import android.provider.UserDictionary;
 import android.text.TextUtils;
 import android.view.LayoutInflater;
@@ -63,21 +68,24 @@ public class UserDictionarySettings extends ListFragment {
         android.R.id.text1, android.R.id.text2
     };
 
-    // Either the locale is empty (means the word is applicable to all locales)
-    // or the word equals our current locale
-    private static final String QUERY_SELECTION =
-            UserDictionary.Words.LOCALE + "=?";
-    private static final String QUERY_SELECTION_ALL_LOCALES =
-            UserDictionary.Words.LOCALE + " is null";
-
     private static final String DELETE_SELECTION_WITH_SHORTCUT = UserDictionary.Words.WORD
             + "=? AND " + UserDictionary.Words.SHORTCUT + "=?";
     private static final String DELETE_SELECTION_WITHOUT_SHORTCUT = UserDictionary.Words.WORD
-            + "=? AND " + UserDictionary.Words.SHORTCUT + " is null OR "
-            + UserDictionary.Words.SHORTCUT + "=''";
+            + "=? AND (" + UserDictionary.Words.SHORTCUT + " is null OR "
+            + UserDictionary.Words.SHORTCUT + "='')";
 
     private static final int OPTIONS_MENU_ADD = Menu.FIRST;
+    private static final int OPTIONS_MENU_DELETE_ALL = Menu.FIRST + 1;
 
+    private final ContentObserver mObserver =
+            new ContentObserver(new Handler(Looper.getMainLooper())) {
+                @Override
+                public void onChange(final boolean selfChange) {
+                    if (isResumed()) {
+                        updateList();
+                    }
+                }
+            };
     private Cursor mCursor;
 
     protected String mLocale;
@@ -113,21 +121,14 @@ public class UserDictionarySettings extends ListFragment {
         } else if (null != localeFromIntent) {
             locale = localeFromIntent;
         } else {
-            locale = null;
+            locale = Locale.getDefault().getLanguage();
         }
 
         mLocale = locale;
-        // WARNING: The following cursor is never closed! TODO: don't put that in a member, and
-        // make sure all cursors are correctly closed. Also, this comes from a call to
-        // Activity#managedQuery, which has been deprecated for a long time (and which FORBIDS
-        // closing the cursor, so take care when resolving this TODO). We should either use a
-        // regular query and close the cursor, or switch to a LoaderManager and a CursorLoader.
-        mCursor = createCursor(locale);
         TextView emptyView = (TextView) getView().findViewById(android.R.id.empty);
         emptyView.setText(R.string.user_dict_settings_empty_text);
 
         final ListView listView = getListView();
-        listView.setAdapter(createAdapter());
         listView.setFastScrollEnabled(true);
         listView.setEmptyView(emptyView);
 
@@ -140,37 +141,49 @@ public class UserDictionarySettings extends ListFragment {
     @Override
     public void onResume() {
         super.onResume();
-        ListAdapter adapter = getListView().getAdapter();
-        if (adapter != null && adapter instanceof MyAdapter) {
-            // The list view is forced refreshed here. This allows the changes done 
-            // in UserDictionaryAddWordFragment (update/delete/insert) to be seen when 
-            // user goes back to this view. 
-            MyAdapter listAdapter = (MyAdapter) adapter;
-            listAdapter.notifyDataSetChanged();
+        // A word from {@link UserDictionaryAddWordFragment} may be stored before or after this.
+        getActivity().getContentResolver().registerContentObserver(
+                UserDictionary.Words.CONTENT_URI, true /* notifyForDescendants */, mObserver);
+        updateList();
+    }
+
+    @Override
+    public void onPause() {
+        getActivity().getContentResolver().unregisterContentObserver(mObserver);
+        super.onPause();
+    }
+
+    @Override
+    public void onDestroyView() {
+        setListAdapter(null);
+        closeCursor();
+        super.onDestroyView();
+    }
+
+    private void closeCursor() {
+        if (mCursor != null) {
+            mCursor.close();
+            mCursor = null;
         }
     }
 
-    @SuppressWarnings("deprecation")
+    private void updateList() {
+        final ListView listView = getListView();
+        final Parcelable scrollPosition = listView.onSaveInstanceState();
+        setListAdapter(null);
+        closeCursor();
+        mCursor = createCursor(mLocale);
+        setListAdapter(createAdapter());
+        listView.onRestoreInstanceState(scrollPosition);
+        getActivity().invalidateOptionsMenu();
+    }
+
     private Cursor createCursor(final String locale) {
-        // Locale can be any of:
-        // - The string representation of a locale, as returned by Locale#toString()
-        // - The empty string. This means we want a cursor returning words valid for all locales.
-        // - null. This means we want a cursor for the current locale, whatever this is.
-        // Note that this contrasts with the data inside the database, where NULL means "all
-        // locales" and there should never be an empty string. The confusion is called by the
-        // historical use of null for "all locales".
-        // TODO: it should be easy to make this more readable by making the special values
-        // human-readable, like "all_locales" and "current_locales" strings, provided they
-        // can be guaranteed not to match locales that may exist.
-        if ("".equals(locale)) {
-            // Case-insensitive sort
-            return getActivity().managedQuery(UserDictionary.Words.CONTENT_URI, QUERY_PROJECTION,
-                    QUERY_SELECTION_ALL_LOCALES, null,
-                    "UPPER(" + UserDictionary.Words.WORD + ")");
-        }
-        final String queryLocale = null != locale ? locale : Locale.getDefault().toString();
-        return getActivity().managedQuery(UserDictionary.Words.CONTENT_URI, QUERY_PROJECTION,
-                QUERY_SELECTION, new String[] { queryLocale },
+        // Case-insensitive sort
+        return getActivity().getContentResolver().query(
+                UserDictionary.Words.CONTENT_URI, QUERY_PROJECTION,
+                UserDictionarySettingsUtils.getSelection(locale),
+                UserDictionarySettingsUtils.getSelectionArgs(locale),
                 "UPPER(" + UserDictionary.Words.WORD + ")");
     }
 
@@ -195,12 +208,39 @@ public class UserDictionarySettings extends ListFragment {
                 .setIcon(R.drawable.ic_menu_add);
         actionItem.setShowAsAction(
                 MenuItem.SHOW_AS_ACTION_IF_ROOM | MenuItem.SHOW_AS_ACTION_WITH_TEXT);
+        UserDictionarySettingsUtils.tintIcon(getActivity(), actionItem);
+        menu.add(0, OPTIONS_MENU_DELETE_ALL, 0, R.string.user_dict_delete_all)
+                .setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER);
+    }
+
+    @Override
+    public void onPrepareOptionsMenu(final Menu menu) {
+        menu.findItem(OPTIONS_MENU_DELETE_ALL).setVisible(
+                mCursor != null && mCursor.getCount() > 0);
+    }
+
+    private void showDeleteAllDialog() {
+        new AlertDialog.Builder(getActivity())
+                .setTitle(UserDictionarySettingsUtils.getLocaleDisplayName(getActivity(), mLocale))
+                .setMessage(getString(R.string.user_dict_delete_all_question, mCursor.getCount()))
+                .setPositiveButton(R.string.user_dict_settings_delete, (dialog, which) -> {
+                    getActivity().getContentResolver().delete(UserDictionary.Words.CONTENT_URI,
+                            UserDictionarySettingsUtils.getSelection(mLocale),
+                            UserDictionarySettingsUtils.getSelectionArgs(mLocale));
+                    updateList();
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
     }
 
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
         if (item.getItemId() == OPTIONS_MENU_ADD) {
             showAddOrEditDialog(null, null);
+            return true;
+        }
+        if (item.getItemId() == OPTIONS_MENU_DELETE_ALL) {
+            showDeleteAllDialog();
             return true;
         }
         return false;

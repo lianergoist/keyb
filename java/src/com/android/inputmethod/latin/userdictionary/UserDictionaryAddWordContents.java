@@ -32,10 +32,9 @@ import com.android.inputmethod.latin.R;
 import com.android.inputmethod.latin.common.LocaleUtils;
 
 import java.util.ArrayList;
+import java.util.LinkedHashSet;
 import java.util.Locale;
 import java.util.TreeSet;
-
-import javax.annotation.Nullable;
 
 // Caveat: This class is basically taken from
 // packages/apps/Settings/src/com/android/settings/inputmethod/UserDictionaryAddWordContents.java
@@ -98,13 +97,13 @@ public class UserDictionaryAddWordContents {
         mMode = MODE_EDIT;
         mOldWord = oldInstanceToBeEdited.mSavedWord;
         mOldShortcut = oldInstanceToBeEdited.mSavedShortcut;
-        updateLocale(mLocale);
+        updateLocale(oldInstanceToBeEdited.mLocale);
     }
 
     // locale may be null, this means default locale
     // It may also be the empty string, which means "all locales"
     /* package */ void updateLocale(final String locale) {
-        mLocale = null == locale ? Locale.getDefault().toString() : locale;
+        mLocale = null == locale ? Locale.getDefault().getLanguage() : locale;
     }
 
     /* package */ void saveStateIntoBundle(final Bundle outState) {
@@ -181,28 +180,14 @@ public class UserDictionaryAddWordContents {
     }
 
     private static final String[] HAS_WORD_PROJECTION = { UserDictionary.Words.WORD };
-    private static final String HAS_WORD_SELECTION_ONE_LOCALE = UserDictionary.Words.WORD
-            + "=? AND " + UserDictionary.Words.LOCALE + "=?";
-    private static final String HAS_WORD_SELECTION_ALL_LOCALES = UserDictionary.Words.WORD
-            + "=? AND " + UserDictionary.Words.LOCALE + " is null";
+
     private boolean hasWord(final String word, final Context context) {
-        final Cursor cursor;
-        // mLocale == "" indicates this is an entry for all languages. Here, mLocale can't
-        // be null at all (it's ensured by the updateLocale method).
-        if ("".equals(mLocale)) {
-            cursor = context.getContentResolver().query(UserDictionary.Words.CONTENT_URI,
-                      HAS_WORD_PROJECTION, HAS_WORD_SELECTION_ALL_LOCALES,
-                      new String[] { word }, null /* sort order */);
-        } else {
-            cursor = context.getContentResolver().query(UserDictionary.Words.CONTENT_URI,
-                      HAS_WORD_PROJECTION, HAS_WORD_SELECTION_ONE_LOCALE,
-                      new String[] { word, mLocale }, null /* sort order */);
-        }
-        try {
-            if (null == cursor) return false;
-            return cursor.getCount() > 0;
-        } finally {
-            if (null != cursor) cursor.close();
+        try (Cursor cursor = context.getContentResolver().query(UserDictionary.Words.CONTENT_URI,
+                HAS_WORD_PROJECTION, UserDictionary.Words.WORD + "=? AND "
+                        + UserDictionarySettingsUtils.getSelection(mLocale),
+                UserDictionarySettingsUtils.getSelectionArgs(mLocale, word),
+                null /* sort order */)) {
+            return cursor != null && cursor.getCount() > 0;
         }
     }
 
@@ -210,15 +195,9 @@ public class UserDictionaryAddWordContents {
         private final String mLocaleString;
         private final String mDescription;
 
-        public LocaleRenderer(final Context context, @Nullable final String localeString) {
+        public LocaleRenderer(final Context context, final String localeString) {
             mLocaleString = localeString;
-            if (null == localeString) {
-                mDescription = context.getString(R.string.user_dict_settings_more_languages);
-            } else if ("".equals(localeString)) {
-                mDescription = context.getString(R.string.user_dict_settings_all_languages);
-            } else {
-                mDescription = LocaleUtils.constructLocaleFromString(localeString).getDisplayName();
-            }
+            mDescription = UserDictionarySettingsUtils.getLocaleDisplayName(context, localeString);
         }
         @Override
         public String toString() {
@@ -227,44 +206,22 @@ public class UserDictionaryAddWordContents {
         public String getLocaleString() {
             return mLocaleString;
         }
-        // "More languages..." is null ; "All languages" is the empty string.
-        public boolean isMoreLanguages() {
-            return null == mLocaleString;
-        }
     }
 
-    private static void addLocaleDisplayNameToList(final Context context,
-            final ArrayList<LocaleRenderer> list, final String locale) {
-        if (null != locale) {
-            list.add(new LocaleRenderer(context, locale));
-        }
-    }
-
-    // Helper method to get the list of locales to display for this word
+    /** @return the languages to choose from, the current one first and "all languages" last */
     public ArrayList<LocaleRenderer> getLocalesList(final Activity activity) {
-        final TreeSet<String> locales = UserDictionaryList.getUserDictionaryLocalesSet(activity);
-        // Remove our locale if it's in, because we're always gonna put it at the top
-        locales.remove(mLocale); // mLocale may not be null
-        final String systemLocale = Locale.getDefault().toString();
-        // The system locale should be inside. We want it at the 2nd spot.
-        locales.remove(systemLocale); // system locale may not be null
-        locales.remove(""); // Remove the empty string if it's there
+        final LinkedHashSet<String> languages = new LinkedHashSet<>();
+        languages.add(mLocale);
+        final TreeSet<String> others = UserDictionaryList.getLanguages(activity);
+        if (others != null) {
+            others.remove("");
+            languages.addAll(others);
+        }
+        languages.add("");
         final ArrayList<LocaleRenderer> localesList = new ArrayList<>();
-        // Add the passed locale, then the system locale at the top of the list. Add an
-        // "all languages" entry at the bottom of the list.
-        addLocaleDisplayNameToList(activity, localesList, mLocale);
-        if (!systemLocale.equals(mLocale)) {
-            addLocaleDisplayNameToList(activity, localesList, systemLocale);
+        for (final String language : languages) {
+            localesList.add(new LocaleRenderer(activity, language));
         }
-        for (final String l : locales) {
-            // TODO: sort in unicode order
-            addLocaleDisplayNameToList(activity, localesList, l);
-        }
-        if (!"".equals(mLocale)) {
-            // If mLocale is "", then we already inserted the "all languages" item, so don't do it
-            addLocaleDisplayNameToList(activity, localesList, ""); // meaning: all languages
-        }
-        localesList.add(new LocaleRenderer(activity, null)); // meaning: select another locale
         return localesList;
     }
 

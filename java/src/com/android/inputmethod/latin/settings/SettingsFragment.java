@@ -27,7 +27,6 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.SharedPreferences.OnSharedPreferenceChangeListener;
-import android.content.pm.PackageManager;
 import android.content.res.Resources;
 import android.database.Cursor;
 import android.net.Uri;
@@ -46,7 +45,6 @@ import com.android.inputmethod.latin.AudioAndHapticFeedbackManager;
 import com.android.inputmethod.latin.R;
 import com.android.inputmethod.latin.RichInputMethodManager;
 import com.android.inputmethod.latin.userdictionary.UserDictionaryList;
-import com.android.inputmethod.latin.userdictionary.UserDictionarySettings;
 import com.android.inputmethod.latin.utils.ApplicationUtils;
 import com.android.inputmethod.latin.utils.FeedbackUtils;
 import com.android.inputmethod.latin.utils.SubtypeLocaleUtils;
@@ -64,7 +62,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
-import java.util.TreeSet;
 
 import javax.annotation.Nullable;
 
@@ -142,6 +139,8 @@ public final class SettingsFragment extends InputMethodSettingsFragment
         sStartedFragment = this;
         showWordlistProgress();
         updateVoiceInputKeyPreference();
+        // The personal dictionary changes it.
+        getActivity().getActionBar().setTitle(getPreferenceScreen().getTitle());
     }
 
     /**
@@ -178,7 +177,8 @@ public final class SettingsFragment extends InputMethodSettingsFragment
     public void onSharedPreferenceChanged(final SharedPreferences prefs, final String key) {
         final Context context = getActivity();
         if (context != null) {
-            if (Settings.PREF_SHOW_SUGGESTIONS.equals(key)) {
+            if (Settings.PREF_SHOW_SUGGESTIONS.equals(key)
+                    || Settings.PREF_KEY_USE_PERSONALIZED_DICTS.equals(key)) {
                 updateSuggestionsPreferences();
             }
             if (Settings.PREF_KEY_USE_PERSONALIZED_DICTS.equals(key) && !prefs.getBoolean(key, true)) {
@@ -204,8 +204,13 @@ public final class SettingsFragment extends InputMethodSettingsFragment
     private void updateSuggestionsPreferences() {
         final boolean showsSuggestions = getPreferenceManager().getSharedPreferences()
                 .getBoolean(Settings.PREF_SHOW_SUGGESTIONS, true);
+        final boolean learnsWords = getPreferenceManager().getSharedPreferences()
+                .getBoolean(Settings.PREF_KEY_USE_PERSONALIZED_DICTS, true);
         for (final Preference preference : mSuggestionsPreferences) {
-            if (showsSuggestions) {
+            // The learned words are deleted when learning is turned off.
+            final boolean isUsed = learnsWords
+                    || !Settings.PREF_CLEAR_LEARNED_WORDS.equals(preference.getKey());
+            if (showsSuggestions && isUsed) {
                 mSuggestionsParent.addPreference(preference);
             } else {
                 mSuggestionsParent.removePreference(preference);
@@ -255,29 +260,10 @@ public final class SettingsFragment extends InputMethodSettingsFragment
         });
     }
 
-    /**
-     * Opens our own personal dictionary editor if the system doesn't have one.
-     */
     private void setupPersonalDictionary() {
-        final Preference pref = findPreference(Settings.PREF_EDIT_PERSONAL_DICTIONARY);
-        final PackageManager pm = getActivity().getPackageManager();
-        if (pm.resolveActivity(pref.getIntent(), PackageManager.MATCH_DEFAULT_ONLY) != null) {
-            return;
-        }
-        final TreeSet<String> localeList =
-                UserDictionaryList.getUserDictionaryLocalesSet(getActivity());
-        if (localeList == null) {
-            // The locale list is null if and only if the user dictionary service is
-            // not present or disabled. In this case we need to remove the preference.
+        if (UserDictionaryList.getLanguages(getActivity()) == null) {
+            // The user dictionary service is not present or disabled.
             removePreference(Settings.PREF_EDIT_PERSONAL_DICTIONARY);
-        } else if (localeList.size() <= 1) {
-            pref.setFragment(UserDictionarySettings.class.getName());
-            // Without a locale {@link UserDictionarySettings} uses the current one.
-            if (localeList.size() == 1) {
-                pref.getExtras().putString("locale", localeList.first());
-            }
-        } else {
-            pref.setFragment(UserDictionaryList.class.getName());
         }
     }
 

@@ -341,6 +341,10 @@ mobile devices. [CHAR LIMIT=25] -->
          This resource is copied from packages/apps/Settings/res/values/strings.xml -->
     <!-- This resource is corresponding to msgid="4219243412325163003" -->
     <string name="user_dict_settings_delete">Delete</string>
+    <!-- Menu item that deletes all words of one language from the personal dictionary -->
+    <string name="user_dict_delete_all">Delete all words</string>
+    <!-- Asks whether to delete all words of one language. The title is the language. -->
+    <string name="user_dict_delete_all_question">Delete the words in this list (%1$,d) from the personal dictionary? Other apps that use it will no longer have them either. This can\'t be undone.</string>
     <!-- User dictionary settings. Index of the user dictionary [CHAR LIMIT=30]
          This resource is copied from packages/apps/Settings/res/values/strings.xml -->
     <!-- This resource is corresponding to msgid="5433275485499039199" -->

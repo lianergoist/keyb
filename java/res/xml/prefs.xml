@@ -79,10 +79,9 @@
             android:summary="@string/use_personalized_dicts_summary"
             android:defaultValue="true" />
         <PreferenceScreen
+            android:fragment="com.android.inputmethod.latin.userdictionary.UserDictionaryList"
             android:key="edit_personal_dictionary"
-            android:title="@string/edit_personal_dictionary">
-            <intent android:action="android.settings.USER_DICTIONARY_SETTINGS" />
-        </PreferenceScreen>
+            android:title="@string/edit_personal_dictionary" />
         <Preference
             android:key="clear_learned_words"
             android:title="@string/clear_learned_words" />

@@ -107,6 +107,8 @@
     <string name="user_dict_settings_all_languages" msgid="4423377540643689186">"For alle sprog"</string>
     <string name="user_dict_settings_more_languages" msgid="4436784162689712198">"Flere sprog..."</string>
     <string name="user_dict_settings_delete" msgid="7688033506773806537">"Slet"</string>
+    <string name="user_dict_delete_all">Slet alle ord</string>
+    <string name="user_dict_delete_all_question">Slet ordene på denne liste (%1$,d) fra den personlige ordbog? Andre apps, der bruger den, mister dem også. Det kan ikke fortrydes.</string>
     <string name="user_dict_fast_scroll_alphabet" msgid="6814045626833403178">" ABCDEFGHIJKLMNOPQRSTUVWXYZ"</string>
     <string name="prefs_keyboard_height_scale">"Tastaturets højde"</string>
     <string name="keyboard_theme_system">"Samme som systemet"</string>
