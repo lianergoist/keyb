@@ -55,11 +55,11 @@ public final class WordSuggestions {
         final LearnedWords mLearnedWords;
 
         Language(final Context context, final Locale locale) {
-            final WordDatabase database = WordDatabase.getInstance(context, locale);
+            final Context appContext = context.getApplicationContext();
             mLocale = locale;
             mUserDictionaryWords = new UserDictionaryWords(context, locale, sExecutor);
-            mFinder = new SuggestionFinder(database, mUserDictionaryWords);
-            mLearnedWords = new LearnedWords(database);
+            mFinder = new SuggestionFinder(appContext, locale, mUserDictionaryWords);
+            mLearnedWords = new LearnedWords(appContext, locale);
         }
     }
 
@@ -169,7 +169,7 @@ public final class WordSuggestions {
         void onWordlistLoaded(@Nullable WordlistImporter.Result result, @Nullable Exception e);
     }
 
-    /** Loads a word list in the background, replacing the current one for its language. */
+    /** Loads a word list in the background, replacing the current one for its locale. */
     public static void loadWordlist(final Context context,
             final WordlistImporter.StreamOpener opener, final WordlistCallback callback) {
         final Context appContext = context.getApplicationContext();
@@ -188,7 +188,7 @@ public final class WordSuggestions {
 
     /**
      * Finds out which word lists have been loaded.
-     * @param callback called on the main thread with the number of words in each language
+     * @param callback called on the main thread with the number of words for each locale
      */
     public static void getWordlists(final Context context,
             final Consumer<Map<Locale, Integer>> callback) {
@@ -199,7 +199,7 @@ public final class WordSuggestions {
             for (final WordDatabase database : WordDatabase.getAll(appContext)) {
                 final int size = database.getWordlistSize();
                 if (size > 0) {
-                    wordlists.put(database.mLanguage, size);
+                    wordlists.put(database.mLocale, size);
                 }
             }
             mainHandler.post(() -> callback.accept(wordlists));

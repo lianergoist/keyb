@@ -80,8 +80,8 @@ public final class WordlistImporter {
     }
 
     /**
-     * Replaces the word list of a language, keeping the learned words. The stream is read twice:
-     * once to find the frequency cut-off, once to import. Runs on the calling thread.
+     * Replaces the word list of a language or variant, keeping the learned words. The stream is
+     * read twice: once to find the frequency cut-off, once to import. Runs on the calling thread.
      */
     static Result load(final Context context, final StreamOpener opener,
             final ProgressListener listener) throws IOException {
@@ -91,9 +91,13 @@ public final class WordlistImporter {
         try (BufferedReader reader = openWordlist(opener, progress)) {
             final Locale locale = readHeader(reader);
             final WordDatabase database = WordDatabase.getInstance(context, locale);
+            final WordDatabase base = WordDatabase.getBase(context, locale);
             final int[] wordCount = new int[1];
             database.<IOException>inTransaction(db -> {
                 database.removeWordlist(db);
+                if (database != base) {
+                    database.copyLearnedWords(db, base);
+                }
                 final Inserter inserter = new Inserter(db, minFrequency);
                 String line;
                 while ((line = reader.readLine()) != null) {
@@ -106,7 +110,8 @@ public final class WordlistImporter {
                 }
                 database.setWordlistSize(db, wordCount[0]);
             });
-            return new Result(locale, wordCount[0]);
+            WordDatabase.onWordlistsChanged();
+            return new Result(database.mLocale, wordCount[0]);
         }
     }
 

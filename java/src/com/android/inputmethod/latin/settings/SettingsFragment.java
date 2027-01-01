@@ -49,6 +49,7 @@ import com.android.inputmethod.latin.userdictionary.UserDictionaryList;
 import com.android.inputmethod.latin.userdictionary.UserDictionarySettings;
 import com.android.inputmethod.latin.utils.ApplicationUtils;
 import com.android.inputmethod.latin.utils.FeedbackUtils;
+import com.android.inputmethod.latin.utils.SubtypeLocaleUtils;
 import com.android.inputmethod.latin.words.WordSuggestions;
 import com.android.inputmethod.latin.words.WordlistImporter;
 import com.android.inputmethodcommon.InputMethodSettingsFragment;
@@ -304,6 +305,10 @@ public final class SettingsFragment extends InputMethodSettingsFragment
         startActivityForResult(intent, REQUEST_PICK_WORDLIST);
     }
 
+    private static String getDisplayName(final Locale locale) {
+        return SubtypeLocaleUtils.getSubtypeLocaleDisplayNameInSystemLocale(locale.toString());
+    }
+
     /** Shows which languages have a word list. */
     private void updateWordlistSummary() {
         WordSuggestions.getWordlists(getActivity(), wordlists -> {
@@ -311,12 +316,12 @@ public final class SettingsFragment extends InputMethodSettingsFragment
                 return;
             }
             final StringBuilder summary = new StringBuilder();
-            wordlists.forEach((language, wordCount) -> {
+            wordlists.forEach((locale, wordCount) -> {
                 if (summary.length() > 0) {
                     summary.append('\n');
                 }
                 summary.append(getString(
-                        R.string.wordlist_summary, language.getDisplayLanguage(), wordCount));
+                        R.string.wordlist_summary, getDisplayName(locale), wordCount));
             });
             mWordlistPreference.setSummary(
                     summary.length() > 0 ? summary : getString(R.string.wordlist_none));
@@ -361,7 +366,7 @@ public final class SettingsFragment extends InputMethodSettingsFragment
                 setWordlistProgress(NOT_LOADING);
                 if (result != null) {
                     showToast(context, context.getString(R.string.wordlist_loaded,
-                            result.mLocale.getDisplayLanguage(), result.mWordCount));
+                            getDisplayName(result.mLocale), result.mWordCount));
                 } else if (e instanceof WordlistImporter.InvalidWordlistException) {
                     showToast(context, context.getString(R.string.wordlist_invalid));
                 } else {

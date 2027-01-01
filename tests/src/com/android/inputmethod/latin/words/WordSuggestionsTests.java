@@ -63,11 +63,14 @@ public class WordSuggestionsTests {
     @After
     public void tearDown() {
         for (final String language : new String[] { LANGUAGE, OTHER_LANGUAGE }) {
-            final WordDatabase database = WordDatabase.getInstance(mContext, new Locale(language));
-            database.inTransaction(database::removeWordlist);
-            database.clearLearnedWords();
-            database.restoreRemovedWords();
+            for (final WordDatabase database
+                    : WordDatabase.getAllOfLanguage(mContext, new Locale(language))) {
+                database.inTransaction(database::removeWordlist);
+                database.clearLearnedWords();
+                database.restoreRemovedWords();
+            }
         }
+        WordDatabase.onWordlistsChanged();
         mWordSuggestions.close();
     }
 
@@ -282,6 +285,58 @@ public class WordSuggestionsTests {
         TestWordlists.waitForBackgroundTasks();
         assertSuggestions(null, "h", "hest", "hus");
         assertSuggestions("min", "");
+    }
+
+    @Test
+    public void testVariantsHaveTheirOwnWordlists() throws Exception {
+        assertEquals(new Locale(LANGUAGE, "GB"), TestWordlists.load(
+                mContext, LANGUAGE + "_GB", " word=colour,f=100\n").mLocale);
+        // Any variant is better than none.
+        assertSuggestions(null, "co", "colour");
+        TestWordlists.load(mContext, LANGUAGE + "-US", " word=color,f=100\n");
+        TestWordlists.load(mContext, LANGUAGE, " word=cowl,f=100\n");
+        assertSuggestions(null, "co", "cowl");
+        mWordSuggestions.setLocale(mContext, new Locale(LANGUAGE, "GB"));
+        assertSuggestions(null, "co", "colour");
+        mWordSuggestions.setLocale(mContext, new Locale(LANGUAGE, "US"));
+        assertSuggestions(null, "co", "color");
+        mWordSuggestions.setLocale(mContext, new Locale(LANGUAGE, "IN"));
+        assertSuggestions(null, "co", "cowl");
+    }
+
+    @Test
+    public void testVariantsShareLearnedWords() throws Exception {
+        TestWordlists.load(mContext, LANGUAGE, " word=hat,f=100\n word=hen,f=90\n");
+        learn("min", "hybel", 2);
+        mWordSuggestions.removeSuggestion("hen", () -> {});
+        TestWordlists.waitForBackgroundTasks();
+        mWordSuggestions.setLocale(mContext, new Locale(LANGUAGE, "GB"));
+        // Is used at once, and has what was learned before it was loaded.
+        TestWordlists.load(mContext, LANGUAGE + "_GB", " word=hut,f=100\n word=hen,f=90\n");
+        assertSuggestions(null, "h", "hut", "hybel");
+        assertSuggestions("min", "", "hybel");
+
+        learn(null, "hytte", 3);
+        mWordSuggestions.unlearn("min", "hybel");
+        TestWordlists.waitForBackgroundTasks();
+        assertSuggestions(null, "h", "hut", "hytte");
+        mWordSuggestions.setLocale(mContext, new Locale(LANGUAGE));
+        assertSuggestions(null, "h", "hat", "hytte");
+
+        // Loading it again doesn't count the learned words twice.
+        TestWordlists.load(mContext, LANGUAGE + "_GB", " word=hyt,f=25\n");
+        mWordSuggestions.setLocale(mContext, new Locale(LANGUAGE, "GB"));
+        assertSuggestions(null, "h", "hytte", "hyt");
+        WordSuggestions.clearLearnedWords(mContext);
+        TestWordlists.waitForBackgroundTasks();
+        assertSuggestions(null, "h", "hyt");
+    }
+
+    @Test
+    public void testInvalidCountryIsIgnored() throws Exception {
+        assertEquals(new Locale(LANGUAGE), TestWordlists.load(
+                mContext, LANGUAGE + "_../../x", " word=hus,f=100\n").mLocale);
+        assertSuggestions(null, "h", "hus");
     }
 
     @Test

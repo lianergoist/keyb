@@ -23,15 +23,19 @@ import android.database.sqlite.SQLiteOpenHelper;
 import com.android.inputmethod.annotations.UsedForTesting;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
 /**
- * The words of one language. Words and word pairs (bigrams) either come from the word list that the
- * user has loaded (<code>from_list = 1</code>) or were learned from typing
- * (<code>user_count > 0</code>), or both.
+ * The words of one language, or of one country's variant of it. Words and word pairs (bigrams)
+ * either come from the word list that the user has loaded (<code>from_list = 1</code>) or were
+ * learned from typing (<code>user_count > 0</code>), or both.
+ *
+ * Each variant with a word list has a database of its own. What was learned is the same in all
+ * databases of a language, so that only one of them is needed to look up suggestions.
  */
 final class WordDatabase extends SQLiteOpenHelper {
     /** Learned words and pairs are only suggested once they have been typed this often. */
@@ -45,14 +49,17 @@ final class WordDatabase extends SQLiteOpenHelper {
 
     private static final Map<String, WordDatabase> sInstances = new HashMap<>();
 
-    final Locale mLanguage;
+    /** The databases that {@link #getForSuggestions} has chosen. */
+    private static final Map<Locale, WordDatabase> sForSuggestions = new HashMap<>();
+
+    final Locale mLocale;
 
     /**
-     * @return the database for the language of the locale. It is shared by all countries, and stays
-     * open for as long as the process lives.
+     * @return the database for the language and the country of the locale. It stays open for as
+     * long as the process lives.
      */
     static synchronized WordDatabase getInstance(final Context context, final Locale locale) {
-        final String name = sNamePrefix + getLanguage(locale) + NAME_SUFFIX;
+        final String name = sNamePrefix + getVariant(locale) + NAME_SUFFIX;
         WordDatabase database = sInstances.get(name);
         if (database == null) {
             database = new WordDatabase(context.getApplicationContext(), name, locale);
@@ -61,14 +68,68 @@ final class WordDatabase extends SQLiteOpenHelper {
         return database;
     }
 
-    /** @return the databases of all languages that have been used. */
+    /** @return the database of the language itself, which always has what was learned. */
+    static WordDatabase getBase(final Context context, final Locale locale) {
+        return getInstance(context, new Locale(locale.getLanguage()));
+    }
+
+    /** @return the base database of the language, followed by those of its variants. */
+    static List<WordDatabase> getAllOfLanguage(final Context context, final Locale locale) {
+        final ArrayList<WordDatabase> databases = new ArrayList<>();
+        final WordDatabase base = getBase(context, locale);
+        databases.add(base);
+        for (final WordDatabase database : getAll(context)) {
+            if (database != base && getLanguage(database.mLocale).equals(getLanguage(locale))) {
+                databases.add(database);
+            }
+        }
+        return databases;
+    }
+
+    /**
+     * @return the database with the word list that fits the locale best: the one of its country,
+     * else the one of the language, else the one of any other country
+     */
+    static synchronized WordDatabase getForSuggestions(final Context context,
+            final Locale locale) {
+        WordDatabase best = sForSuggestions.get(locale);
+        if (best == null) {
+            final List<WordDatabase> databases = getAllOfLanguage(context, locale);
+            best = databases.get(0);
+            final String variant = getVariant(locale);
+            for (final WordDatabase database : databases) {
+                if (database.getWordlistSize() == 0) {
+                    continue;
+                }
+                if (getVariant(database.mLocale).equals(variant)) {
+                    best = database;
+                    break;
+                }
+                if (best.getWordlistSize() == 0) {
+                    best = database;
+                }
+            }
+            sForSuggestions.put(locale, best);
+        }
+        return best;
+    }
+
+    /** Has to be called after a word list has been added or removed. */
+    static synchronized void onWordlistsChanged() {
+        sForSuggestions.clear();
+    }
+
+    /** @return the databases of all languages and variants that have been used. */
     static List<WordDatabase> getAll(final Context context) {
         final ArrayList<WordDatabase> databases = new ArrayList<>();
-        for (final String name : context.databaseList()) {
+        final String[] names = context.databaseList();
+        Arrays.sort(names);
+        for (final String name : names) {
             if (name.startsWith(sNamePrefix) && name.endsWith(NAME_SUFFIX)) {
-                final String language = name.substring(
-                        sNamePrefix.length(), name.length() - NAME_SUFFIX.length());
-                databases.add(getInstance(context, new Locale(language)));
+                final String[] variant = name.substring(
+                        sNamePrefix.length(), name.length() - NAME_SUFFIX.length()).split("_", 2);
+                databases.add(getInstance(context,
+                        new Locale(variant[0], variant.length > 1 ? variant[1] : "")));
             }
         }
         return databases;
@@ -83,6 +144,15 @@ final class WordDatabase extends SQLiteOpenHelper {
             context.deleteDatabase(database.getDatabaseName());
         }
         sInstances.clear();
+        sForSuggestions.clear();
+    }
+
+    /** @return the language, followed by the country if there is a valid one */
+    private static String getVariant(final Locale locale) {
+        final String language = getLanguage(locale);
+        final String country = locale.getCountry();
+        // This becomes a file name, and the country may come from a file that the user has loaded.
+        return country.matches("[A-Z]{2}|[0-9]{3}") ? language + "_" + country : language;
     }
 
     private static String getLanguage(final Locale locale) {
@@ -98,7 +168,9 @@ final class WordDatabase extends SQLiteOpenHelper {
 
     private WordDatabase(final Context context, final String name, final Locale locale) {
         super(context, name, null /* factory */, VERSION);
-        mLanguage = new Locale(locale.getLanguage());
+        mLocale = getVariant(locale).contains("_")
+                ? new Locale(locale.getLanguage(), locale.getCountry())
+                : new Locale(locale.getLanguage());
         // Lets words be looked up while a word list is being loaded.
         setWriteAheadLoggingEnabled(true);
     }
@@ -145,6 +217,33 @@ final class WordDatabase extends SQLiteOpenHelper {
         db.execSQL("DELETE FROM bigrams WHERE user_count = 0");
         db.execSQL("UPDATE bigrams SET freq = 0, from_list = 0");
         db.execSQL("DELETE FROM info");
+    }
+
+    /**
+     * Copies everything that was learned from typing. This database must not have a word list yet.
+     */
+    void copyLearnedWords(final SQLiteDatabase db, final WordDatabase source) {
+        copyTable(db, source, "words", "word, word_lower, user_count", "user_count > 0");
+        copyTable(db, source, "bigrams", "prev, next, next_lower, user_count", "user_count > 0");
+        copyTable(db, source, "removed_words", "word_lower", "1");
+    }
+
+    private static void copyTable(final SQLiteDatabase db, final WordDatabase source,
+            final String table, final String columns, final String condition) {
+        db.execSQL("DELETE FROM " + table);
+        final String insert = "INSERT INTO " + table + " (" + columns + ") VALUES ("
+                + columns.replaceAll("\\w+", "?") + ")";
+        try (Cursor cursor = source.getReadableDatabase().rawQuery(
+                "SELECT " + columns + " FROM " + table + " WHERE " + condition, null)) {
+            final Object[] values = new Object[cursor.getColumnCount()];
+            while (cursor.moveToNext()) {
+                for (int i = 0; i < values.length; i++) {
+                    values[i] = cursor.getType(i) == Cursor.FIELD_TYPE_INTEGER
+                            ? (Object)cursor.getLong(i) : cursor.getString(i);
+                }
+                db.execSQL(insert, values);
+            }
+        }
     }
 
     /** Forgets everything that was learned from typing. */

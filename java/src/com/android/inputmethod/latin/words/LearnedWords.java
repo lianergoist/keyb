@@ -14,17 +14,31 @@
 
 package com.android.inputmethod.latin.words;
 
+import android.content.Context;
 import android.database.DatabaseUtils;
 import android.database.sqlite.SQLiteDatabase;
 
+import java.util.Locale;
+
 import javax.annotation.Nullable;
 
-/** Stores what was learned from typing. Runs on the calling thread. */
+/**
+ * Stores what was learned from typing, in all databases of the language. Runs on the calling
+ * thread.
+ */
 final class LearnedWords {
-    private final WordDatabase mDatabase;
+    private final Context mContext;
+    private final Locale mLocale;
 
-    LearnedWords(final WordDatabase database) {
-        mDatabase = database;
+    LearnedWords(final Context context, final Locale locale) {
+        mContext = context;
+        mLocale = locale;
+    }
+
+    private void inTransactions(final WordDatabase.Transaction<RuntimeException> transaction) {
+        for (final WordDatabase database : WordDatabase.getAllOfLanguage(mContext, mLocale)) {
+            database.inTransaction(transaction);
+        }
     }
 
     /**
@@ -34,7 +48,7 @@ final class LearnedWords {
      */
     void addWord(@Nullable final String previousWord, final String word,
             final boolean wasAutoCapitalized) {
-        mDatabase.inTransaction(db -> {
+        inTransactions(db -> {
             final String storedWord = getStoredForm(db, word, wasAutoCapitalized);
             final String normalizedWord = WordUtils.normalize(storedWord);
             db.execSQL("INSERT OR IGNORE INTO words (word, word_lower) VALUES (?, ?)",
@@ -53,7 +67,7 @@ final class LearnedWords {
 
     /** Takes back that a word was typed, as it is being deleted or corrected. */
     void unlearnWord(@Nullable final String previousWord, final String word) {
-        mDatabase.inTransaction(db -> {
+        inTransactions(db -> {
             // It may have been stored in lowercase, see {@link #getStoredForm}.
             final String storedWord = isLearned(db, word) ? word : WordUtils.normalize(word);
             final String[] args = { storedWord };
@@ -73,9 +87,9 @@ final class LearnedWords {
 
     /** Stops suggesting a word, whether it comes from the word list or was learned. */
     void removeWord(final String word) {
-        mDatabase.getWritableDatabase().execSQL(
+        inTransactions(db -> db.execSQL(
                 "INSERT OR IGNORE INTO removed_words (word_lower) VALUES (?)",
-                new String[] { WordUtils.normalize(word) });
+                new String[] { WordUtils.normalize(word) }));
     }
 
     /** Learns "The" at the start of a sentence as "the", but keeps names as they are. */

@@ -14,6 +14,7 @@
 
 package com.android.inputmethod.latin.words;
 
+import android.content.Context;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 
@@ -21,6 +22,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 import javax.annotation.Nullable;
@@ -46,11 +48,14 @@ final class SuggestionFinder {
             + WordDatabase.MIN_USER_COUNT_TO_SUGGEST + ")";
     private static final String NOT_REMOVED = "NOT IN (SELECT word_lower FROM removed_words)";
 
-    private final WordDatabase mDatabase;
+    private final Context mContext;
+    private final Locale mLocale;
     private final UserDictionaryWords mUserDictionaryWords;
 
-    SuggestionFinder(final WordDatabase database, final UserDictionaryWords userDictionaryWords) {
-        mDatabase = database;
+    SuggestionFinder(final Context context, final Locale locale,
+            final UserDictionaryWords userDictionaryWords) {
+        mContext = context;
+        mLocale = locale;
         mUserDictionaryWords = userDictionaryWords;
     }
 
@@ -60,7 +65,9 @@ final class SuggestionFinder {
      * @return the best suggestions, the best one first
      */
     List<String> find(@Nullable final String previousWord, final String prefix, final int limit) {
-        final SQLiteDatabase db = mDatabase.getReadableDatabase();
+        // May change when a word list is loaded.
+        final WordDatabase database = WordDatabase.getForSuggestions(mContext, mLocale);
+        final SQLiteDatabase db = database.getReadableDatabase();
         final String prev = WordUtils.isValidWord(previousWord)
                 ? WordUtils.normalize(previousWord) : null;
         final HashMap<String, Integer> scores = new HashMap<>();
@@ -68,7 +75,7 @@ final class SuggestionFinder {
             if (prev != null) {
                 addPredictions(db, prev, scores);
             }
-            return rank(scores, limit);
+            return rank(database, scores, limit);
         }
 
         final String normalizedPrefix = WordUtils.normalize(prefix);
@@ -77,7 +84,7 @@ final class SuggestionFinder {
             addPairCompletions(db, prev, normalizedPrefix, scores);
         }
         mUserDictionaryWords.addCompletions(normalizedPrefix, scores);
-        final List<String> ranked = rank(scores, limit);
+        final List<String> ranked = rank(database, scores, limit);
 
         // Always offer the typed word itself when it is a known word.
         final String typedWord = findKnownWord(db, normalizedPrefix);
@@ -91,7 +98,8 @@ final class SuggestionFinder {
         return ranked;
     }
 
-    private List<String> rank(final Map<String, Integer> scores, final int limit) {
+    private static List<String> rank(final WordDatabase database,
+            final Map<String, Integer> scores, final int limit) {
         final ArrayList<Map.Entry<String, Integer>> entries = new ArrayList<>(scores.entrySet());
         entries.sort((a, b) -> {
             final int order = Integer.compare(b.getValue(), a.getValue());
@@ -105,7 +113,7 @@ final class SuggestionFinder {
             }
             final String word = entry.getKey();
             // The words of the personal dictionary haven't been checked by a query.
-            if (seen.add(WordUtils.normalize(word)) && !mDatabase.isRemoved(word)) {
+            if (seen.add(WordUtils.normalize(word)) && !database.isRemoved(word)) {
                 ranked.add(word);
             }
         }
