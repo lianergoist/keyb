@@ -31,8 +31,6 @@
     <string name="settings_screen_correction" msgid="5457740749558200546">"​ການ​ແປງ​ຄຳ​ໃຫ້​ຖືກ​ຕ້ອງ"</string>
     <string name="settings_screen_theme" msgid="6744206826660778092">"ຮູບແບບສີສັນ"</string>
     <string name="use_personalized_dicts" msgid="7400413665774169711">"ຄຳແນະນຳຕາມການນຳໃຊ້ຂອງທ່ານ"</string>
-    <string name="use_double_space_period" msgid="7172135098923900609">"ຍະຫວ່າງສອງເທື່ອເພື່ອໃສ່ຈ້ຳເມັດ"</string>
-    <string name="use_double_space_period_summary" msgid="7812112507596640969">"ກົດທີ່ປຸ່ມຍະຫວ່າງສອງເທື່ອເພື່ອໃສ່ຈ້ຳເມັດແລ້ວຕາມດ້ວຍການຍະຫວ່າງ"</string>
     <string name="auto_cap" msgid="525628419128036324">"ເຮັດໂຕພິມໃຫຍ່ອັດຕະໂນມັດ"</string>
     <string name="auto_cap_summary" msgid="1688974089712873396">"ເຮັດໂຕພິມໃຫຍ່ໃຫ້ໂຕອັກສອນທຳອິດຂອງແຕ່ລໃນປະໂຫຍກ"</string>
     <string name="edit_personal_dictionary" msgid="7587143150525708396">"ວັດຈະນານຸກົມສ່ວນຕົວ"</string>

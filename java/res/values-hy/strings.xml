@@ -31,8 +31,6 @@
     <string name="settings_screen_correction" msgid="5457740749558200546">"Տեքստի ուղղում"</string>
     <string name="settings_screen_theme" msgid="6744206826660778092">"Թեմա"</string>
     <string name="use_personalized_dicts" msgid="7400413665774169711">"Անհատականացված հուշումներ"</string>
-    <string name="use_double_space_period" msgid="7172135098923900609">"Կրկնաբացատով վերջակետ"</string>
-    <string name="use_double_space_period_summary" msgid="7812112507596640969">"Բացատի ստեղնի կրկնակի հպումը բացատից հետո վերջակետ է դնում"</string>
     <string name="auto_cap" msgid="525628419128036324">"Ավտոմատ գլխատառացում"</string>
     <string name="auto_cap_summary" msgid="1688974089712873396">"Մեծատառով գրել յուրաքանչյուր նախադասության առաջին բառը"</string>
     <string name="edit_personal_dictionary" msgid="7587143150525708396">"Անհատական բառարան"</string>

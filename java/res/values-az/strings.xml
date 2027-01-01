@@ -31,8 +31,6 @@
     <string name="settings_screen_correction" msgid="5457740749558200546">"Mətn korreksiyası"</string>
     <string name="settings_screen_theme" msgid="6744206826660778092">"Tema"</string>
     <string name="use_personalized_dicts" msgid="7400413665774169711">"Fərdiləşmiş təkliflər"</string>
-    <string name="use_double_space_period" msgid="7172135098923900609">"İkili boşluq periodu"</string>
-    <string name="use_double_space_period_summary" msgid="7812112507596640969">"Boşluqdakı iki klik boşluqdan sonra pauza daxil edir"</string>
     <string name="auto_cap" msgid="525628419128036324">"Avtomatik böyük hərfləşmə"</string>
     <string name="auto_cap_summary" msgid="1688974089712873396">"Hər cümlənin ilk sözünü böyük hərflə yaz"</string>
     <string name="edit_personal_dictionary" msgid="7587143150525708396">"Şəxsi lüğət"</string>

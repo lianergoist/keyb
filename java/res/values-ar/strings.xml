@@ -31,8 +31,6 @@
     <string name="settings_screen_correction" msgid="5457740749558200546">"تصحيح النص"</string>
     <string name="settings_screen_theme" msgid="6744206826660778092">"المظهر"</string>
     <string name="use_personalized_dicts" msgid="7400413665774169711">"اقتراحات مخصصة"</string>
-    <string name="use_double_space_period" msgid="7172135098923900609">"نقطة المسافة المزدوجة"</string>
-    <string name="use_double_space_period_summary" msgid="7812112507596640969">"يؤدي النقر مرّتين على مفتاح المسافة إلى إدخال نقطة متبوعة بمسافة"</string>
     <string name="auto_cap" msgid="525628419128036324">"أحرف كبيرة تلقائيًا"</string>
     <string name="auto_cap_summary" msgid="1688974089712873396">"كتابة الحرف الأول من كل جملة بحرف كبير"</string>
     <string name="edit_personal_dictionary" msgid="7587143150525708396">"القاموس الشخصي"</string>

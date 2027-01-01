@@ -31,8 +31,6 @@
     <string name="settings_screen_correction" msgid="5457740749558200546">"পাঠ শুধৰণি"</string>
     <string name="settings_screen_theme" msgid="6744206826660778092">"থীম"</string>
     <string name="use_personalized_dicts" msgid="7400413665774169711">"ব্যক্তিগতকৰণ কৰা পৰামর্শসমূহ"</string>
-    <string name="use_double_space_period" msgid="7172135098923900609">"দুবাৰ স্পেচবাৰ টিপি দাড়ি দিয়াৰ সুবিধা"</string>
-    <string name="use_double_space_period_summary" msgid="7812112507596640969">"স্পেচবাৰত দুবাৰ টিপিলে এডাল দাড়ি বহুৱাই তাৰ পিছত এটা স্পেচ ভৰায়"</string>
     <string name="auto_cap" msgid="525628419128036324">"স্বয়ং-বৰফলাকৰণ"</string>
     <string name="auto_cap_summary" msgid="1688974089712873396">"প্ৰতিটো বাক্যৰ প্ৰথমটো শব্দৰ প্ৰথম আখৰটো বৰফলাৰ কৰক"</string>
     <string name="edit_personal_dictionary" msgid="7587143150525708396">"ব্যক্তিগত অভিধান"</string>

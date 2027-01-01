@@ -31,8 +31,6 @@
     <string name="settings_screen_correction" msgid="5457740749558200546">"వచన సవరణ"</string>
     <string name="settings_screen_theme" msgid="6744206826660778092">"థీమ్"</string>
     <string name="use_personalized_dicts" msgid="7400413665774169711">"వ్యక్తిగతీకరించబడిన సూచనలు"</string>
-    <string name="use_double_space_period" msgid="7172135098923900609">"రెండు-అంతరాల చుక్క గుర్తు"</string>
-    <string name="use_double_space_period_summary" msgid="7812112507596640969">"స్పేస్ బార్‌పై రెండుసార్లు నొక్కడం వలన చుక్క, దాని ప్రక్కన అంతరం చొప్పించబడుతుంది"</string>
     <string name="auto_cap" msgid="525628419128036324">"స్వీయ-పెద్ద అక్షరాలు"</string>
     <string name="auto_cap_summary" msgid="1688974089712873396">"ప్రతి వాక్యంలో మొదటి అక్షరాన్ని పెద్ద అక్షరం చేయి"</string>
     <string name="edit_personal_dictionary" msgid="7587143150525708396">"వ్యక్తిగత నిఘంటువు"</string>

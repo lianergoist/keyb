@@ -31,8 +31,6 @@
     <string name="settings_screen_correction" msgid="5457740749558200546">"Testu-zuzenketa"</string>
     <string name="settings_screen_theme" msgid="6744206826660778092">"Gaia"</string>
     <string name="use_personalized_dicts" msgid="7400413665774169711">"Iradokizun pertsonalizatuak"</string>
-    <string name="use_double_space_period" msgid="7172135098923900609">"Zuriune bikoitzarekin puntu"</string>
-    <string name="use_double_space_period_summary" msgid="7812112507596640969">"Zuriune-tekla bi aldiz sakatuta, puntua eta zuriunea txertatzen dira"</string>
     <string name="auto_cap" msgid="525628419128036324">"Maiuskula automatikoak"</string>
     <string name="auto_cap_summary" msgid="1688974089712873396">"Ezarri esaldi bakoitzaren lehenengo hizkia maiuskulaz"</string>
     <string name="edit_personal_dictionary" msgid="7587143150525708396">"Hiztegi pertsonala"</string>

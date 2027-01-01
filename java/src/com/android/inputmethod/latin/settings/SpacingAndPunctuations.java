@@ -22,7 +22,6 @@ import com.android.inputmethod.annotations.UsedForTesting;
 import com.android.inputmethod.keyboard.internal.MoreKeySpec;
 import com.android.inputmethod.latin.PunctuationSuggestions;
 import com.android.inputmethod.latin.R;
-import com.android.inputmethod.latin.common.Constants;
 import com.android.inputmethod.latin.common.StringUtils;
 
 import java.util.Arrays;
@@ -38,7 +37,6 @@ public final class SpacingAndPunctuations {
     private final int mSentenceSeparator;
     private final int mAbbreviationMarker;
     private final int[] mSortedSentenceTerminators;
-    public final String mSentenceSeparatorAndSpace;
     public final boolean mCurrentLanguageHasSpaces;
     public final boolean mUsesAmericanTypography;
     public final boolean mUsesGermanRules;
@@ -61,8 +59,6 @@ public final class SpacingAndPunctuations {
                 res.getString(R.string.symbols_sentence_terminators));
         mSentenceSeparator = res.getInteger(R.integer.sentence_separator);
         mAbbreviationMarker = res.getInteger(R.integer.abbreviation_marker);
-        mSentenceSeparatorAndSpace = new String(new int[] {
-                mSentenceSeparator, Constants.CODE_SPACE }, 0, 2);
         mCurrentLanguageHasSpaces = res.getBoolean(R.bool.current_language_has_spaces);
         final Locale locale = res.getConfiguration().locale;
         // Heuristic: we use American Typography rules because it's the most common rules for all
@@ -86,7 +82,6 @@ public final class SpacingAndPunctuations {
         mSuggestPuncList = model.mSuggestPuncList;
         mSentenceSeparator = model.mSentenceSeparator;
         mAbbreviationMarker = model.mAbbreviationMarker;
-        mSentenceSeparatorAndSpace = model.mSentenceSeparatorAndSpace;
         mCurrentLanguageHasSpaces = model.mCurrentLanguageHasSpaces;
         mUsesAmericanTypography = model.mUsesAmericanTypography;
         mUsesGermanRules = model.mUsesGermanRules;
@@ -142,8 +137,6 @@ public final class SpacingAndPunctuations {
         sb.append("" + mSuggestPuncList);
         sb.append("\n   mSentenceSeparator = ");
         sb.append("" + mSentenceSeparator);
-        sb.append("\n   mSentenceSeparatorAndSpace = ");
-        sb.append("" + mSentenceSeparatorAndSpace);
         sb.append("\n   mCurrentLanguageHasSpaces = ");
         sb.append("" + mCurrentLanguageHasSpaces);
         sb.append("\n   mUsesAmericanTypography = ");

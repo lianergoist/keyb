@@ -18,13 +18,11 @@
 
 package com.android.inputmethod.latin;
 
-import android.text.TextUtils;
 import android.view.inputmethod.BaseInputConnection;
 
 import androidx.test.filters.LargeTest;
 
 import com.android.inputmethod.latin.common.Constants;
-import com.android.inputmethod.latin.settings.Settings;
 import com.android.inputmethod.latin.words.TestWordlists;
 
 @LargeTest
@@ -161,106 +159,12 @@ public class InputLogicTests extends InputTestsBase {
     }
 
     public void testDoubleSpace() {
-        // U+1F607 is an emoji
-        final String[] STRINGS_TO_TYPE =
-                new String[] { "this   ", "a+  ", "\u1F607  ", "..  ", ")  ", "(  ", "%  " };
-        final String[] EXPECTED_RESULTS =
-                new String[] { "this.  ", "a+. ", "\u1F607. ", "..  ", "). ", "(  ", "%. " };
-        verifyDoubleSpace(STRINGS_TO_TYPE, EXPECTED_RESULTS);
-    }
-
-    public void testDoubleSpaceHindi() {
-        changeLanguage("hi");
-        // U+1F607 is an emoji
-        final String[] STRINGS_TO_TYPE =
-                new String[] { "this   ", "a+  ", "\u1F607  ", "||  ", ")  ", "(  ", "%  " };
-        final String[] EXPECTED_RESULTS =
-                new String[] { "this|  ", "a+| ", "\u1F607| ", "||  ", ")| ", "(  ", "%| " };
-        verifyDoubleSpace(STRINGS_TO_TYPE, EXPECTED_RESULTS);
-    }
-
-    private void verifyDoubleSpace(String[] stringsToType, String[] expectedResults) {
-        // Set default pref just in case
-        setBooleanPreference(Settings.PREF_KEY_USE_DOUBLE_SPACE_PERIOD, true, true);
-        for (int i = 0; i < stringsToType.length; ++i) {
-            mEditText.setText("");
-            type(stringsToType[i]);
-            assertEquals("double space processing", expectedResults[i],
-                    mEditText.getText().toString());
-        }
-    }
-
-    public void testCancelDoubleSpaceEnglish() {
         final String STRING_TO_TYPE = "this  ";
-        final String EXPECTED_RESULT = "this ";
         type(STRING_TO_TYPE);
+        assertEquals("two spaces stay two spaces", STRING_TO_TYPE,
+                mEditText.getText().toString());
         type(Constants.CODE_DELETE);
-        assertEquals("double space make a period", EXPECTED_RESULT, mEditText.getText().toString());
-    }
-
-    public void testCancelDoubleSpaceHindi() {
-        changeLanguage("hi");
-        final String STRING_TO_TYPE = "this  ";
-        final String EXPECTED_RESULT = "this ";
-        type(STRING_TO_TYPE);
-        type(Constants.CODE_DELETE);
-        assertEquals("double space make a period", EXPECTED_RESULT, mEditText.getText().toString());
-    }
-
-    private void testDoubleSpacePeriodWithSettings(final boolean expectsPeriod,
-            final Object... settingsKeysValues) {
-        final Object[] oldSettings = new Object[settingsKeysValues.length / 2];
-        final String STRING_WITHOUT_PERIOD = "this  ";
-        final String STRING_WITH_PERIOD = "this. ";
-        final String EXPECTED_RESULT = expectsPeriod ? STRING_WITH_PERIOD : STRING_WITHOUT_PERIOD;
-        try {
-            for (int i = 0; i < settingsKeysValues.length; i += 2) {
-                if (settingsKeysValues[i + 1] instanceof String) {
-                    oldSettings[i / 2] = setStringPreference((String)settingsKeysValues[i],
-                            (String)settingsKeysValues[i + 1], "0");
-                } else {
-                    oldSettings[i / 2] = setBooleanPreference((String)settingsKeysValues[i],
-                            (Boolean)settingsKeysValues[i + 1], false);
-                }
-            }
-            mLatinIME.loadSettings();
-            mEditText.setText("");
-            type(STRING_WITHOUT_PERIOD);
-            assertEquals("double-space-to-period with specific settings "
-                    + TextUtils.join(" ", settingsKeysValues),
-                    EXPECTED_RESULT, mEditText.getText().toString());
-        } finally {
-            // Restore old settings
-            for (int i = 0; i < settingsKeysValues.length; i += 2) {
-                if (null == oldSettings[i / 2]) {
-                    break;
-                } if (oldSettings[i / 2] instanceof String) {
-                    setStringPreference((String)settingsKeysValues[i], (String)oldSettings[i / 2],
-                            "");
-                } else {
-                    setBooleanPreference((String)settingsKeysValues[i], (Boolean)oldSettings[i / 2],
-                            false);
-                }
-            }
-        }
-    }
-
-    public void testDoubleSpacePeriod() {
-        // Reset settings to default, else these tests will go flaky.
-        setBooleanPreference(Settings.PREF_SHOW_SUGGESTIONS, true, true);
-        setBooleanPreference(Settings.PREF_KEY_USE_DOUBLE_SPACE_PERIOD, true, true);
-        testDoubleSpacePeriodWithSettings(true);
-        // "Suggestion visibility" to off
-        testDoubleSpacePeriodWithSettings(true, Settings.PREF_SHOW_SUGGESTIONS, false);
-        // "Suggestion visibility" to on
-        testDoubleSpacePeriodWithSettings(true, Settings.PREF_SHOW_SUGGESTIONS, true);
-
-        // "Double-space period" to "off"
-        testDoubleSpacePeriodWithSettings(false, Settings.PREF_KEY_USE_DOUBLE_SPACE_PERIOD, false);
-
-        // "Suggestion visibility" and "Double-space period" to "off"
-        testDoubleSpacePeriodWithSettings(false, Settings.PREF_SHOW_SUGGESTIONS, false,
-                Settings.PREF_KEY_USE_DOUBLE_SPACE_PERIOD, false);
+        assertEquals("backspace after two spaces", "this ", mEditText.getText().toString());
     }
 
     public void testBackspaceAtStart() {
@@ -461,20 +365,6 @@ public class InputLogicTests extends InputTestsBase {
         final SuggestedWords suggestedWords = mLatinIME.getSuggestedWordsForTest();
         assertEquals("predictions after space", "Obama",
                 suggestedWords.size() > 0 ? suggestedWords.getWord(0) : null);
-    }
-
-    public void testPredictionsWithDoubleSpaceToPeriod() {
-        final String WORD_TO_TYPE = "Barack  ";
-        type(WORD_TO_TYPE);
-        sleep(DELAY_TO_WAIT_FOR_PREDICTIONS_MILLIS);
-        runMessages();
-
-        type(Constants.CODE_DELETE);
-        sleep(DELAY_TO_WAIT_FOR_PREDICTIONS_MILLIS);
-        runMessages();
-
-        assertEquals("predictions after cancel double-space-to-period", "Obama",
-                mLatinIME.getSuggestedWordsForTest().getWord(0));
     }
 
     public void testPredictionsAfterManualPick() {

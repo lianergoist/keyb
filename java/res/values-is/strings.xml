@@ -31,8 +31,6 @@
     <string name="settings_screen_correction" msgid="5457740749558200546">"Textaleiðrétting"</string>
     <string name="settings_screen_theme" msgid="6744206826660778092">"Þema"</string>
     <string name="use_personalized_dicts" msgid="7400413665774169711">"Persónulegar tillögur"</string>
-    <string name="use_double_space_period" msgid="7172135098923900609">"Punktur við tvöfalt bil"</string>
-    <string name="use_double_space_period_summary" msgid="7812112507596640969">"Ef ýtt er tvisvar á bilslána er settur inn punktur og svo bil"</string>
     <string name="auto_cap" msgid="525628419128036324">"Sjálfvirkir hástafir"</string>
     <string name="auto_cap_summary" msgid="1688974089712873396">"Setja hástaf í upphaf hverrar málsgreinar"</string>
     <string name="edit_personal_dictionary" msgid="7587143150525708396">"Sérsniðin orðabók"</string>

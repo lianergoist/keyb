@@ -46,11 +46,6 @@
             android:summary="@string/auto_cap_summary"
             android:defaultValue="true" />
         <SwitchPreference
-            android:key="pref_key_use_double_space_period"
-            android:title="@string/use_double_space_period"
-            android:summary="@string/use_double_space_period_summary"
-            android:defaultValue="true" />
-        <SwitchPreference
             android:key="pref_voice_input_key"
             android:title="@string/voice_input"
             android:defaultValue="true" />

@@ -31,8 +31,6 @@
     <string name="settings_screen_correction" msgid="5457740749558200546">"ಪಠ್ಯ ತಿದ್ದುಪಡಿ"</string>
     <string name="settings_screen_theme" msgid="6744206826660778092">"ಥೀಮ್"</string>
     <string name="use_personalized_dicts" msgid="7400413665774169711">"ವೈಯುಕ್ತೀಕರಿಸಿದ ಸಲಹೆಗಳು"</string>
-    <string name="use_double_space_period" msgid="7172135098923900609">"ಡಬಲ್-ಸ್ಪೇಸ್ ವಿರಾಮ"</string>
-    <string name="use_double_space_period_summary" msgid="7812112507596640969">"ಸ್ಪೇಸ್‌ಬಾರ್ ಮೇಲೆ ಡಬಲ್ ಟ್ಯಾಪ್ ಮಾಡುವುದರಿಂದ ಸ್ಪೇಸ್ ನಂತರ ವಿರಾಮವನ್ನು ಸೇರಿಸುತ್ತದೆ"</string>
     <string name="auto_cap" msgid="525628419128036324">"ಸ್ವಯಂ-ದೊಡ್ಡಕ್ಷರ"</string>
     <string name="auto_cap_summary" msgid="1688974089712873396">"ಪ್ರತಿ ವಾಕ್ಯದ ಮೊದಲ ಅಕ್ಷರವನ್ನು ದೊಡ್ಡಕ್ಷರಗೊಳಿಸು"</string>
     <string name="edit_personal_dictionary" msgid="7587143150525708396">"ವೈಯಕ್ತಿಕ ನಿಘಂಟು"</string>

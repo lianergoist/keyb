@@ -31,8 +31,6 @@
     <string name="settings_screen_correction" msgid="5457740749558200546">"文字更正"</string>
     <string name="settings_screen_theme" msgid="6744206826660778092">"主題背景"</string>
     <string name="use_personalized_dicts" msgid="7400413665774169711">"個人化建議"</string>
-    <string name="use_double_space_period" msgid="7172135098923900609">"連按兩下空白鍵插入句號"</string>
-    <string name="use_double_space_period_summary" msgid="7812112507596640969">"只要連續輕按兩下空白鍵，即可插入句號並在後面加入空格"</string>
     <string name="auto_cap" msgid="525628419128036324">"自動大寫"</string>
     <string name="auto_cap_summary" msgid="1688974089712873396">"每句首個字詞大寫"</string>
     <string name="edit_personal_dictionary" msgid="7587143150525708396">"個人字典"</string>

@@ -31,8 +31,6 @@
     <string name="settings_screen_correction" msgid="5457740749558200546">"Выпраўленне тэксту"</string>
     <string name="settings_screen_theme" msgid="6744206826660778092">"Тэма"</string>
     <string name="use_personalized_dicts" msgid="7400413665774169711">"Персанальныя прапановы"</string>
-    <string name="use_double_space_period" msgid="7172135098923900609">"Падвойны iнтэрвал"</string>
-    <string name="use_double_space_period_summary" msgid="7812112507596640969">"Падвойнае нацiсканне на клавішу прабелу ўстаўляе кропку з наступным прабелам"</string>
     <string name="auto_cap" msgid="525628419128036324">"Аўтаматычна рабіць літары вялікімі"</string>
     <string name="auto_cap_summary" msgid="1688974089712873396">"Пісаць з загалоўнай літары першае слова ў кожным сказе"</string>
     <string name="edit_personal_dictionary" msgid="7587143150525708396">"Асабісты слоўнік"</string>

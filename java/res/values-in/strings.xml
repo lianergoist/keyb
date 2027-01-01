@@ -31,8 +31,6 @@
     <string name="settings_screen_correction" msgid="5457740749558200546">"Koreksi teks"</string>
     <string name="settings_screen_theme" msgid="6744206826660778092">"Tema"</string>
     <string name="use_personalized_dicts" msgid="7400413665774169711">"Saran hasil personalisasi"</string>
-    <string name="use_double_space_period" msgid="7172135098923900609">"Titik spasi ganda"</string>
-    <string name="use_double_space_period_summary" msgid="7812112507596640969">"Mengetuk tombol spasi dua kali akan memasukkan titik diikuti satu spasi"</string>
     <string name="auto_cap" msgid="525628419128036324">"Kapitalisasi otomatis"</string>
     <string name="auto_cap_summary" msgid="1688974089712873396">"Kapitalisasi kata pertama di setiap kalimat"</string>
     <string name="edit_personal_dictionary" msgid="7587143150525708396">"Kamus pribadi"</string>

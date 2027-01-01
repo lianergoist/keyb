@@ -31,8 +31,6 @@
     <string name="settings_screen_correction" msgid="5457740749558200546">"စာအမှားပြပြင်ခြင်း"</string>
     <string name="settings_screen_theme" msgid="6744206826660778092">"အပြင်အဆင်"</string>
     <string name="use_personalized_dicts" msgid="7400413665774169711">"ကိုယ်ရေးကိုယ်တာ အကြံပြုချက်များ"</string>
-    <string name="use_double_space_period" msgid="7172135098923900609">"နှစ်နေရာခြား အဆုံးသတ်"</string>
-    <string name="use_double_space_period_summary" msgid="7812112507596640969">"အချိန်ကာလ"</string>
     <string name="auto_cap" msgid="525628419128036324">"အော်တိုစာလုံးကြီးပြောင်း"</string>
     <string name="auto_cap_summary" msgid="1688974089712873396">"စာကြောင်းတိုင်း ပထမစာလုံးကို အကြီးလုပ်ရန်"</string>
     <string name="edit_personal_dictionary" msgid="7587143150525708396">"ကိုယ်ပိုင် အဘိဓာန်"</string>

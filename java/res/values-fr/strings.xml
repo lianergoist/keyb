@@ -31,8 +31,6 @@
     <string name="settings_screen_correction" msgid="5457740749558200546">"Correction du texte"</string>
     <string name="settings_screen_theme" msgid="6744206826660778092">"Thème"</string>
     <string name="use_personalized_dicts" msgid="7400413665774169711">"Suggestions personnalisées"</string>
-    <string name="use_double_space_period" msgid="7172135098923900609">"Point et espace"</string>
-    <string name="use_double_space_period_summary" msgid="7812112507596640969">"Appuyez deux fois sur la barre d\'espace pour insérer un point et un espace."</string>
     <string name="auto_cap" msgid="525628419128036324">"Majuscules auto"</string>
     <string name="auto_cap_summary" msgid="1688974089712873396">"Majuscule au premier mot de chaque phrase"</string>
     <string name="edit_personal_dictionary" msgid="7587143150525708396">"Dictionnaire personnel"</string>

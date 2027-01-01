@@ -18,7 +18,7 @@
 */
 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <!-- The sentence separator code point, for double-space-to-period -->
+    <!-- The sentence separator code point, for capitalization -->
     <!-- U+007C: "|" VERTICAL LINE ; 7Ch = 124d -->
     <integer name="sentence_separator">124</integer>
 </resources>

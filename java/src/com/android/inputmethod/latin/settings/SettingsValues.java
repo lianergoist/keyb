@@ -43,7 +43,6 @@ public class SettingsValues {
     // From resources:
     public final SpacingAndPunctuations mSpacingAndPunctuations;
     public final int mDelayInMillisecondsToUpdateOldSuggestions;
-    public final long mDoubleSpacePeriodTimeout;
     // From configuration:
     public final Locale mLocale;
     public final boolean mHasHardwareKeyboard;
@@ -55,7 +54,6 @@ public class SettingsValues {
     public final boolean mKeyPreviewPopupOn;
     public final boolean mShowsVoiceInputKey;
     public final boolean mUsePersonalizedDicts;
-    public final boolean mUseDoubleSpacePeriod;
     public final float mKeyboardHeightScale;
     public final boolean mNumberRowEnabled;
     public final int mKeyLongpressTimeout;
@@ -90,9 +88,6 @@ public class SettingsValues {
         mShowsVoiceInputKey = prefs.getBoolean(Settings.PREF_VOICE_INPUT_KEY, true)
                 && mInputAttributes.mShouldShowVoiceInputKey;
         mUsePersonalizedDicts = prefs.getBoolean(Settings.PREF_KEY_USE_PERSONALIZED_DICTS, true);
-        mUseDoubleSpacePeriod = prefs.getBoolean(Settings.PREF_KEY_USE_DOUBLE_SPACE_PERIOD, true)
-                && inputAttributes.mIsGeneralTextInput;
-        mDoubleSpacePeriodTimeout = res.getInteger(R.integer.config_double_space_period_timeout);
         mHasHardwareKeyboard = Settings.readHasHardwareKeyboard(res.getConfiguration());
         mKeyboardHeightScale = Settings.readKeyboardHeight(prefs);
         mNumberRowEnabled = Settings.readNumberRowEnabled(prefs);
@@ -170,8 +165,6 @@ public class SettingsValues {
         sb.append("" + mShowsVoiceInputKey);
         sb.append("\n   mUsePersonalizedDicts = ");
         sb.append("" + mUsePersonalizedDicts);
-        sb.append("\n   mUseDoubleSpacePeriod = ");
-        sb.append("" + mUseDoubleSpacePeriod);
         sb.append("\n   mKeyboardHeightScale = ");
         sb.append("" + mKeyboardHeightScale);
         sb.append("\n   mNumberRowEnabled = ");

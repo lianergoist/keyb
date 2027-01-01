@@ -31,8 +31,6 @@
     <string name="settings_screen_correction" msgid="5457740749558200546">"ടെക്സ്റ്റ് തിരുത്തൽ"</string>
     <string name="settings_screen_theme" msgid="6744206826660778092">"തീം"</string>
     <string name="use_personalized_dicts" msgid="7400413665774169711">"വ്യക്തിഗത നിർദ്ദേശങ്ങൾ"</string>
-    <string name="use_double_space_period" msgid="7172135098923900609">"ഡബിൾ സ്പേസ് പീരിഡ്"</string>
-    <string name="use_double_space_period_summary" msgid="7812112507596640969">"സ്‌പെയ്‌സ് ബാറിൽ ഇരട്ട ടാപ്പുചെയ്യുന്നത്, ഒരു സ്‌പെയ്‌സിന് മുമ്പായി വിരാമം ഇടുന്നു"</string>
     <string name="auto_cap" msgid="525628419128036324">"സ്വയം വലിയക്ഷരമാക്കുക"</string>
     <string name="auto_cap_summary" msgid="1688974089712873396">"ഓരോ വാക്യത്തിന്റെയും ആദ്യ പദം വലിയക്ഷരമാക്കുക"</string>
     <string name="edit_personal_dictionary" msgid="7587143150525708396">"വ്യക്തിഗത നിഘണ്ടു"</string>

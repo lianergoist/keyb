@@ -31,8 +31,6 @@
     <string name="settings_screen_correction" msgid="5457740749558200546">"ፅሁፍ ማስተካከያ"</string>
     <string name="settings_screen_theme" msgid="6744206826660778092">"ገፅታ"</string>
     <string name="use_personalized_dicts" msgid="7400413665774169711">"ግላዊ የጥቆማ አስተያየቶች"</string>
-    <string name="use_double_space_period" msgid="7172135098923900609">"የድርብ-ክፍተት ነጥብ"</string>
-    <string name="use_double_space_period_summary" msgid="7812112507596640969">"የክፍተት አሞሌው ላይ ሁለቴ መታ ማድረግ አንድ ነጥብ እና ክፍተት አስከትሎ ያስገባል"</string>
     <string name="auto_cap" msgid="525628419128036324">"ራስ-ሰር አቢይ ማድረግ"</string>
     <string name="auto_cap_summary" msgid="1688974089712873396">"የእያንዳንዱ ዓረፍተ ነገር የመጀመሪያ ቃል በአቢይ ሆሄ ያስቀምጡ"</string>
     <string name="edit_personal_dictionary" msgid="7587143150525708396">"የግል መዝገበ-ቃላት"</string>

@@ -31,8 +31,6 @@
     <string name="settings_screen_correction" msgid="5457740749558200546">"Korrigjim teksti"</string>
     <string name="settings_screen_theme" msgid="6744206826660778092">"Tema"</string>
     <string name="use_personalized_dicts" msgid="7400413665774169711">"Sugjerime të personalizuara"</string>
-    <string name="use_double_space_period" msgid="7172135098923900609">"Pikë me hapësirë të dyfishtë"</string>
-    <string name="use_double_space_period_summary" msgid="7812112507596640969">"Trokitja dy herë në tastin e hapësirës vendos një pikë të pasuar nga një hapësirë"</string>
     <string name="auto_cap" msgid="525628419128036324">"Kapitalizim automatik"</string>
     <string name="auto_cap_summary" msgid="1688974089712873396">"Kapitalizo fjalën e parë të çdo fjalie"</string>
     <string name="edit_personal_dictionary" msgid="7587143150525708396">"Fjalor personal"</string>

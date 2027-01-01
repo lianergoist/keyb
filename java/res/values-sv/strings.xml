@@ -31,8 +31,6 @@
     <string name="settings_screen_correction" msgid="5457740749558200546">"Textkorrigering"</string>
     <string name="settings_screen_theme" msgid="6744206826660778092">"Tema"</string>
     <string name="use_personalized_dicts" msgid="7400413665774169711">"Anpassade förslag"</string>
-    <string name="use_double_space_period" msgid="7172135098923900609">"Dubbelt blanksteg = punkt"</string>
-    <string name="use_double_space_period_summary" msgid="7812112507596640969">"Dubbelt blanksteg ger en punkt följt av mellanslag"</string>
     <string name="auto_cap" msgid="525628419128036324">"Automatiska versaler"</string>
     <string name="auto_cap_summary" msgid="1688974089712873396">"Inled varje mening med stor bokstav"</string>
     <string name="edit_personal_dictionary" msgid="7587143150525708396">"Personlig ordlista"</string>

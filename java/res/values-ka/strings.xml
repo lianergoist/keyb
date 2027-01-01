@@ -31,8 +31,6 @@
     <string name="settings_screen_correction" msgid="5457740749558200546">"ტექსტის კორექცია"</string>
     <string name="settings_screen_theme" msgid="6744206826660778092">"თემა"</string>
     <string name="use_personalized_dicts" msgid="7400413665774169711">"პერსონალიზებული შეთავაზებები"</string>
-    <string name="use_double_space_period" msgid="7172135098923900609">"წერტილი ორმაგი შორისით"</string>
-    <string name="use_double_space_period_summary" msgid="7812112507596640969">"შორისზე ორჯერ შეხება დაწერს წერტილს და შორისის სიმბოლოს"</string>
     <string name="auto_cap" msgid="525628419128036324">"ავტო-კაპიტალიზაცია"</string>
     <string name="auto_cap_summary" msgid="1688974089712873396">"ყოველი წინადადების პირველი სიტყვის კაპიტალიზაცია"</string>
     <string name="edit_personal_dictionary" msgid="7587143150525708396">"პერსონალური ლექსიკონი"</string>

@@ -31,8 +31,6 @@
     <string name="settings_screen_correction" msgid="5457740749558200546">"תיקון טקסט"</string>
     <string name="settings_screen_theme" msgid="6744206826660778092">"עיצוב"</string>
     <string name="use_personalized_dicts" msgid="7400413665774169711">"הצעות מותאמות אישית"</string>
-    <string name="use_double_space_period" msgid="7172135098923900609">"רווח כפול לנקודה"</string>
-    <string name="use_double_space_period_summary" msgid="7812112507596640969">"הקשה פעמיים על מקש הרווח מזינה נקודה ואחריה רווח"</string>
     <string name="auto_cap" msgid="525628419128036324">"אותיות רישיות באופן אוטומטי"</string>
     <string name="auto_cap_summary" msgid="1688974089712873396">"השתמש באות גדולה במילה הראשונה של כל משפט"</string>
     <string name="edit_personal_dictionary" msgid="7587143150525708396">"מילון אישי"</string>

@@ -31,8 +31,6 @@
     <string name="settings_screen_correction" msgid="5457740749558200546">"Коригиране на текст"</string>
     <string name="settings_screen_theme" msgid="6744206826660778092">"Тема"</string>
     <string name="use_personalized_dicts" msgid="7400413665774169711">"Персонализ. предложения"</string>
-    <string name="use_double_space_period" msgid="7172135098923900609">"Точка чрез двоен интервал"</string>
-    <string name="use_double_space_period_summary" msgid="7812112507596640969">"Двукр. докосване на клав. за интервал вмъква точка, следвана от интервал"</string>
     <string name="auto_cap" msgid="525628419128036324">"Авт. поставяне на главни букви"</string>
     <string name="auto_cap_summary" msgid="1688974089712873396">"Главна буква за първата дума от всяко изречение"</string>
     <string name="edit_personal_dictionary" msgid="7587143150525708396">"Личен речник"</string>

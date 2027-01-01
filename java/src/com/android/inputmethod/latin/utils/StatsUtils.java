@@ -53,9 +53,6 @@ public final class StatsUtils {
     public static void onDeleteMultiCharInput(int multiCharLength) {
     }
 
-    public static void onRevertDoubleSpacePeriod() {
-    }
-
     public static void onRevertSwapPunctuation() {
     }
 
@@ -72,9 +69,6 @@ public final class StatsUtils {
     }
 
     public static void onWordCommitSuggestionPickedManually(final String commitWord) {
-    }
-
-    public static void onDoubleSpacePeriod() {
     }
 
     public static void onLoadSettings(SettingsValues settingsValues) {
