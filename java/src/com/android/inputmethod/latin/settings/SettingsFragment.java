@@ -282,7 +282,6 @@ public final class SettingsFragment extends InputMethodSettingsFragment
         final AlertDialog wordlistsDialog = new AlertDialog.Builder(getActivity())
                 .setTitle(R.string.wordlists)
                 .setView(R.layout.wordlists_dialog)
-                .setNegativeButton(android.R.string.cancel, null)
                 .show();
         final Button download = wordlistsDialog.findViewById(R.id.wordlist_download);
         download.setText(getString(R.string.wordlist_download, website.getHost()));
@@ -300,6 +299,8 @@ public final class SettingsFragment extends InputMethodSettingsFragment
             wordlistsDialog.dismiss();
             showDeleteWordlistsDialog();
         });
+        wordlistsDialog.findViewById(R.id.wordlist_cancel)
+                .setOnClickListener(view -> wordlistsDialog.dismiss());
     }
 
     private void showDeleteWordlistsDialog() {
