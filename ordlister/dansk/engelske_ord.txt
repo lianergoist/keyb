@@ -1,0 +1,24 @@
+# Engelske ord, som stavekontrollen godkender (fra titler), men som ikke skal med. Ret frit.
+the
+of
+and
+all
+right
+you
+your
+my
+is
+was
+are
+this
+that
+with
+from
+new
+old
+big
+world
+right
+up
+on
+news

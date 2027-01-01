@@ -1,0 +1,1 @@
+# Stumper og skrivefejl uden accent; holdes helt ude.

@@ -7,4 +7,18 @@ build/
 local.properties
 
 # The word lists, their sources and the scripts that build them
-/ordlister/
+/ordlister/*
+!/ordlister/*.py
+!/ordlister/README*.md
+!/ordlister/keyb-sprog.txt
+!/ordlister/smaa/
+!/ordlister/spaerrede/
+!/ordlister/store/
+!/ordlister/udelad/
+!/ordlister/dansk/
+/ordlister/dansk/*
+!/ordlister/dansk/*.py
+!/ordlister/dansk/README.md
+!/ordlister/dansk/engelske_ord.txt
+!/ordlister/dansk/smaa_ord.txt
+!/ordlister/dansk/spaerrede_ord.txt

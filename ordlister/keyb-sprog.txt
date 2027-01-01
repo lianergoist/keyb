@@ -1,0 +1,83 @@
+Sprog i tastaturet
+78 tastaturer fordelt på 62 sprog
+
+Afrikaans                         af
+Arabisk                           ar
+Armensk (Armenien) – fonetisk     hy_AM
+Aserbajdsjansk (Aserbajdsjan)     az_AZ
+Baskisk (Spanien)                 eu_ES
+Belarusisk (Belarus)              be_BY
+Bengali (Bangladesh)              bn_BD
+Bengali (Indien)                  bn_IN
+Bulgarsk                          bg
+Bulgarsk – BDS                    bg
+Catalansk                         ca
+Dansk                             da
+Engelsk (Indien)                  en_IN
+Engelsk (Storbritannien)          en_GB
+Engelsk (USA)                     en_US
+Esperanto                         eo
+Estisk (Estland)                  et_EE
+Filippinsk (tagalog)              tl
+Finsk                             fi
+Fransk                            fr
+Fransk (Canada)                   fr_CA
+Fransk (Schweiz)                  fr_CH
+Galicisk (Spanien)                gl_ES
+Georgisk (Georgien)               ka_GE
+Græsk                             el
+Hebraisk                          he
+Hindi                             hi
+Hindi – kompakt                   hi
+Indonesisk                        id
+Islandsk                          is
+Italiensk                         it
+Italiensk (Schweiz)               it_CH
+Kannada (Indien)                  kn_IN
+Kasakhisk                         kk
+Khmer (Cambodja)                  km_KH
+Kirgisisk                         ky
+Kroatisk                          hr
+Lao (Laos)                        lo_LA
+Lettisk                           lv
+Litauisk                          lt
+Makedonsk                         mk
+Malajisk (Malaysia)               ms_MY
+Malayalam (Indien)                ml_IN
+Marathi (Indien)                  mr_IN
+Mongolsk (Mongoliet)              mn_MN
+Nederlandsk                       nl
+Nederlandsk (Belgien)             nl_BE
+Nepalesisk (Nepal) – romaniseret  ne_NP
+Nepalesisk (Nepal) – traditionel  ne_NP
+Norsk (bokmål)                    nb
+Persisk                           fa
+Polsk                             pl
+Portugisisk (Brasilien)           pt_BR
+Portugisisk (Portugal)            pt_PT
+Rumænsk                           ro
+Russisk                           ru
+Serbisk                           sr
+Serbisk (latinsk)                 sr_ZZ
+Slovakisk                         sk
+Slovensk                          sl
+Spansk                            es
+Spansk (Latinamerika)             es_419
+Spansk (USA)                      es_US
+Svensk                            sv
+Swahili                           sw
+Tamil (Indien)                    ta_IN
+Tamil (Singapore)                 ta_SG
+Telugu (Indien)                   te_IN
+Thai                              th
+Tjekkisk                          cs
+Tyrkisk                           tr
+Tysk                              de
+Tysk (Schweiz)                    de_CH
+Ukrainsk                          uk
+Ungarsk                           hu
+Usbekisk (Usbekistan)             uz_UZ
+Vietnamesisk                      vi
+Zulu                              zu
+
+Desuden: et sprogneutralt alfabet (QWERTY).

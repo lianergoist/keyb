@@ -1,0 +1,6 @@
+# Ord, der altid skrives med lille. Ret frit, og byg igen.
+po
+buongiorno
+ehm
+guardami
+los

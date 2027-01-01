@@ -1,0 +1,7 @@
+# Stumper og skrivefejl uden accent; holdes helt ude.
+mary's
+maria's
+sami's
+layla's
+tom's
+eén
