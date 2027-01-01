@@ -12,6 +12,8 @@
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
  * See the License for the specific language governing permissions and
  * limitations under the License.
+ *
+ * Modified for Rpix Keyboard.
  */
 
 package com.android.inputmethod.latin.common;
@@ -201,12 +203,12 @@ public final class StringUtils {
     public static String capitalizeFirstCodePoint(@Nonnull final String s,
             @Nonnull final Locale locale) {
         if (s.length() <= 1) {
-            return s.toUpperCase(getLocaleUsedForToTitleCase(locale));
+            return toTitleCase(s, locale);
         }
         // Please refer to the comment below in
         // {@link #capitalizeFirstAndDowncaseRest(String,Locale)} as this has the same shortcomings
         final int cutoff = s.offsetByCodePoints(0, 1);
-        return s.substring(0, cutoff).toUpperCase(getLocaleUsedForToTitleCase(locale))
+        return toTitleCase(s.substring(0, cutoff), locale)
                 + s.substring(cutoff);
     }
 
@@ -214,7 +216,7 @@ public final class StringUtils {
     public static String capitalizeFirstAndDowncaseRest(@Nonnull final String s,
             @Nonnull final Locale locale) {
         if (s.length() <= 1) {
-            return s.toUpperCase(getLocaleUsedForToTitleCase(locale));
+            return toTitleCase(s, locale);
         }
         // TODO: fix the bugs below
         // - It does not work for Serbian, because it fails to account for the "lj" character,
@@ -224,7 +226,7 @@ public final class StringUtils {
         // be capitalized as "IJ" as if they were a single letter in most words (not all). If the
         // unicode char for the ligature is used however, it works.
         final int cutoff = s.offsetByCodePoints(0, 1);
-        return s.substring(0, cutoff).toUpperCase(getLocaleUsedForToTitleCase(locale))
+        return toTitleCase(s.substring(0, cutoff), locale)
                 + s.substring(cutoff).toLowerCase(locale);
     }
 
@@ -409,7 +411,7 @@ public final class StringUtils {
         for (int i = 0; i < len; i = text.offsetByCodePoints(i, 1)) {
             final String nextChar = text.substring(i, text.offsetByCodePoints(i, 1));
             if (needsCapsNext) {
-                builder.append(nextChar.toUpperCase(locale));
+                builder.append(toTitleCase(nextChar, locale));
             } else {
                 builder.append(nextChar.toLowerCase(locale));
             }
@@ -585,16 +587,24 @@ public final class StringUtils {
         return bytes;
     }
 
+    private static final String LANGUAGE_GEORGIAN = "ka";
     private static final String LANGUAGE_GREEK = "el";
 
+    /** @return the text in capitals, as they are used for the first letter of a sentence */
     @Nonnull
-    private static Locale getLocaleUsedForToTitleCase(@Nonnull final Locale locale) {
-        // In Greek locale {@link String#toUpperCase(Locale)} eliminates accents from its result.
-        // In order to get accented upper case letter, {@link Locale#ROOT} should be used.
-        if (LANGUAGE_GREEK.equals(locale.getLanguage())) {
-            return Locale.ROOT;
+    private static String toTitleCase(@Nonnull final String text, @Nonnull final Locale locale) {
+        switch (locale.getLanguage()) {
+            case LANGUAGE_GEORGIAN:
+                // Georgian only has capitals for writing whole words in them.
+                return text;
+            case LANGUAGE_GREEK:
+                // In Greek locale {@link String#toUpperCase(Locale)} eliminates accents from its
+                // result. In order to get accented upper case letter, {@link Locale#ROOT} should
+                // be used.
+                return text.toUpperCase(Locale.ROOT);
+            default:
+                return text.toUpperCase(locale);
         }
-        return locale;
     }
 
     @Nullable
@@ -603,7 +613,7 @@ public final class StringUtils {
         if (label == null) {
             return label;
         }
-        return label.toUpperCase(getLocaleUsedForToTitleCase(locale));
+        return toTitleCase(label, locale);
     }
 
     public static int toTitleCaseOfKeyCode(final int code, @Nonnull final Locale locale) {

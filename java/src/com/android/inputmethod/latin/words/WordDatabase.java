@@ -160,12 +160,14 @@ final class WordDatabase extends SQLiteOpenHelper {
     }
 
     private static String getLanguage(final Locale locale) {
-        // Android versions differ in whether they use the old or the new code of these languages.
+        // Android versions and word lists differ in whether they use the old or the new code of
+        // these languages.
         final String language = locale.getLanguage();
         switch (language) {
             case "he": return "iw";
             case "id": return "in";
             case "yi": return "ji";
+            case "fil": return "tl";
             default: return language;
         }
     }

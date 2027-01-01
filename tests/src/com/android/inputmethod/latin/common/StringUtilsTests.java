@@ -12,6 +12,8 @@
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
  * See the License for the specific language governing permissions and
  * limitations under the License.
+ *
+ * Modified for Rpix Keyboard.
  */
 
 package com.android.inputmethod.latin.common;
@@ -497,5 +499,14 @@ public class StringUtilsTests {
         assertEquals(0, StringUtils.getTrailingSingleQuotesCount("'this"));
         assertEquals(1, StringUtils.getTrailingSingleQuotesCount("'word'"));
         assertEquals(0, StringUtils.getTrailingSingleQuotesCount("I'm"));
+    }
+
+    @Test
+    public void testGeorgianIsNotCapitalized() {
+        final Locale georgian = new Locale("ka", "GE");
+        final String word = "\u10E5\u10D0";
+        assertEquals(word, StringUtils.capitalizeFirstCodePoint(word, georgian));
+        assertEquals(word, StringUtils.capitalizeFirstAndDowncaseRest(word, georgian));
+        assertEquals(word, StringUtils.toTitleCaseOfKeyLabel(word, georgian));
     }
 }

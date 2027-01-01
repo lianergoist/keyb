@@ -46,8 +46,10 @@ public class RichInputMethodSubtype {
     private static final HashMap<Locale, Locale> sLocaleMap = initializeLocaleMap();
     private static final HashMap<Locale, Locale> initializeLocaleMap() {
         final HashMap<Locale, Locale> map = new HashMap<>();
-        // TODO: Remove this workaround once when we become able to deal with "sr-Latn".
-        map.put(Locale.forLanguageTag("sr-Latn"), new Locale("sr_ZZ"));
+        // The language tags of these subtypes differ from the locales that are used for the
+        // layouts, the texts and the word lists.
+        map.put(Locale.forLanguageTag("sr-Latn"), new Locale("sr", "ZZ"));
+        map.put(Locale.forLanguageTag("fil"), new Locale("tl"));
         return map;
     }
 

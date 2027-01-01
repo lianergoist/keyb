@@ -15,14 +15,21 @@
 package com.android.inputmethod.latin.words;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
 
 import android.content.Context;
+import android.view.inputmethod.InputMethodInfo;
+import android.view.inputmethod.InputMethodSubtype;
 
 import androidx.test.InstrumentationRegistry;
 import androidx.test.filters.SmallTest;
 import androidx.test.runner.AndroidJUnit4;
+
+import com.android.inputmethod.latin.RichInputMethodManager;
+import com.android.inputmethod.latin.RichInputMethodSubtype;
+import com.android.inputmethod.latin.common.LocaleUtils;
 
 import org.junit.After;
 import org.junit.Before;
@@ -362,6 +369,23 @@ public class WordSuggestionsTests {
                 mContext, Collections.singleton(new Locale(LANGUAGE)), () -> {});
         TestWordlists.waitForBackgroundTasks();
         assertSuggestions(null, "h", "hybel");
+    }
+
+    @Test
+    public void testAllKeyboardsFindTheirWordlist() {
+        RichInputMethodManager.init(mContext);
+        final InputMethodInfo imi =
+                RichInputMethodManager.getInstance().getInputMethodInfoOfThisIme();
+        for (int i = 0; i < imi.getSubtypeCount(); i++) {
+            final InputMethodSubtype subtype = imi.getSubtypeAt(i);
+            assertSame(subtype.getLocale(),
+                    WordDatabase.getInstance(mContext,
+                            LocaleUtils.constructLocaleFromString(subtype.getLocale())),
+                    WordDatabase.getInstance(mContext,
+                            new RichInputMethodSubtype(subtype).getLocale()));
+        }
+        assertSame(WordDatabase.getInstance(mContext, new Locale("tl")),
+                WordDatabase.getInstance(mContext, new Locale("fil")));
     }
 
     @Test
