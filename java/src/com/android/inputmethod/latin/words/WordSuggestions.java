@@ -23,6 +23,7 @@ import android.util.Log;
 import com.android.inputmethod.annotations.UsedForTesting;
 
 import java.io.IOException;
+import java.util.Collection;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -184,6 +185,19 @@ public final class WordSuggestions {
                 mainHandler.post(() -> callback.onWordlistLoaded(null, e));
             }
         });
+    }
+
+    /**
+     * Deletes word lists in the background, but keeps what was learned from typing.
+     * @param onDeleted called on the main thread
+     */
+    public static void deleteWordlists(final Context context, final Collection<Locale> locales,
+            final Runnable onDeleted) {
+        final Context appContext = context.getApplicationContext();
+        for (final Locale locale : locales) {
+            write(() -> WordDatabase.getInstance(appContext, locale).deleteWordlist());
+        }
+        sExecutor.execute(() -> new Handler(Looper.getMainLooper()).post(onDeleted));
     }
 
     /**

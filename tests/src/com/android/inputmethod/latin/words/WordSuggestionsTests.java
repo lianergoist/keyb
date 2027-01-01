@@ -31,6 +31,7 @@ import org.junit.runner.RunWith;
 
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
+import java.io.File;
 import java.io.FilterInputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -40,6 +41,8 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
 import java.util.zip.GZIPOutputStream;
 
 @SmallTest
@@ -330,6 +333,35 @@ public class WordSuggestionsTests {
         WordSuggestions.clearLearnedWords(mContext);
         TestWordlists.waitForBackgroundTasks();
         assertSuggestions(null, "h", "hyt");
+    }
+
+    @Test
+    public void testDeletedWordlist() throws Exception {
+        final Locale variant = new Locale(LANGUAGE, "GB");
+        final StringBuilder words = new StringBuilder(" word=hut,f=200\n");
+        for (int i = 0; i < 17576; i++) {
+            words.append(" word=x").append((char)('a' + i % 26)).append((char)('a' + i / 26 % 26))
+                    .append((char)('a' + i / 676)).append(",f=100\n");
+        }
+        TestWordlists.load(mContext, LANGUAGE, " word=hat,f=100\n");
+        TestWordlists.load(mContext, LANGUAGE + "_GB", words.toString());
+        mWordSuggestions.setLocale(mContext, variant);
+        learn(null, "hybel", 2);
+        assertSuggestions(null, "h", "hut", "hybel");
+
+        final File file = mContext.getDatabasePath(
+                WordDatabase.getInstance(mContext, variant).getDatabaseName());
+        final CountDownLatch deleted = new CountDownLatch(1);
+        WordSuggestions.deleteWordlists(
+                mContext, Collections.singleton(variant), deleted::countDown);
+        assertTrue(deleted.await(10, TimeUnit.SECONDS));
+        assertTrue("size " + file.length(), file.length() < 100000);
+        assertSuggestions(null, "h", "hat", "hybel");
+
+        WordSuggestions.deleteWordlists(
+                mContext, Collections.singleton(new Locale(LANGUAGE)), () -> {});
+        TestWordlists.waitForBackgroundTasks();
+        assertSuggestions(null, "h", "hybel");
     }
 
     @Test

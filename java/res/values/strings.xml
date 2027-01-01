@@ -352,6 +352,8 @@ mobile devices. [CHAR LIMIT=25] -->
     <string name="wordlist_download">Download from %s</string>
     <!-- Dialog option that loads a word list from a file on the device -->
     <string name="wordlist_open_file">Open a file on the device</string>
+    <!-- Dialog option to choose word lists to delete, and title of the dialog that it opens -->
+    <string name="wordlist_delete">Delete word lists</string>
     <!-- Summary when there is no word list -->
     <string name="wordlist_none">None, tap to add one</string>
     <!-- A loaded word list. Example: "Danish, 123,456 words" -->

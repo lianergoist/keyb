@@ -58,8 +58,12 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.text.NumberFormat;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
 import java.util.TreeSet;
 
 import javax.annotation.Nullable;
@@ -90,6 +94,8 @@ public final class SettingsFragment extends InputMethodSettingsFragment
     private Preference mVoiceInputKeyPreference;
     private PreferenceGroup mVoiceInputKeyParent;
     private Preference mWordlistPreference;
+    // The number of words in each loaded word list.
+    private Map<Locale, Integer> mWordlists = Collections.emptyMap();
     private PreferenceGroup mSuggestionsParent;
     // The options that only matter when suggestions are shown.
     private final List<Preference> mSuggestionsPreferences = new ArrayList<>();
@@ -279,23 +285,62 @@ public final class SettingsFragment extends InputMethodSettingsFragment
         mWordlistPreference = findPreference(Settings.PREF_WORDLIST);
         mWordlistPreference.setOnPreferenceClickListener(preference -> {
             final Uri website = Uri.parse(getString(R.string.wordlists_url));
-            final String[] options = {
-                getString(R.string.wordlist_download, website.getHost()),
-                getString(R.string.wordlist_open_file),
-            };
+            final List<String> options = new ArrayList<>();
+            options.add(getString(R.string.wordlist_download, website.getHost()));
+            options.add(getString(R.string.wordlist_open_file));
+            if (!mWordlists.isEmpty()) {
+                options.add(getString(R.string.wordlist_delete));
+            }
             new AlertDialog.Builder(getActivity())
                     .setTitle(R.string.wordlists)
-                    .setItems(options, (dialog, which) -> {
+                    .setItems(options.toArray(new String[0]), (dialog, which) -> {
                         if (which == 0) {
                             startActivity(new Intent(Intent.ACTION_VIEW, website));
-                        } else {
+                        } else if (which == 1) {
                             pickWordlistFile();
+                        } else {
+                            showDeleteWordlistsDialog();
                         }
                     })
                     .setNegativeButton(android.R.string.cancel, null)
                     .show();
             return true;
         });
+    }
+
+    private void showDeleteWordlistsDialog() {
+        final List<Locale> locales = new ArrayList<>(mWordlists.keySet());
+        final String[] names = new String[locales.size()];
+        for (int i = 0; i < names.length; i++) {
+            names[i] = getWordlistSummary(locales.get(i));
+        }
+        final Context context = getActivity().getApplicationContext();
+        final Set<Locale> selected = new HashSet<>();
+        final AlertDialog deleteDialog = new AlertDialog.Builder(getActivity())
+                .setTitle(R.string.wordlist_delete)
+                .setMultiChoiceItems(names, null /* checkedItems */, (dialog, which, isChecked) -> {
+                    if (isChecked) {
+                        selected.add(locales.get(which));
+                    } else {
+                        selected.remove(locales.get(which));
+                    }
+                    ((AlertDialog)dialog).getButton(AlertDialog.BUTTON_POSITIVE)
+                            .setEnabled(!selected.isEmpty());
+                })
+                .setPositiveButton(R.string.user_dict_settings_delete, (dialog, which) ->
+                        WordSuggestions.deleteWordlists(context, selected, () -> {
+                            // The screen may have been rotated in the meantime.
+                            if (sStartedFragment != null) {
+                                sStartedFragment.updateWordlistSummary();
+                            }
+                        }))
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+        deleteDialog.getButton(AlertDialog.BUTTON_POSITIVE).setEnabled(false);
+    }
+
+    private String getWordlistSummary(final Locale locale) {
+        return getString(R.string.wordlist_summary, getDisplayName(locale), mWordlists.get(locale));
     }
 
     private void pickWordlistFile() {
@@ -315,14 +360,14 @@ public final class SettingsFragment extends InputMethodSettingsFragment
             if (!isAdded()) {
                 return;
             }
+            mWordlists = wordlists;
             final StringBuilder summary = new StringBuilder();
-            wordlists.forEach((locale, wordCount) -> {
+            for (final Locale locale : wordlists.keySet()) {
                 if (summary.length() > 0) {
                     summary.append('\n');
                 }
-                summary.append(getString(
-                        R.string.wordlist_summary, getDisplayName(locale), wordCount));
-            });
+                summary.append(getWordlistSummary(locale));
+            }
             mWordlistPreference.setSummary(
                     summary.length() > 0 ? summary : getString(R.string.wordlist_none));
         });

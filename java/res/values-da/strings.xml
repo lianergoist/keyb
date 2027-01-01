@@ -115,6 +115,7 @@
     <string name="wordlists">Ordlister</string>
     <string name="wordlist_download">Hent fra %s</string>
     <string name="wordlist_open_file">Åbn en fil på enheden</string>
+    <string name="wordlist_delete">Slet ordlister</string>
     <string name="wordlist_none">Ingen, tryk for at tilføje en</string>
     <string name="wordlist_summary">%1$s, %2$,d ord</string>
     <string name="wordlist_loading">Indlæser ordliste…</string>

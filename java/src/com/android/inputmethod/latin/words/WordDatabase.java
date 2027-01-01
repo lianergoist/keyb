@@ -17,8 +17,10 @@ package com.android.inputmethod.latin.words;
 import android.content.Context;
 import android.database.Cursor;
 import android.database.DatabaseUtils;
+import android.database.SQLException;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
+import android.util.Log;
 
 import com.android.inputmethod.annotations.UsedForTesting;
 
@@ -38,6 +40,8 @@ import java.util.Map;
  * databases of a language, so that only one of them is needed to look up suggestions.
  */
 final class WordDatabase extends SQLiteOpenHelper {
+    private static final String TAG = WordDatabase.class.getSimpleName();
+
     /** Learned words and pairs are only suggested once they have been typed this often. */
     static final int MIN_USER_COUNT_TO_SUGGEST = 2;
 
@@ -217,6 +221,21 @@ final class WordDatabase extends SQLiteOpenHelper {
         db.execSQL("DELETE FROM bigrams WHERE user_count = 0");
         db.execSQL("UPDATE bigrams SET freq = 0, from_list = 0");
         db.execSQL("DELETE FROM info");
+    }
+
+    /** Deletes the word list and frees its space, but keeps what was learned from typing. */
+    void deleteWordlist() {
+        inTransaction(this::removeWordlist);
+        onWordlistsChanged();
+        final SQLiteDatabase db = getWritableDatabase();
+        try {
+            db.execSQL("VACUUM");
+            // Until then the file keeps its size.
+            DatabaseUtils.longForQuery(db, "PRAGMA wal_checkpoint(TRUNCATE)", null);
+        } catch (final SQLException e) {
+            // The space is used again by the next word list.
+            Log.w(TAG, "Cannot free the space of the word list", e);
+        }
     }
 
     /**
