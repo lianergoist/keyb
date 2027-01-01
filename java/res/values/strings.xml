@@ -346,12 +346,14 @@ mobile devices. [CHAR LIMIT=25] -->
     <!-- This resource is corresponding to msgid="5433275485499039199" -->
     <string name="user_dict_fast_scroll_alphabet">\u0020ABCDEFGHIJKLMNOPQRSTUVWXYZ</string>
 
-    <!-- Preference that opens a web page with word lists -->
-    <string name="download_wordlists">Download word lists</string>
-    <!-- Preference that opens a word list from a file -->
-    <string name="wordlist">Word list</string>
+    <!-- Preference that shows the loaded word lists, and title of the dialog to add one -->
+    <string name="wordlists">Word lists</string>
+    <!-- Dialog option that opens a web page with word lists. Example: "Download from keyb.rpix.dk" -->
+    <string name="wordlist_download">Download from %s</string>
+    <!-- Dialog option that loads a word list from a file on the device -->
+    <string name="wordlist_open_file">Open a file on the device</string>
     <!-- Summary when there is no word list -->
-    <string name="wordlist_none">None, tap to load a .combined file</string>
+    <string name="wordlist_none">None, tap to add one</string>
     <!-- A loaded word list. Example: "Danish, 123,456 words" -->
     <string name="wordlist_summary">%1$s, %2$,d words</string>
     <!-- Shown while a word list is being loaded -->

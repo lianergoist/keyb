@@ -23,9 +23,9 @@ and the native (C++) code have been removed.
 
 ## Word lists
 
-The app comes without word lists. Its settings link to the
-[lists of the HeliBoard project](https://codeberg.org/Helium314/aosp-dictionaries/src/branch/main/wordlists).
-Download a `.combined` file for your language and load it in the settings. The lists have their own
+The app comes without word lists. Its settings link to
+[keyb.rpix.dk](https://keyb.rpix.dk/), where they can be downloaded. Download the file for your
+language and open it in the settings. The lists have their own
 licenses.
 
 ## Building

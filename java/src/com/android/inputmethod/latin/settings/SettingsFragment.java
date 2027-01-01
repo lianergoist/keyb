@@ -241,12 +241,31 @@ public final class SettingsFragment extends InputMethodSettingsFragment
 
     private void setupWordlist() {
         findPreference(Settings.PREF_WORDLIST).setOnPreferenceClickListener(preference -> {
-            // Word lists have no file type of their own.
-            final Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT)
-                    .addCategory(Intent.CATEGORY_OPENABLE).setType("*/*");
-            startActivityForResult(intent, REQUEST_PICK_WORDLIST);
+            final Uri website = Uri.parse(getString(R.string.wordlists_url));
+            final String[] options = {
+                getString(R.string.wordlist_download, website.getHost()),
+                getString(R.string.wordlist_open_file),
+            };
+            new AlertDialog.Builder(getActivity())
+                    .setTitle(R.string.wordlists)
+                    .setItems(options, (dialog, which) -> {
+                        if (which == 0) {
+                            startActivity(new Intent(Intent.ACTION_VIEW, website));
+                        } else {
+                            pickWordlistFile();
+                        }
+                    })
+                    .setNegativeButton(android.R.string.cancel, null)
+                    .show();
             return true;
         });
+    }
+
+    private void pickWordlistFile() {
+        // Word lists have no file type of their own.
+        final Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT)
+                .addCategory(Intent.CATEGORY_OPENABLE).setType("*/*");
+        startActivityForResult(intent, REQUEST_PICK_WORDLIST);
     }
 
     /** Shows which languages have a word list. */

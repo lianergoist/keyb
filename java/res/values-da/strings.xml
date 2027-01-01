@@ -112,9 +112,10 @@
     <string name="keyboard_theme_system">"Samme som systemet"</string>
     <string name="keyboard_theme_light">"Lyst"</string>
     <string name="keyboard_theme_dark">"Mørkt"</string>
-    <string name="download_wordlists">Hent ordlister</string>
-    <string name="wordlist">Ordliste</string>
-    <string name="wordlist_none">Ingen, tryk for at indlæse en .combined-fil</string>
+    <string name="wordlists">Ordlister</string>
+    <string name="wordlist_download">Hent fra %s</string>
+    <string name="wordlist_open_file">Åbn en fil på enheden</string>
+    <string name="wordlist_none">Ingen, tryk for at tilføje en</string>
     <string name="wordlist_summary">%1$s, %2$,d ord</string>
     <string name="wordlist_loading">Indlæser ordliste…</string>
     <string name="wordlist_loaded">%1$s: indlæste %2$,d ord</string>

@@ -70,15 +70,8 @@
             android:summary="@string/prefs_show_suggestions_summary"
             android:defaultValue="true" />
         <Preference
-            android:key="download_wordlists"
-            android:title="@string/download_wordlists">
-            <intent
-                android:action="android.intent.action.VIEW"
-                android:data="@string/wordlists_url" />
-        </Preference>
-        <Preference
             android:key="wordlist"
-            android:title="@string/wordlist"
+            android:title="@string/wordlists"
             android:summary="@string/wordlist_none" />
         <SwitchPreference
             android:key="pref_key_use_personalized_dicts"
