@@ -39,6 +39,8 @@ import android.provider.Settings.Secure;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
+import android.view.View;
+import android.widget.Button;
 import android.widget.Toast;
 
 import com.android.inputmethod.latin.AudioAndHapticFeedbackManager;
@@ -270,27 +272,33 @@ public final class SettingsFragment extends InputMethodSettingsFragment
     private void setupWordlist() {
         mWordlistPreference = findPreference(Settings.PREF_WORDLIST);
         mWordlistPreference.setOnPreferenceClickListener(preference -> {
-            final Uri website = Uri.parse(getString(R.string.wordlists_url));
-            final List<String> options = new ArrayList<>();
-            options.add(getString(R.string.wordlist_download, website.getHost()));
-            options.add(getString(R.string.wordlist_open_file));
-            if (!mWordlists.isEmpty()) {
-                options.add(getString(R.string.wordlist_delete));
-            }
-            new AlertDialog.Builder(getActivity())
-                    .setTitle(R.string.wordlists)
-                    .setItems(options.toArray(new String[0]), (dialog, which) -> {
-                        if (which == 0) {
-                            startActivity(new Intent(Intent.ACTION_VIEW, website));
-                        } else if (which == 1) {
-                            pickWordlistFile();
-                        } else {
-                            showDeleteWordlistsDialog();
-                        }
-                    })
-                    .setNegativeButton(android.R.string.cancel, null)
-                    .show();
+            showWordlistsDialog();
             return true;
+        });
+    }
+
+    private void showWordlistsDialog() {
+        final Uri website = Uri.parse(getString(R.string.wordlists_url));
+        final AlertDialog wordlistsDialog = new AlertDialog.Builder(getActivity())
+                .setTitle(R.string.wordlists)
+                .setView(R.layout.wordlists_dialog)
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+        final Button download = wordlistsDialog.findViewById(R.id.wordlist_download);
+        download.setText(getString(R.string.wordlist_download, website.getHost()));
+        download.setOnClickListener(view -> {
+            wordlistsDialog.dismiss();
+            startActivity(new Intent(Intent.ACTION_VIEW, website));
+        });
+        wordlistsDialog.findViewById(R.id.wordlist_open_file).setOnClickListener(view -> {
+            wordlistsDialog.dismiss();
+            pickWordlistFile();
+        });
+        final Button delete = wordlistsDialog.findViewById(R.id.wordlist_delete);
+        delete.setVisibility(mWordlists.isEmpty() ? View.GONE : View.VISIBLE);
+        delete.setOnClickListener(view -> {
+            wordlistsDialog.dismiss();
+            showDeleteWordlistsDialog();
         });
     }
 
