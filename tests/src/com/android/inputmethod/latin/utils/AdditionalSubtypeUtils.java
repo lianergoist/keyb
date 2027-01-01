@@ -73,7 +73,7 @@ public final class AdditionalSubtypeUtils {
                 getPlatformVersionIndependentSubtypeId(localeString, keyboardLayoutSetName);
         // TODO: Use InputMethodSubtypeBuilder#setIsAsciiCapable when appropriate.
         return new InputMethodSubtype(nameId,
-                R.drawable.ic_ime_switcher_dark, localeString, KEYBOARD_MODE,
+                R.drawable.ic_keyboard_status, localeString, KEYBOARD_MODE,
                 platformVersionDependentExtraValues,
                 false /* isAuxiliary */, false /* overrideImplicitlyEnabledSubtype */,
                 platformVersionIndependentSubtypeId);

@@ -317,7 +317,7 @@ public class InputTestsBase extends ServiceTestCase<LatinIMEForTests> {
                 + null == combiningSpec ? "" : ("," + combiningSpec);
         final InputMethodSubtype subtype = new InputMethodSubtype(
                 R.string.subtype_no_language_qwerty,
-                R.drawable.ic_ime_switcher_dark,
+                R.drawable.ic_keyboard_status,
                 locale,
                 Constants.Subtype.KEYBOARD_MODE,
                 EXTRA_VALUE_FOR_TEST,
