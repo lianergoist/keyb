@@ -703,7 +703,7 @@ public final class RichInputConnection {
         if (!isConnected()) {
             return null;
         }
-        final CharSequence before = getTextBeforeCursorAndDetectLaggyConnection(
+        CharSequence before = getTextBeforeCursorAndDetectLaggyConnection(
                 OPERATION_GET_WORD_RANGE_AT_CURSOR,
                 SLOW_INPUT_CONNECTION_ON_PARTIAL_RELOAD_MS,
                 NUM_CHARS_TO_GET_BEFORE_CURSOR,
@@ -715,6 +715,13 @@ public final class RichInputConnection {
                 InputConnection.GET_TEXT_WITH_STYLES);
         if (before == null || after == null) {
             return null;
+        }
+        // Some editors, like the text fields of Jetpack Compose, don't apply the edits of a batch
+        // until the batch ends, so in the middle of one they still return the old text. The cache
+        // is up to date, but it has no spans, so it is only used when the text differs.
+        final CharSequence cachedBefore = getTextBeforeCursor(NUM_CHARS_TO_GET_BEFORE_CURSOR, 0);
+        if (cachedBefore != null && !TextUtils.equals(before, cachedBefore)) {
+            before = cachedBefore;
         }
 
         // Going backward, find the first breaking point (separator)

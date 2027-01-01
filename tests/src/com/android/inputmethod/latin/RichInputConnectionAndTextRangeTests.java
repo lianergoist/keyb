@@ -144,6 +144,12 @@ public class RichInputConnectionAndTextRangeTests {
         public boolean finishComposingText() {
             return true;
         }
+
+        /** Like the editors that don't apply the edits until the batch ends. */
+        @Override
+        public boolean deleteSurroundingText(int beforeLength, int afterLength) {
+            return true;
+        }
     }
 
     static class MockInputMethodService extends InputMethodService {
@@ -288,6 +294,35 @@ public class RichInputConnectionAndTextRangeTests {
         r = ic.getWordRangeAtCursor(SUPPLEMENTARY_CHAR, ScriptUtils.SCRIPT_GREEK);
         ic.endBatchEdit();
         assertTrue(TextUtils.equals(GREEK_WORD, r.mWord));
+    }
+
+    /**
+     * The word range must not include deleted characters that the editor still returns because
+     * it doesn't apply the edits until the batch ends.
+     */
+    @Test
+    public void testGetWordRangeAtCursorAfterDeletingInBatch() {
+        final MockInputMethodService mockInputMethodService = new MockInputMethodService();
+        final RichInputConnection ic = new RichInputConnection(mockInputMethodService);
+
+        // Deleting the last letter of a word
+        mockInputMethodService.setInputConnection(new MockConnection("one word", "", null));
+        ic.resetCachesUponCursorMoveAndReturnSuccess(8, 8, false /* shouldFinishComposition */);
+        ic.beginBatchEdit();
+        ic.deleteTextBeforeCursor(1);
+        TextRange r = ic.getWordRangeAtCursor(mSpacingAndPunctuations, ScriptUtils.SCRIPT_LATIN);
+        ic.endBatchEdit();
+        assertEquals("wor", r.mWord.toString());
+        assertEquals(3, r.getNumberOfCharsInWordBeforeCursor());
+
+        // Deleting the space after a word
+        mockInputMethodService.setInputConnection(new MockConnection("one word ", "", null));
+        ic.resetCachesUponCursorMoveAndReturnSuccess(9, 9, false /* shouldFinishComposition */);
+        ic.beginBatchEdit();
+        ic.deleteTextBeforeCursor(1);
+        r = ic.getWordRangeAtCursor(mSpacingAndPunctuations, ScriptUtils.SCRIPT_LATIN);
+        ic.endBatchEdit();
+        assertEquals("word", r.mWord.toString());
     }
 
     /**
