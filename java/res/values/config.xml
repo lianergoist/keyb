@@ -66,7 +66,6 @@
     <fraction name="config_key_shifted_letter_hint_ratio_5row">41%</fraction>
 
     <dimen name="config_suggestions_strip_height">46dp</dimen>
-    <dimen name="config_suggestions_strip_horizontal_margin">0dp</dimen>
     <dimen name="config_suggestions_strip_edge_key_width">40dp</dimen>
     <dimen name="config_suggestion_min_width">44dp</dimen>
     <dimen name="config_suggestion_text_horizontal_padding">6dp</dimen>

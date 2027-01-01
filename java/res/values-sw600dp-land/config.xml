@@ -42,7 +42,6 @@
     <fraction name="config_key_shifted_letter_hint_ratio_5row">36%</fraction>
 
     <dimen name="config_suggestions_strip_height">40dp</dimen>
-    <dimen name="config_suggestions_strip_horizontal_margin">0dp</dimen>
     <dimen name="config_suggestions_strip_edge_key_width">54dp</dimen>
 
     <!-- Emoji keyboard -->
