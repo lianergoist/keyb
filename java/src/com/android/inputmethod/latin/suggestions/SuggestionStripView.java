@@ -153,7 +153,8 @@ public final class SuggestionStripView extends RelativeLayout implements OnClick
     public boolean onLongClick(final View view) {
         final SuggestedWordInfo wordInfo = getSuggestionShownIn(view);
         if (wordInfo == null || !(wordInfo.isKindOf(SuggestedWordInfo.KIND_COMPLETION)
-                || wordInfo.isKindOf(SuggestedWordInfo.KIND_PREDICTION))) {
+                || wordInfo.isKindOf(SuggestedWordInfo.KIND_PREDICTION)
+                || wordInfo.isKindOf(SuggestedWordInfo.KIND_EMAIL_ADDRESS))) {
             return false;
         }
         AudioAndHapticFeedbackManager.getInstance().performHapticAndAudioFeedback(

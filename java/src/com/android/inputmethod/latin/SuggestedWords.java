@@ -160,6 +160,7 @@ public class SuggestedWords {
         public static final int KIND_PREDICTION = 4; // A prediction (== a suggestion with no input)
         // KIND_RESUMED: A resumed suggestion (comes from a span, for example from a spell checker)
         public static final int KIND_RESUMED = 5;
+        public static final int KIND_EMAIL_ADDRESS = 6; // Typed in an email field before
 
         public final String mWord;
         // The completion info from the application. Null for suggestions that don't come from

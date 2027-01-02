@@ -370,6 +370,9 @@ mobile devices. [CHAR LIMIT=25] -->
     <string name="wordlist_invalid">This is not a valid .combined word list</string>
     <!-- Error when the file cannot be read -->
     <string name="wordlist_failed">The word list could not be loaded</string>
+    <!-- Option to remember the email addresses that the user types, and its description -->
+    <string name="remember_email_addresses">Remember email addresses</string>
+    <string name="remember_email_addresses_summary">Suggest addresses you have typed in email fields. They stay on this device and are deleted when you turn this off.</string>
     <!-- Preference that deletes the learned words -->
     <string name="clear_learned_words">Clear learned words</string>
     <!-- Asks before deleting the learned words -->

@@ -43,6 +43,7 @@ import android.view.View;
 import android.widget.Toast;
 
 import com.android.inputmethod.latin.AudioAndHapticFeedbackManager;
+import com.android.inputmethod.latin.EmailAddresses;
 import com.android.inputmethod.latin.R;
 import com.android.inputmethod.latin.RichInputMethodManager;
 import com.android.inputmethod.latin.userdictionary.UserDictionaryList;
@@ -186,7 +187,9 @@ public final class SettingsFragment extends InputMethodSettingsFragment
             if (Settings.PREF_KEY_USE_PERSONALIZED_DICTS.equals(key) && !prefs.getBoolean(key, true)) {
                 WordSuggestions.clearLearnedWords(context);
             }
-            new BackupManager(context).dataChanged();
+            if (Settings.PREF_REMEMBER_EMAIL_ADDRESSES.equals(key) && !prefs.getBoolean(key, true)) {
+                new EmailAddresses(context).clear();
+            }
         }
     }
 

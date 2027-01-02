@@ -41,6 +41,7 @@ public final class InputAttributes {
     // False in the private tabs of a browser, for example.
     final public boolean mIsLearningAllowed;
     final public boolean mIsPasswordField;
+    final public boolean mIsEmailField;
     final public boolean mShouldShowSuggestions;
     final public boolean mApplicationSpecifiedCompletionOn;
     final public boolean mShouldInsertSpacesAutomatically;
@@ -75,6 +76,7 @@ public final class InputAttributes {
                 Log.w(TAG, String.format("Unexpected input class: inputType=0x%08x"
                         + " imeOptions=0x%08x", inputType, editorInfo.imeOptions));
             }
+            mIsEmailField = false;
             mShouldShowSuggestions = false;
             mIsLearningAllowed = false;
             mApplicationSpecifiedCompletionOn = false;
@@ -85,6 +87,7 @@ public final class InputAttributes {
         }
         // inputClass == InputType.TYPE_CLASS_TEXT
         final int variation = inputType & InputType.TYPE_MASK_VARIATION;
+        mIsEmailField = InputTypeUtils.isEmailVariation(variation);
         final boolean flagNoSuggestions =
                 0 != (inputType & InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
         final boolean flagAutoComplete =

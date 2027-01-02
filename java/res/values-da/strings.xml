@@ -124,6 +124,8 @@
     <string name="wordlist_loaded">%1$s: indlæste %2$,d ord</string>
     <string name="wordlist_invalid">Dette er ikke en gyldig .combined-ordliste</string>
     <string name="wordlist_failed">Ordlisten kunne ikke indlæses</string>
+    <string name="remember_email_addresses">Husk e-mailadresser</string>
+    <string name="remember_email_addresses_summary">Foreslå adresser, du har skrevet i e-mailfelter. De bliver på enheden og slettes, når du slår dette fra.</string>
     <string name="clear_learned_words">Glem lærte ord</string>
     <string name="clear_learned_words_question">Slet alle ord og ordpar, der er lært af det, du har skrevet? Ord, du har fjernet fra forslagene, bliver foreslået igen.</string>
     <string name="clear_learned_words_confirm">Slet</string>

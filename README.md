@@ -16,6 +16,9 @@ It is not published, endorsed or supported by Google.
 - The languages of LatinIME, each with its own layout
 - Word suggestions from a word list that you download and load yourself, and from the words you
   type. They are stored on the device only.
+- Remembers the email addresses you type in email fields and suggests them there. This can be turned
+  off, and contacts are never read.
+- Nothing is backed up to the cloud or transferred to a new device
 - No internet permission
 
 Compared to LatinIME, gesture typing, custom input styles, typo correction, the bundled dictionaries

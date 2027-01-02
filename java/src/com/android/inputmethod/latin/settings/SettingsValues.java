@@ -66,6 +66,8 @@ public class SettingsValues {
     public final int mKeypressVibrationDuration;
     public final float mKeypressSoundVolume;
     public final boolean mShouldLearnWords;
+    public final boolean mShouldSuggestEmailAddresses;
+    public final boolean mShouldLearnEmailAddresses;
     private final boolean mSuggestionsEnabledPerUserSettings;
 
 
@@ -97,6 +99,11 @@ public class SettingsValues {
         mKeypressSoundVolume = Settings.readDefaultKeypressSoundVolume(res);
         mSuggestionsEnabledPerUserSettings = prefs.getBoolean(Settings.PREF_SHOW_SUGGESTIONS, true);
         mShouldLearnWords = mUsePersonalizedDicts && needsToLookupSuggestions()
+                && mInputAttributes.mIsLearningAllowed;
+        mShouldSuggestEmailAddresses = mInputAttributes.mIsEmailField
+                && isSuggestionsEnabledPerUserSettings()
+                && prefs.getBoolean(Settings.PREF_REMEMBER_EMAIL_ADDRESSES, true);
+        mShouldLearnEmailAddresses = mShouldSuggestEmailAddresses
                 && mInputAttributes.mIsLearningAllowed;
         mDisplayOrientation = res.getConfiguration().orientation;
     }

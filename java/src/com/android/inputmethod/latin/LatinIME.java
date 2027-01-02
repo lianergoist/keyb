@@ -848,7 +848,7 @@ public class LatinIME extends InputMethodService implements KeyboardActionListen
         // Remove pending messages related to update suggestions
         mHandler.cancelUpdateSuggestionStrip();
         // Should do the following in onFinishInputInternal but until JB MR2 it's not called :(
-        mInputLogic.finishInput();
+        mInputLogic.finishInput(mSettings.getCurrent());
     }
 
     protected void deallocateMemory() {
@@ -1298,11 +1298,18 @@ public class LatinIME extends InputMethodService implements KeyboardActionListen
         final AlertDialog dialog = new AlertDialog.Builder(
                 DialogUtils.getPlatformDialogThemeContext(this))
                 .setMessage(getString(R.string.remove_suggestion_question, word))
-                .setPositiveButton(R.string.remove_suggestion, (di, which) ->
-                        mWordSuggestions.removeSuggestion(word, () -> {
-                            setNeutralSuggestionStrip();
-                            mHandler.postUpdateSuggestionStrip(SuggestedWords.INPUT_STYLE_TYPING);
-                        }))
+                .setPositiveButton(R.string.remove_suggestion, (di, which) -> {
+                    final Runnable onRemoved = () -> {
+                        setNeutralSuggestionStrip();
+                        mHandler.postUpdateSuggestionStrip(SuggestedWords.INPUT_STYLE_TYPING);
+                    };
+                    if (suggestionInfo.isKindOf(SuggestedWordInfo.KIND_EMAIL_ADDRESS)) {
+                        new EmailAddresses(this).remove(word);
+                        onRemoved.run();
+                    } else {
+                        mWordSuggestions.removeSuggestion(word, onRemoved);
+                    }
+                })
                 .setNegativeButton(android.R.string.cancel, null)
                 .create();
         showOptionDialog(dialog);

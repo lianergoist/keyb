@@ -34,6 +34,7 @@ import android.view.inputmethod.EditorInfo;
 import com.android.inputmethod.event.Event;
 import com.android.inputmethod.event.InputTransaction;
 import com.android.inputmethod.keyboard.KeyboardSwitcher;
+import com.android.inputmethod.latin.EmailAddresses;
 import com.android.inputmethod.latin.LatinIME;
 import com.android.inputmethod.latin.NgramContext;
 import com.android.inputmethod.latin.RichInputConnection;
@@ -59,6 +60,7 @@ import java.util.ArrayList;
 import java.util.TreeSet;
 
 import javax.annotation.Nonnull;
+import javax.annotation.Nullable;
 
 /**
  * This class manages the input logic.
@@ -80,6 +82,8 @@ public final class InputLogic {
     public SuggestedWords mSuggestedWords = SuggestedWords.getEmptyInstance();
     public final Suggest mSuggest;
     private final WordSuggestions mWordSuggestions;
+    // Whether the user has typed in the current field, whose text may also come from the app.
+    private boolean mHasTyped;
 
     // The word before the cursor if it was committed just before, otherwise null.
     private String mLastCommittedWord;
@@ -157,7 +161,7 @@ public final class InputLogic {
      * @param settingsValues the current settings values
      */
     public void onSubtypeChanged(final String combiningSpec, final SettingsValues settingsValues) {
-        finishInput();
+        finishInput(settingsValues);
         startInput(combiningSpec, settingsValues);
     }
 
@@ -180,8 +184,11 @@ public final class InputLogic {
 
     /**
      * Clean up the input logic after input is finished.
+     * @param settingsValues the values of the settings for the field that is being left.
      */
-    public void finishInput() {
+    public void finishInput(final SettingsValues settingsValues) {
+        learnEmailAddress(settingsValues);
+        mHasTyped = false;
         if (mWordComposer.isComposingWord()) {
             mConnection.finishComposingText();
             StatsUtils.onWordCommitUserTyped(mWordComposer.getTypedWord());
@@ -229,6 +236,7 @@ public final class InputLogic {
             insertAutomaticSpaceIfOptionsAndTextAllow(settingsValues);
         }
         mConnection.commitText(text, 1);
+        mHasTyped = true;
         StatsUtils.onWordCommitUserTyped(mEnteredText);
         mConnection.endBatchEdit();
         // Space state must be updated before calling updateShiftState
@@ -255,6 +263,9 @@ public final class InputLogic {
             final int currentKeyboardScriptId, final LatinIME.UIHandler handler) {
         final SuggestedWords suggestedWords = mSuggestedWords;
         final String suggestion = suggestionInfo.mWord;
+        if (suggestionInfo.isKindOf(SuggestedWordInfo.KIND_EMAIL_ADDRESS)) {
+            return pickEmailAddress(settingsValues, suggestionInfo, keyboardShiftState, handler);
+        }
         // If this is a punctuation picked from the suggestion strip, pass it to onCodeInput
         if (suggestion.length() == 1 && suggestedWords.isPunctuationSuggestions()) {
             // We still want to log a suggestion click.
@@ -416,6 +427,10 @@ public final class InputLogic {
         }
         mLastKeyTime = inputTransaction.mTimestamp;
         mConnection.beginBatchEdit();
+        if (processedEvent.mCodePoint == Constants.CODE_ENTER
+                || EmailAddresses.isSeparator(processedEvent.mCodePoint)) {
+            learnEmailAddress(settingsValues);
+        }
 
         Event currentEvent = processedEvent;
         while (null != currentEvent) {
@@ -428,6 +443,12 @@ public final class InputLogic {
                 handleNonFunctionalEvent(currentEvent, inputTransaction, handler);
             }
             currentEvent = currentEvent.mNextEvent;
+        }
+        if (inputTransaction.didAffectContents()) {
+            mHasTyped = true;
+            if (settingsValues.mShouldSuggestEmailAddresses) {
+                inputTransaction.setRequiresUpdateSuggestions();
+            }
         }
         // Try to record the word being corrected when the user enters a word character or
         // the backspace key.
@@ -1119,12 +1140,93 @@ public final class InputLogic {
         mWordSuggestions.learn(ngramContext.getPreviousWord(), word, wasAutoCapitalized);
     }
 
+    /**
+     * @return the part of an email address before the cursor, which may be empty, or null if the
+     * cursor is not at the end of one
+     */
+    @Nullable
+    private String getTypedEmailAddress() {
+        if (mConnection.hasSelection()) {
+            return null;
+        }
+        final CharSequence before =
+                mConnection.getTextBeforeCursor(EmailAddresses.MAX_LENGTH + 1, 0);
+        if (before == null) {
+            return null;
+        }
+        if (!mConnection.hasSlowInputConnection()) {
+            final CharSequence after = mConnection.getTextAfterCursor(1, 0);
+            if (!TextUtils.isEmpty(after) && !EmailAddresses.isSeparator(after.charAt(0))) {
+                return null;
+            }
+        }
+        return EmailAddresses.getLastPart(before);
+    }
+
+    /** Remembers the email address before the cursor, if there is one that the user has typed. */
+    private void learnEmailAddress(final SettingsValues settingsValues) {
+        if (!mHasTyped || !settingsValues.mShouldLearnEmailAddresses) {
+            return;
+        }
+        final String address = getTypedEmailAddress();
+        if (address != null) {
+            new EmailAddresses(mLatinIME).add(address);
+        }
+    }
+
+    private void showEmailAddresses() {
+        final ArrayList<SuggestedWordInfo> suggestions = new ArrayList<>();
+        final String prefix = getTypedEmailAddress();
+        if (prefix != null) {
+            for (final String address : new EmailAddresses(mLatinIME).find(
+                    prefix, SuggestedWords.MAX_SUGGESTIONS)) {
+                suggestions.add(new SuggestedWordInfo(
+                        address, SuggestedWordInfo.KIND_EMAIL_ADDRESS));
+            }
+        }
+        mSuggestionStripViewAccessor.showSuggestionStrip(new SuggestedWords(suggestions,
+                null /* typedWordInfo */, false /* typedWordValid */,
+                SuggestedWords.INPUT_STYLE_PREDICTION));
+    }
+
+    /** Replaces what has been typed of an email address with the one that was picked. */
+    private InputTransaction pickEmailAddress(final SettingsValues settingsValues,
+            final SuggestedWordInfo suggestionInfo, final int keyboardShiftState,
+            final LatinIME.UIHandler handler) {
+        final InputTransaction inputTransaction = new InputTransaction(settingsValues,
+                Event.createSuggestionPickedEvent(suggestionInfo), SystemClock.uptimeMillis(),
+                mSpaceState, keyboardShiftState);
+        final String typed = getTypedEmailAddress();
+        if (typed == null) {
+            // The cursor has been moved since the address was suggested.
+            return inputTransaction;
+        }
+        inputTransaction.setDidAffectContents();
+        mConnection.beginBatchEdit();
+        if (!typed.isEmpty()) {
+            mConnection.deleteTextBeforeCursor(typed.length());
+        }
+        mConnection.commitText(suggestionInfo.mWord, 1);
+        mConnection.endBatchEdit();
+        mSpaceState = SpaceState.NONE;
+        mEnteredText = null;
+        mHasTyped = true;
+        learnEmailAddress(settingsValues);
+        inputTransaction.requireShiftUpdate(InputTransaction.SHIFT_UPDATE_NOW);
+        handler.postUpdateSuggestionStrip(SuggestedWords.INPUT_STYLE_NONE);
+        return inputTransaction;
+    }
+
     public void performUpdateSuggestionStripSync(final SettingsValues settingsValues,
             final int inputStyle) {
         long startTimeMillis = 0;
         if (DebugFlags.DEBUG_ENABLED) {
             startTimeMillis = System.currentTimeMillis();
             Log.d(TAG, "performUpdateSuggestionStripSync()");
+        }
+        if (settingsValues.mShouldSuggestEmailAddresses) {
+            showEmailAddresses();
+            return;
         }
         // Check if we have a suggestion engine attached.
         if (!settingsValues.needsToLookupSuggestions()) {
@@ -1161,6 +1263,10 @@ public final class InputLogic {
     public void restartSuggestionsOnWordTouchedByCursor(final SettingsValues settingsValues,
             // TODO: remove this argument, put it into settingsValues
             final int currentKeyboardScriptId) {
+        if (settingsValues.mShouldSuggestEmailAddresses) {
+            showEmailAddresses();
+            return;
+        }
         // Recorrection is not supported in languages without spaces because we don't know
         // how to segment them yet.
         if (!settingsValues.mSpacingAndPunctuations.mCurrentLanguageHasSpaces

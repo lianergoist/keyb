@@ -78,6 +78,11 @@
             android:title="@string/use_personalized_dicts"
             android:summary="@string/use_personalized_dicts_summary"
             android:defaultValue="true" />
+        <SwitchPreference
+            android:key="remember_email_addresses"
+            android:title="@string/remember_email_addresses"
+            android:summary="@string/remember_email_addresses_summary"
+            android:defaultValue="true" />
         <PreferenceScreen
             android:fragment="com.android.inputmethod.latin.userdictionary.UserDictionaryList"
             android:key="edit_personal_dictionary"
