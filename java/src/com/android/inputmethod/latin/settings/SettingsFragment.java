@@ -21,7 +21,6 @@ package com.android.inputmethod.latin.settings;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.app.ProgressDialog;
-import android.content.ActivityNotFoundException;
 import android.content.ContentResolver;
 import android.content.Context;
 import android.content.Intent;
@@ -90,6 +89,7 @@ public final class SettingsFragment extends InputMethodSettingsFragment
     @Nullable
     private ProgressDialog mProgressDialog;
 
+    private WordlistIntroDialog mWordlistIntroDialog;
     private Preference mVoiceInputKeyPreference;
     private PreferenceGroup mVoiceInputKeyParent;
     private Preference mWordlistPreference;
@@ -129,11 +129,16 @@ public final class SettingsFragment extends InputMethodSettingsFragment
         setupKeyboardHeight();
         setupPersonalDictionary();
         setupWordlist();
+        mWordlistIntroDialog = new WordlistIntroDialog(getActivity(), this::pickWordlistFile);
         setupClearLearnedWords();
         setupSuggestionsPreferences();
         setupPrivacyPolicy();
         getPreferenceManager().getSharedPreferences()
                 .registerOnSharedPreferenceChangeListener(this);
+        if (icicle == null && getActivity().getIntent().getBooleanExtra(
+                SettingsActivity.EXTRA_LOAD_WORDLIST, false)) {
+            pickWordlistFile();
+        }
     }
 
     @Override
@@ -171,6 +176,7 @@ public final class SettingsFragment extends InputMethodSettingsFragment
 
     @Override
     public void onDestroy() {
+        mWordlistIntroDialog.dismiss();
         getPreferenceManager().getSharedPreferences()
                 .unregisterOnSharedPreferenceChangeListener(this);
         super.onDestroy();
@@ -183,6 +189,9 @@ public final class SettingsFragment extends InputMethodSettingsFragment
             if (Settings.PREF_SHOW_SUGGESTIONS.equals(key)
                     || Settings.PREF_KEY_USE_PERSONALIZED_DICTS.equals(key)) {
                 updateSuggestionsPreferences();
+            }
+            if (Settings.PREF_SHOW_SUGGESTIONS.equals(key) && prefs.getBoolean(key, true)) {
+                mWordlistIntroDialog.showIfNeeded();
             }
             if (Settings.PREF_KEY_USE_PERSONALIZED_DICTS.equals(key) && !prefs.getBoolean(key, true)) {
                 WordSuggestions.clearLearnedWords(context);
@@ -287,7 +296,7 @@ public final class SettingsFragment extends InputMethodSettingsFragment
                 .show();
         wordlistsDialog.findViewById(R.id.wordlist_download).setOnClickListener(view -> {
             wordlistsDialog.dismiss();
-            openUrl(R.string.wordlists_url);
+            WordlistIntroDialog.openUrl(getActivity(), R.string.wordlists_url);
         });
         wordlistsDialog.findViewById(R.id.wordlist_load).setOnClickListener(view -> {
             wordlistsDialog.dismiss();
@@ -427,6 +436,7 @@ public final class SettingsFragment extends InputMethodSettingsFragment
         if (sWordlistProgress == NOT_LOADING) {
             dismissProgressDialog();
             updateWordlistSummary();
+            mWordlistIntroDialog.showFirstTime();
             return;
         }
         if (mProgressDialog == null) {
@@ -468,18 +478,9 @@ public final class SettingsFragment extends InputMethodSettingsFragment
 
     private void setupPrivacyPolicy() {
         findPreference("privacy_policy").setOnPreferenceClickListener(preference -> {
-            openUrl(R.string.privacy_policy_url);
+            WordlistIntroDialog.openUrl(getActivity(), R.string.privacy_policy_url);
             return true;
         });
-    }
-
-    private void openUrl(final int urlResId) {
-        try {
-            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(getString(urlResId))));
-        } catch (final ActivityNotFoundException e) {
-            // There is no browser.
-            showToast(getActivity(), getString(urlResId));
-        }
     }
 
     private static void showToast(final Context context, final String text) {

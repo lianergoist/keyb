@@ -40,6 +40,7 @@ import android.window.OnBackInvokedDispatcher;
 
 import com.android.inputmethod.latin.R;
 import com.android.inputmethod.latin.settings.SettingsActivity;
+import com.android.inputmethod.latin.settings.WordlistIntroDialog;
 import com.android.inputmethod.latin.utils.LeakGuardHandlerWrapper;
 import com.android.inputmethod.latin.utils.UncachedInputMethodManagerUtils;
 
@@ -82,6 +83,7 @@ public final class SetupWizardActivity extends Activity implements View.OnClickL
     private OnBackInvokedCallback mBackToWelcomeCallback;
 
     private SettingsPoolingHandler mHandler;
+    private WordlistIntroDialog mWordlistIntroDialog;
 
     private static final class SettingsPoolingHandler
             extends LeakGuardHandlerWrapper<SetupWizardActivity> {
@@ -131,6 +133,9 @@ public final class SetupWizardActivity extends Activity implements View.OnClickL
 
         mImm = (InputMethodManager)getSystemService(INPUT_METHOD_SERVICE);
         mHandler = new SettingsPoolingHandler(this, mImm);
+        mWordlistIntroDialog = new WordlistIntroDialog(this, () -> startActivity(
+                new Intent(this, SettingsActivity.class)
+                        .putExtra(SettingsActivity.EXTRA_LOAD_WORDLIST, true)));
 
         setContentView(R.layout.setup_wizard);
         mSetupWizard = findViewById(R.id.setup_wizard);
@@ -405,6 +410,12 @@ public final class SetupWizardActivity extends Activity implements View.OnClickL
         }
     }
 
+    @Override
+    protected void onDestroy() {
+        mWordlistIntroDialog.dismiss();
+        super.onDestroy();
+    }
+
     void hideWelcomeVideoAndShowWelcomeImage() {
         mWelcomeVideoView.setVisibility(View.GONE);
         mWelcomeImageView.setImageResource(R.raw.setup_welcome_image);
@@ -457,6 +468,9 @@ public final class SetupWizardActivity extends Activity implements View.OnClickL
         mSetupStepGroup.enableStep(mStepNumber, isStepActionAlreadyDone);
         mActionNext.setVisibility(isStepActionAlreadyDone ? View.VISIBLE : View.GONE);
         mActionFinish.setVisibility((mStepNumber == STEP_3) ? View.VISIBLE : View.GONE);
+        if (mStepNumber == STEP_3) {
+            mWordlistIntroDialog.showFirstTime();
+        }
     }
 
     static final class SetupStep implements View.OnClickListener {

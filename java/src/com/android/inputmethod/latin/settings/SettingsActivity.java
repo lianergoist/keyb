@@ -31,6 +31,8 @@ import android.view.MenuItem;
 public final class SettingsActivity extends PreferenceActivity {
     private static final String DEFAULT_FRAGMENT = SettingsFragment.class.getName();
 
+    /** Opens the settings with the choice of a word list to load. */
+    public static final String EXTRA_LOAD_WORDLIST = "load_wordlist";
     public static final String EXTRA_SHOW_HOME_AS_UP = "show_home_as_up";
     public static final String EXTRA_ENTRY_KEY = "entry";
     public static final String EXTRA_ENTRY_VALUE_LONG_PRESS_COMMA = "long_press_comma";

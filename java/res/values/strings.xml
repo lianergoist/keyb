@@ -352,6 +352,10 @@ mobile devices. [CHAR LIMIT=25] -->
 
     <!-- Preference that shows the loaded word lists, and title of the dialog to add one -->
     <string name="wordlists">Word lists</string>
+    <!-- Dialog that explains how to get word lists, shown when there are none -->
+    <string name="wordlist_intro_title">Add a word list</string>
+    <string name="wordlist_intro">The keyboard comes without word lists. Until you add one, it only suggests words that it has learned from you.\n\n1. Tap “Download word list” and choose your language on the page that opens.\n\n2. Come back here, tap “Load word list” and find the file in your downloads.\n\nYou can load lists for several languages, also later under “Word lists” in the settings.</string>
+    <string name="wordlist_intro_later">Not now</string>
     <!-- Button that opens the website with the word lists -->
     <string name="wordlist_download">Download word list</string>
     <!-- Button that lets the user choose the file of a word list on the device -->

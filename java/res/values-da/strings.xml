@@ -115,6 +115,9 @@
     <string name="keyboard_theme_light">"Lyst"</string>
     <string name="keyboard_theme_dark">"Mørkt"</string>
     <string name="wordlists">Ordlister</string>
+    <string name="wordlist_intro_title">Tilføj en ordliste</string>
+    <string name="wordlist_intro">Tastaturet leveres uden ordlister. Indtil du tilføjer en, foreslår det kun ord, det har lært af dig.\n\n1. Tryk på “Download ordliste”, og vælg dit sprog på den side, der åbner.\n\n2. Kom tilbage hertil, tryk på “Indlæs ordliste”, og find filen blandt dine downloads.\n\nDu kan indlæse lister til flere sprog, også senere under “Ordlister” i indstillingerne.</string>
+    <string name="wordlist_intro_later">Ikke nu</string>
     <string name="wordlist_download">Download ordliste</string>
     <string name="wordlist_load">Indlæs ordliste</string>
     <string name="wordlist_delete">Slet ordlister</string>
