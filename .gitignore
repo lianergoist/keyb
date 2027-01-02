@@ -11,6 +11,7 @@ local.properties
 !/ordlister/*.py
 !/ordlister/README*.md
 !/ordlister/keyb-sprog.txt
+!/ordlister/privacy.html
 !/ordlister/smaa/
 !/ordlister/spaerrede/
 !/ordlister/store/

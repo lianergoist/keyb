@@ -1,0 +1,26 @@
+Rpix Keyboard is a simple keyboard with few settings. It has no internet permission, so nothing you type can be sent anywhere.
+
+<b>Easy to type on</b>
+• Rounded keys in a light and a dark theme that follow the colors of your device (Android 12 and later)
+• A number row, which can be turned off
+• Adjustable keyboard height
+• An emoji key next to the space bar
+• Tablet layouts with Tab, Caps Lock and arrow keys
+• About 70 languages, each with its own layout. Hold the space bar to switch.
+
+<b>Word suggestions on your terms</b>
+• Download a word list for your language from keyb.rpix.dk and load it in the settings. There are lists for more than 60 languages.
+• The keyboard learns the words you use. You can turn this off or delete what it has learned.
+• Email addresses you have typed are suggested in email fields. This can be turned off too.
+• Your text is never corrected automatically
+
+<b>Clipboard</b>
+Open the clipboard above the keyboard to insert the text you copied last, and pin texts you use often.
+
+<b>Private by design</b>
+No ads, no account, no analytics and no access to your contacts. Learned words, email addresses and pinned texts stay on your device and are not included in backups.
+
+<b>Good to know</b>
+The app comes without word lists, so suggestions are few until you load one. There is no swipe typing.
+
+Rpix Keyboard is open source (Apache License 2.0) and based on the keyboard of the Android Open Source Project. It is not published, endorsed or supported by Google.

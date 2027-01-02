@@ -1,0 +1,26 @@
+Rpix Keyboard er et enkelt tastatur med få indstillinger. Det har ikke adgang til internettet, så intet af det, du skriver, kan sendes nogen steder hen.
+
+<b>Let at skrive på</b>
+• Runde taster i et lyst og et mørkt tema, der følger enhedens farver (Android 12 og nyere)
+• En talrække, som kan slås fra
+• Tastaturets højde kan justeres
+• En emojitast ved siden af mellemrumstasten
+• Tabletlayout med Tab, Caps Lock og piletaster
+• Omkring 70 sprog med hver sit layout. Hold mellemrumstasten nede for at skifte.
+
+<b>Ordforslag på dine betingelser</b>
+• Hent en ordliste til dit sprog på keyb.rpix.dk, og indlæs den i indstillingerne. Der er lister til mere end 60 sprog.
+• Tastaturet lærer de ord, du bruger. Det kan slås fra, og du kan slette det, det har lært.
+• E-mailadresser, du har skrevet, foreslås i e-mailfelter. Det kan også slås fra.
+• Din tekst rettes aldrig automatisk
+
+<b>Udklipsholder</b>
+Åbn udklipsholderen over tastaturet for at indsætte den tekst, du sidst kopierede, og fastgør tekster, du tit bruger.
+
+<b>Privat fra starten</b>
+Ingen reklamer, ingen konto, ingen statistik og ingen adgang til dine kontakter. Lærte ord, e-mailadresser og fastgjorte tekster bliver på din enhed og kommer ikke med i sikkerhedskopier.
+
+<b>Godt at vide</b>
+Appen leveres uden ordlister, så der er kun få forslag, indtil du indlæser en. Man kan ikke skrive ved at stryge hen over tasterne.
+
+Rpix Keyboard er open source (Apache License 2.0) og bygger på tastaturet fra Android Open Source Project. Appen er ikke udgivet, godkendt eller understøttet af Google.

@@ -6,7 +6,7 @@
     python3 lav_side.py --udelad da,sv           # tager ikke disse sprog med
 
 Læser <mappe>/*_v*.combined (eller .combined.gz) og skriver side/index.html og
-side/ordlister/<sprog>.combined.gz. Er der flere lister for et sprog, bruges den nyeste.
+side/ordlister/<sprog>.combined.gz og kopierer privacy.html (privatlivspolitikken). Er der flere lister for et sprog, bruges den nyeste.
 Listerne ændres ikke. Indholdet af side/ kan lægges på en hvilken som helst webserver.
 """
 import argparse
@@ -171,6 +171,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid #ff8a3d; outline-offs
 ''' + t('ordbøger fra Debian og Ubuntu', 'dictionaries from Debian and Ubuntu') + ''', <a href="https://github.com/ismatsamadov/hunspell-az">hunspell-az</a>,
 <a href="https://github.com/gamag/ka_GE.spell">ka_GE.spell</a>, <a href="https://github.com/syafiqhadzir/hunspell-ms">hunspell-ms</a>,
 <a href="https://github.com/wooorm/dictionaries">wooorm/dictionaries</a>.</p>
+<p><a href="privacy.html">''' + t('Privatlivspolitik', 'Privacy policy') + '''</a></p>
 </div>
 </main>
 <script>
@@ -231,6 +232,7 @@ def main():
         raekker.append(raekke(liste, fil))
         print(f'{liste["navn"]}: {liste["sti"].name} -> {fil.name}')
     skriv(a.ud / 'index.html', side(raekker))
+    skriv(a.ud / 'privacy.html', (HER / 'privacy.html').read_text(encoding='utf-8'))
     for fil in sorted(ud.iterdir()):
         if fil.name not in filer:
             print(f'Ligger der stadig, men er ikke på siden: {fil}')
