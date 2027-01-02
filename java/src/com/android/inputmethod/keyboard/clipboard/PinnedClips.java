@@ -26,8 +26,6 @@ import java.util.List;
 
 /**
  * The texts that the user keeps in the clipboard panel, with the newest first.
- *
- * They have a file of their own, because the file of the settings is backed up to the cloud.
  */
 final class PinnedClips {
     private static final String TAG = PinnedClips.class.getSimpleName();

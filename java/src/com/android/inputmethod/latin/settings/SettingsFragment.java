@@ -21,7 +21,7 @@ package com.android.inputmethod.latin.settings;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.app.ProgressDialog;
-import android.app.backup.BackupManager;
+import android.content.ActivityNotFoundException;
 import android.content.ContentResolver;
 import android.content.Context;
 import android.content.Intent;
@@ -130,6 +130,7 @@ public final class SettingsFragment extends InputMethodSettingsFragment
         setupWordlist();
         setupClearLearnedWords();
         setupSuggestionsPreferences();
+        setupPrivacyPolicy();
         getPreferenceManager().getSharedPreferences()
                 .registerOnSharedPreferenceChangeListener(this);
     }
@@ -283,8 +284,7 @@ public final class SettingsFragment extends InputMethodSettingsFragment
                 .show();
         wordlistsDialog.findViewById(R.id.wordlist_download).setOnClickListener(view -> {
             wordlistsDialog.dismiss();
-            startActivity(new Intent(Intent.ACTION_VIEW,
-                    Uri.parse(getString(R.string.wordlists_url))));
+            openUrl(R.string.wordlists_url);
         });
         wordlistsDialog.findViewById(R.id.wordlist_load).setOnClickListener(view -> {
             wordlistsDialog.dismiss();
@@ -461,6 +461,22 @@ public final class SettingsFragment extends InputMethodSettingsFragment
                     .show();
             return true;
         });
+    }
+
+    private void setupPrivacyPolicy() {
+        findPreference("privacy_policy").setOnPreferenceClickListener(preference -> {
+            openUrl(R.string.privacy_policy_url);
+            return true;
+        });
+    }
+
+    private void openUrl(final int urlResId) {
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(getString(urlResId))));
+        } catch (final ActivityNotFoundException e) {
+            // There is no browser.
+            showToast(getActivity(), getString(urlResId));
+        }
     }
 
     private static void showToast(final Context context, final String text) {

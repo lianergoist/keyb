@@ -124,4 +124,5 @@
 
     <!-- Where the user can download word lists -->
     <string name="wordlists_url">https://keyb.rpix.dk/</string>
+    <string name="privacy_policy_url">https://keyb.rpix.dk/privacy.html</string>
 </resources>

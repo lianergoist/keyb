@@ -384,6 +384,8 @@ mobile devices. [CHAR LIMIT=25] -->
     <string name="number_row">Number row</string>
     <!-- Preference that shows the licenses of the app -->
     <string name="licenses">Licenses</string>
+    <!-- Title of the setting that opens the privacy policy in the browser -->
+    <string name="privacy_policy">Privacy policy</string>
     <!-- Text above the license -->
     <string name="licenses_introduction">Rpix Keyboard is a modified version of LatinIME, the keyboard of the Android Open Source Project. It is not published or endorsed by Google.\n\nThe app and the libraries in it (AndroidX, Kotlin, Guava and JSR 305) are licensed under the Apache License 2.0.</string>
 

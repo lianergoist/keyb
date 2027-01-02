@@ -30,15 +30,29 @@ android {
         vectorDrawables.useSupportLibrary = false
     }
 
-    // Signed with the developer's own debug key: Play Protect rejects APKs signed with
-    // the publicly known AOSP key in java/shared.keystore.
+    // Google Play takes only bundles signed with the upload key. Its location and passwords are in
+    // ~/.gradle/gradle.properties, never in git (see google-play.md). Without it, releases are
+    // signed with the developer's own debug key, for testing: Play Protect rejects APKs signed
+    // with the publicly known AOSP key in java/shared.keystore.
+    def uploadKeystore = providers.gradleProperty('KEYB_KEYSTORE').orNull
+    signingConfigs {
+        if (uploadKeystore) {
+            upload {
+                storeFile = file(uploadKeystore)
+                storePassword = providers.gradleProperty('KEYB_KEYSTORE_PASSWORD').get()
+                keyAlias = providers.gradleProperty('KEYB_KEY_ALIAS').get()
+                keyPassword = providers.gradleProperty('KEYB_KEY_PASSWORD').get()
+            }
+        }
+    }
+
     buildTypes {
         debug {
             minifyEnabled = false
         }
         release {
             minifyEnabled = false
-            signingConfig = signingConfigs.debug
+            signingConfig = uploadKeystore ? signingConfigs.upload : signingConfigs.debug
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'java/proguard.flags'
         }
     }

@@ -131,6 +131,7 @@
     <string name="remove_suggestion">Fjern</string>
     <string name="number_row">Talrække</string>
     <string name="licenses">Licenser</string>
+    <string name="privacy_policy">Privatlivspolitik</string>
     <string name="licenses_introduction">Rpix Keyboard er en ændret udgave af LatinIME, tastaturet fra Android Open Source Project. Det er ikke udgivet eller godkendt af Google.\n\nAppen og bibliotekerne i den (AndroidX, Kotlin, Guava og JSR 305) er udgivet under Apache License 2.0.</string>
     <string name="clipboard">Udklipsholder</string>
     <string name="clipboard_empty">Tekst, du kopierer, vises her. Fastgør en tekst for at beholde den.</string>
