@@ -79,7 +79,7 @@
     <string name="setup_step1_finished_instruction" msgid="9170737556500224736">"<xliff:g id="APPLICATION_NAME">%s</xliff:g> er allerede aktiveret i dine indstillinger for sprog og indtastning, så dette trin er gennemført. Fortsæt til næste."</string>
     <string name="setup_step1_action" msgid="6741430464134100280">"Aktivér i Indstillinger"</string>
     <string name="setup_step2_title" msgid="6087917340371885886">"Skift til <xliff:g id="APPLICATION_NAME">%s</xliff:g>"</string>
-    <string name="setup_step2_instruction" msgid="1656822854161841686">"Dernæst skal du vælge \"<xliff:g id="APPLICATION_NAME">%s</xliff:g>\" som din aktive sms-indtastningsmetode."</string>
+    <string name="setup_step2_instruction" msgid="1656822854161841686">"Dernæst skal du vælge \"<xliff:g id="APPLICATION_NAME">%s</xliff:g>\" som dit aktive tastatur."</string>
     <string name="setup_step2_action" msgid="7850810726169586795">"Skift indtastningsmetode"</string>
     <string name="setup_step3_title" msgid="8037349177063816231">"Så er du klar."</string>
     <string name="setup_step3_instruction" msgid="6738330437227290519">"Nu kan du skrive i alle dine favoritapps med <xliff:g id="APPLICATION_NAME">%s</xliff:g>."</string>
